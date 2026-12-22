@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医来源 · 传承与创新 · 全球中医人才网</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFang SC,Microsoft YaHei,sans-serif;color:#222;line-height:1.7;background:#fffaf0}
+a{text-decoration:none!important}
+.top-bar{background:#1a3a2a;color:#fff;padding:8px 20px;font-size:13px;text-align:center}
+.header-inner{max-width:1150px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#1a3a2a}
+.logo span{display:block;font-size:12px;color:#b8860b;font-weight:400}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lang-select{padding:6px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-link{color:#1a3a2a;font-size:14px;font-weight:500;padding:6px 12px;border-radius:20px}
+.nav-link:hover{background:#f5f0dc;color:#b8860b}
+.nav-link.active{color:#b8860b;background:#fff}
+.section{max-width:1150px;margin:auto;padding:36px 20px}
+.section h2{font-size:27px;color:#1a3a2a;margin-bottom:8px}
+.source-category{border-left:4px solid #c9a45c;padding-left:16px;margin:32px 0}
+.source-category h3{color:#1a3c34;font-size:18px;margin-bottom:8px}
+.source-category>p{color:#666;line-height:1.8;font-size:14px;margin-bottom:8px}
+.source-list{list-style:none}
+.source-list li{padding:8px 0;border-bottom:1px solid #f0e3c8;color:#333;font-size:14px}
+.source-list li:last-child{border-bottom:none}
+.source-list strong{color:#1a3c34}
+.timeline{position:relative;padding-left:24px;margin:24px 0}
+.timeline::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:#c9a45c}
+.timeline-item{position:relative;margin-bottom:28px;padding-left:24px}
+.timeline-item::before{content:'';position:absolute;left:-25px;top:5px;width:12px;height:12px;background:#c9a45c;border-radius:50%}
+.timeline-item h4{color:#1a3c34;font-size:16px}
+.timeline-item .time{color:#999;font-size:13px;display:block;margin:2px 0 6px}
+.timeline-item p{color:#666;font-size:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px}
+.card h4{color:#1a3c34;margin-bottom:8px}
+.site-footer{background:#111;color:#aaa;padding:40px 20px;text-align:center;font-size:13px;line-height:2;margin-top:60px}
+.site-footer a{color:#f5d67a;margin:0 12px}
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1a3a2a;color:#fff;border:none;cursor:pointer;font-size:18px;z-index:1000}
+@media(max-width:768px){.grid-3{grid-template-columns:1fr}.nav-link{font-size:13px;padding:4px 10px}}
+</style>
+</head>
+<body>
+<div class="top-bar" data-i18n="top">中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营</div>
+<header><div class="header-inner">
+<a class="logo" href="index.html"><span data-i18n="brand" style="display:inline;font-size:24px;color:#1a3a2a;font-weight:900">全球中医人才网</span><span>Global TCM Archive</span></a>
+<div class="head-right">
+<select id="language" class="lang-select" aria-label="选择语言 / Select Language">
+<option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+</select>
+<nav class="main-nav">
+<a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
+<a href="hall.html" class="nav-link" data-i18n="nav_hall">中医名人堂</a>
+<a href="international_orgs.html" class="nav-link" data-i18n="nav_intl">国际机构</a>
+<a href="region_orgs.html" class="nav-link" data-i18n="nav_region">区域机构</a>
+<a href="sources.html" class="nav-link active" data-i18n="nav_sources">中医来源</a>
+<a href="about.html" class="nav-link" data-i18n="nav_about">关于我们</a>
+</nav></div></div></header>
+<div class="section">
+<h2 data-i18n="title">中医来源 · 传承与创新</h2>
+<p style="color:#666" data-i18n="desc">这里收集整理了中医药的重要流派、代表性技法以及传承创新的相关资料，供学习参考与传承研究。</p>
+<div id="content"></div>
+</div>
+</main>
+<footer class="site-footer">
+<p data-i18n="footer_copy">© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营</p>
+<p><a href="disclaimer.html" data-i18n="disclaimer">免责声明</a><a href="terms.html" data-i18n="terms">服务条款</a><a href="privacy.html" data-i18n="privacy_link">隐私政策</a></p>
+</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
+<script>
+const I={
+'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',title:'中医来源 · 传承与创新',desc:'这里收集整理了中医药的重要流派、代表性技法以及传承创新的相关资料，供学习参考与传承研究。',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区由深圳市金凤凰财务管理咨询有限公司全权代理',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策'},
+'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',title:'中醫來源 · 傳承與創新',desc:'這裡收集整理了中醫藥的重要流派、代表性技法以及傳承創新的相關資料，供學習參考與傳承研究。',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策'},
+en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',title:'Origins of TCM · Heritage and Innovation',desc:'Major schools, representative techniques and materials on heritage and innovation in Chinese medicine, for study and research.',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy'},
+ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',title:'中医の源流 · 継承と革新',desc:'中医学の重要な流派、代表的な技法、継承と革新に関する資料を収録し、学習と研究に供します。',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー'},
+ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',title:'중의학의 원류 · 전승과 혁신',desc:'중의학의 주요 학파, 대표 기법, 전승과 혁신 자료를 모아 학습과 연구에 제공합니다.',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책'}
+};
+// 每项: [zh,zh说明,en,en说明,ja,ja说明,ko,ko说明]
+const sections=[
+{title:['📜 古代典籍','📜 Ancient Classics','📜 古代典籍','📜 고대 전적'],
+desc:['古代中医典籍是中医药理论的基石，记录了数千年医学智慧。','Ancient classics are the foundation of TCM theory.','古代の中医典籍は中医学理論の礎で、数千年の医学の知恵を記録しています。','고대 중의 전적은 중의약 이론의 기초로 수천 년의 의학 지혜를 기록했습니다.'],
+items:[
+['《黄帝内经》','理论基石，包括素问和灵枢两部分，提出天人相感、阴阳五行等核心概念','Huangdi Neijing','Theoretical foundation; yin-yang and five phases','『黄帝内経』','理論の礎。素問と霊枢からなり、陰陽五行などの核心概念を提示','『황제내경』','이론의 기초. 소문과 영추로 이루어져 음양오행 등 핵심 개념 제시'],
+['《伤寒杂病论》','临床范式，张仲景集大成，确立六经辨证体系','Shang Han Za Bing Lun','Clinical paradigm by Zhang Zhongjing','『傷寒雑病論』','臨床の範式。張仲景が集大成し、六経弁証体系を確立','『상한잡병론』','임상의 모범. 장중경이 집대성해 육경변증 체계 확립'],
+['《神农本草经》','药物源典，记载365味药性，是中药学的起点','Shennong Ben Cao Jing','Origin of materia medica, 365 substances','『神農本草経』','薬物の源典。365種の薬性を記載し、漢方薬学の起点','『신농본초경』','약물의 원전. 365가지 약성을 기록한 한약학의 출발점'],
+['《难经》','经络腧穴，针灸学的理论基础','Nan Jing','Meridians and acupoints; basis of acupuncture','『難経』','経絡と経穴。鍼灸学の理論的基礎','『난경』','경락과 경혈. 침구학의 이론적 기초'],
+['《千金要方》','医疗实践，孙思邈集大成，强调大医精诚','Qian Jin Yao Fang','Clinical practice compiled by Sun Simiao','『千金要方』','医療実践。孫思邈が集大成し、大医精誠を強調','『천금요방』','의료 실천. 손사막이 집대성해 대의정성을 강조']
+],
+timeline:[
+['黄帝内经 · 先秦至汉','约公元前200年','中国最古老的医学典籍，确立了中医的理论框架','Huangdi Neijing','Oldest medical classic, establishing the TCM framework','黄帝内経・先秦から漢','中国最古の医学典籍。中医の理論枠組みを確立','황제내경·선진에서 한나라','중국에서 가장 오래된 의학 전적. 중의 이론 틀 확립'],
+['伤寒杂病论 · 东汉','约公元200年','张仲景集大成，六经辨证，临证指导意义极大','Shang Han Za Bing Lun','Zhang Zhongjing; six-channel differentiation','傷寒雑病論・後漢','張仲景が集大成。六経弁証','상한잡병론·후한','장중경이 집대성. 육경변증'],
+['神农本草经 · 东汉','约公元200年','药物志的奠基之作，列举365味药材','Shennong Ben Cao Jing','Foundation of materia medica, 365 substances','神農本草経・後漢','薬物誌の礎。365種の生薬を列挙','신농본초경·후한','약물지의 기초. 365가지 약재 수록'],
+['千金要方 · 唐代','公元652年','孙思邈集大成，医学经典','Qian Jin Yao Fang','Compiled by Sun Simiao in 652','千金要方・唐','孫思邈が集大成した医学古典','천금요방·당나라','손사막이 집대성한 의학 고전'],
+['本草纲目 · 明代','公元1596年','李时珍历经27年完成，52卷，收药1892种','Compendium of Materia Medica','Li Shizhen, 52 volumes, 1,892 substances','本草綱目・明','李時珍が27年かけて完成。52巻、1892種収録','본초강목·명나라','이시진이 27년에 걸쳐 완성. 52권, 1892종 수록']
+]},
+{title:['🧘 代表性流派','🧘 Major Schools','🧘 代表的な流派','🧘 대표 학파'],
+desc:['中医在历代演变中形成了众多流派，每个流派都有其独特的理论体系和临床方法。','Many schools formed over the centuries, each with its own theory and method.','中医は歴代の変遷の中で多くの流派を形成し、それぞれ独自の理論と臨床方法を持ちます。','중의학은 역대를 거치며 많은 학파를 형성했고 각자 독특한 이론과 임상 방법을 갖습니다.'],
+items:[
+['伤寒学派','东汉张仲景始创，以六经辨证论治外感与杂病','Shang Han School','Founded by Zhang Zhongjing','傷寒学派','後漢の張仲景が創始。六経弁証で外感と雑病を治療','상한학파','후한 장중경이 창시. 육경변증으로 외감과 잡병 치료'],
+['寒凉学派','金代刘完素创立，主张六气皆从火化，善用寒凉药','Cold and Cool School','Founded by Liu Wansu','寒涼学派','金の劉完素が創立。六気は火から生じると主張','한량학파','금나라 유완소가 창립. 육기는 화에서 비롯된다고 주장'],
+['攻邪学派','金代张从正创立，主张邪去正安，善用汗吐下三法','Attacking Evil School','Founded by Zhang Congzheng','攻邪学派','金の張従正が創立。汗・吐・下の三法を用いる','공사학파','금나라 장종정이 창립. 한·토·하 삼법 활용'],
+['脾胃学派','金元李东垣创立，主张内伤脾胃百病由生，著《脾胃论》','Spleen-Stomach School','Founded by Li Dongyuan','脾胃学派','金元の李東垣が創立。『脾胃論』著者','비위학파','금원 이동원이 창립. 『비위론』 저자'],
+['滋阴学派','元代朱丹溪创立，主张阳常有余阴常不足，善用滋阴降火','Yin-Nourishing School','Founded by Zhu Danxi','滋陰学派','元の朱丹渓が創立。滋陰降火を用いる','자음학파','원나라 주단계가 창립. 자음강화 활용'],
+['温病学派','明清兴起，叶天士创卫气营血辨证，吴鞠通创三焦辨证','Warm Disease School','Ye Tianshi and Wu Jutong','温病学派','明清に興起。葉天士と呉鞠通が弁証を創始','온병학파','명청에 흥기. 엽천사와 오국통이 변증 창시'],
+['经方学派','近现代复兴，胡希恕、黄煌等强调方证对应、用原方','Classical Formula School','Modern revival; formula-pattern correspondence','経方学派','近現代に復興。方証対応と原方使用を強調','경방학파','근현대에 부흥. 방증 대응과 원방 사용 강조'],
+['中西医结合','现代趋势，屠呦呦等在青蒿素研究中实现中西融合','Integrated Medicine','Tu Youyou and artemisinin as a landmark','中西医結合','現代の潮流。屠呦呦のアルテミシニン研究が代表','중서의 결합','현대의 흐름. 투유유의 아르테미시닌 연구가 대표']
+],
+timeline:[
+['金元四大家','12-14世纪','刘完素、张从正、李东垣、朱丹溪，流派纷呈的黄金时代','Four Masters of Jin-Yuan','Liu Wansu, Zhang Congzheng, Li Dongyuan, Zhu Danxi','金元四大家','劉完素、張従正、李東垣、朱丹渓。流派が競う黄金時代','금원 사대가','유완소, 장종정, 이동원, 주단계. 학파가 번성한 황금시대'],
+['温病学派兴起 · 明清','16-19世纪','叶天士、薛雪、吴鞠通、王孟英，温病四大家','Warm Disease School','Ye Tianshi, Xue Xue, Wu Jutong, Wang Mengying','温病学派の興起・明清','葉天士、薛雪、呉鞠通、王孟英。温病四大家','온병학파 흥기·명청','엽천사, 설설, 오국통, 왕맹영. 온병 사대가'],
+['经方复兴 · 20世纪','1900年代至今','胡希恕、刘渡舟、黄煌等推动经方临床与研究','Classical Formula Revival','Hu Xishu, Liu Duzhou, Huang Huang','経方復興・20世紀','胡希恕、劉渡舟、黄煌らが経方臨床と研究を推進','경방 부흥·20세기','호희서, 유도주, 황황 등이 경방 임상과 연구 추진']
+]},
+{title:['🔬 现代研究','🔬 Modern Research','🔬 現代研究','🔬 현대 연구'],
+desc:['现代中医药研究融合传统智慧与现代科学，拓展了中医药的临床应用范围与学术深度。','Modern research combines traditional wisdom with modern science.','現代の中医学研究は伝統の知恵と現代科学を融合し、臨床応用と学術的深さを広げています。','현대 중의약 연구는 전통 지혜와 현대 과학을 융합해 임상 적용과 학술 깊이를 넓혔습니다.'],
+items:[
+['经络诊断学','经络检测仪、皮区诊断、经穴电阻测定','Meridian Diagnostics','Meridian detectors and acupoint measurement','経絡診断学','経絡測定器、皮区診断、経穴抵抗測定','경락진단학','경락 측정기, 피구 진단, 경혈 저항 측정'],
+['中医药美容','面部针灸美容、中药面膜、药浴熏蒸','TCM Beauty Care','Facial acupuncture and herbal masks','中医美容','顔面鍼灸美容、生薬パック、薬浴','중의약 미용','안면 침구 미용, 한약 팩, 약욕'],
+['食疗养生学','药食同源目录、体质分型食疗方、四季节气食养','Dietary Therapy','Food-medicine homology and constitution diets','食療養生学','薬食同源目録、体質別食療、四季の食養生','식료양생학','약식동원 목록, 체질별 식료, 사계절 식양생'],
+['中兽医/中草药养殖','畜禽中药防治、水产中草药饲料、宠物中医诊疗','Veterinary TCM','Herbal prevention in livestock and aquaculture','中獣医・生薬養殖','家畜の生薬予防、水産生薬飼料、ペット中医診療','중수의·한약 양식','가축 한약 예방, 수산 한약 사료, 반려동물 중의 진료'],
+['中医药国际标准化','ISO/TC249标准、WHO传统医学术语、中药材GAP/GMP','International Standardization','ISO/TC 249 and WHO terminology','中医国際標準化','ISO/TC249標準、WHO伝統医学用語、生薬GAP/GMP','중의약 국제 표준화','ISO/TC249 표준, WHO 전통의학 용어, 한약재 GAP/GMP'],
+['中医人工智能','智能辨证系统、中药新药研发AI、古籍数字化挖掘','TCM Artificial Intelligence','Intelligent differentiation and AI drug discovery','中医人工知能','知能弁証システム、生薬新薬開発AI、古籍デジタル化','중의 인공지능','지능 변증 시스템, 한약 신약 개발 AI, 고적 디지털화']
+],
+timeline:[
+['WHO传统医学战略','2002年起','WHO发布传统医学战略，推动全球认可','WHO Traditional Medicine Strategy','WHO strategy promoting global recognition','WHO伝統医学戦略','WHOが伝統医学戦略を発表し、世界の承認を推進','WHO 전통의학 전략','WHO가 전통의학 전략을 발표해 세계적 인정 추진'],
+['青蒿素与诺贝尔奖','2015年','屠呦呦因发现青蒿素获诺贝尔生理学或医学奖','Artemisinin and the Nobel Prize','Tu Youyou awarded the Nobel Prize in 2015','アルテミシニンとノーベル賞','屠呦呦がアルテミシニン発見でノーベル生理学・医学賞受賞','아르테미시닌과 노벨상','투유유가 아르테미시닌 발견으로 노벨 생리의학상 수상'],
+['中药新药研发AI · 2020s','2020年代','深度学习用于中药有效成分筛选与结构活性预测','AI in Herbal Drug Discovery','Deep learning for compound screening','生薬新薬開発AI','深層学習による有効成分の選別と活性予測','한약 신약 개발 AI','딥러닝을 활용한 유효 성분 선별과 활성 예측']
+]}
+];
+const cards=[
+{title:['四大经典','Four Classics','四大古典','사대 고전'],items:[
+['《黄帝内经》—— 理论基石','Huangdi Neijing','『黄帝内経』—— 理論の礎','『황제내경』—— 이론의 기초'],
+['《伤寒杂病论》—— 临床范式','Shang Han Za Bing Lun','『傷寒雑病論』—— 臨床の範式','『상한잡병론』—— 임상의 모범'],
+['《神农本草经》—— 药物源典','Shennong Ben Cao Jing','『神農本草経』—— 薬物の源典','『신농본초경』—— 약물의 원전'],
+['《难经》—— 经络腧穴','Nan Jing','『難経』—— 経絡と経穴','『난경』—— 경락과 경혈']]},
+{title:['重要著作','Important Works','重要な著作','중요 저작'],items:[
+['《金匮要略》','Jin Gui Yao Lue','『金匱要略』','『금궤요략』'],
+['《温病条辨》','Wen Bing Tiao Bian','『温病条弁』','『온병조변』'],
+['《本草纲目》','Compendium of Materia Medica','『本草綱目』','『본초강목』'],
+['《医学入门》','Yi Xue Ru Men','『医学入門』','『의학입문』']]},
+{title:['现代资源库','Modern Resources','現代資料庫','현대 자료원'],items:[
+['中国知网(CNKI)中医药库','CNKI TCM database','CNKI中医学データベース','CNKI 중의약 데이터베이스'],
+['中医药古籍数据库','TCM ancient books database','中医学古籍データベース','중의약 고적 데이터베이스'],
+['国家中医药管理局官网','National Administration of TCM','国家中医学管理局公式サイト','국가중의약관리국 공식 홈페이지'],
+['WHO传统医学策略','WHO traditional medicine strategy','WHO伝統医学戦略','WHO 전통의학 전략']]}
+];
+const resTitle=['📚 相关经典典籍与资源链接','📚 Classics and Resources','📚 関連古典と資料リンク','📚 관련 고전과 자료 링크'];
+const resDesc=['权威数据库和官方资源，供深入研究与参考。','Authoritative databases and official resources.','権威あるデータベースと公式資料。深い研究と参考に。','권위 있는 데이터베이스와 공식 자료. 심화 연구와 참고용.'];
+let lang='zh-CN';const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function idx(){return lang==='en'?1:lang==='ja'?2:lang==='ko'?3:0}
+function render(){
+ const i=idx(),o=i*2;
+ let html=sections.map(s=>{
+  const items=s.items.map(a=>'<li><strong>'+esc(a[o])+'</strong>—— '+esc(a[o+1])+'</li>').join('');
+  const tl=s.timeline.map(a=>'<div class="timeline-item"><h4>'+esc(a[o===0?0:o+1])+'</h4><span class="time">'+esc(a[1])+'</span><p>'+esc(a[o===0?2:o+2])+'</p></div>').join('');
+  return '<div class="source-category"><h3>'+esc(s.title[i])+'</h3><p>'+esc(s.desc[i])+'</p><ul class="source-list">'+items+'</ul></div><div class="timeline">'+tl+'</div>';
+ }).join('');
+ html+='<div class="source-category"><h3>'+esc(resTitle[i])+'</h3><p>'+esc(resDesc[i])+'</p><div class="grid-3">'+cards.map(c=>'<div class="card"><h4>'+esc(c.title[i])+'</h4><ul class="source-list">'+c.items.map(x=>'<li>'+esc(x[i])+'</li>').join('')+'</ul></div>').join('')+'</div></div>';
+ $('#content').innerHTML=html;
+}
+function setLang(next){lang=I[next]?next:'zh-CN';const t=I[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n]});$('#language').value=lang;try{localStorage.setItem('tcm-lang',lang)}catch(e){}render()}
+$('#language').addEventListener('change',e=>setLang(e.target.value));
+let init='zh-CN';try{init=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}setLang(init);
+</script>
+<script>
+// 页脚修正：五种语言统一
+(function(){
+  var F={
+    'zh-CN':{footer_copy:'© 2026 全球中医人才网 · Global TCM Talent Network',footer_operator:'全球运营：GOLDENPHONENIXCONSULTINGCO. INC.（美国）· 中国大陆地区独家代理：深圳市金凤凰财务管理咨询有限公司'},
+    'zh-TW':{footer_copy:'© 2026 全球中醫人才網 · Global TCM Talent Network',footer_operator:'全球營運：GOLDENPHONENIXCONSULTINGCO. INC.（美國）· 中國大陸地區獨家代理：深圳市金鳳凰財務管理諮詢有限公司'},
+    en:{footer_copy:'© 2026 Global TCM Talent Network',footer_operator:'Operated globally by GOLDENPHONENIXCONSULTINGCO. INC. (USA) · Exclusive agent in mainland China: Shenzhen Golden Phoenix Financial Management Consulting Co., Ltd.'},
+    ja:{footer_copy:'© 2026 世界中医学人材ネットワーク · Global TCM Talent Network',footer_operator:'世界運営：GOLDENPHONENIXCONSULTINGCO. INC.（米国）· 中国本土の独占代理店：深圳市金鳳凰財務管理コンサルティング有限公司'},
+    ko:{footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · Global TCM Talent Network',footer_operator:'글로벌 운영: GOLDENPHONENIXCONSULTINGCO. INC.(미국) · 중국 본토 독점 대리: 선전시 금봉황 재무관리 컨설팅 유한공사'}
+  };
+  for(var k in F){if(I[k]){I[k].footer_copy=F[k].footer_copy;I[k].footer_operator=F[k].footer_operator}}
+  var footer=document.querySelector('.site-footer');
+  if(footer&&!footer.querySelector('[data-i18n="footer_operator"]')){
+    var p=document.createElement('p');
+    p.setAttribute('data-i18n','footer_operator');
+    p.style.cssText='font-size:12px;opacity:.75;line-height:1.6';
+    footer.insertBefore(p,footer.children[1]||null);
+  }
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

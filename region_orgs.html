@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>区域机构 | 全球中医人才网</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFang SC,Microsoft YaHei,sans-serif;color:#222;line-height:1.8;background:#fffaf0}
+a{text-decoration:none!important}
+.top-bar{background:#1a3a2a;color:#fff;padding:8px 20px;font-size:13px;text-align:center}
+.header-inner{max-width:1150px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#1a3a2a}
+.logo span{display:block;font-size:12px;color:#b8860b;font-weight:400}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lang-select{padding:6px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-link{color:#1a3a2a;font-size:14px;font-weight:500;padding:6px 12px;border-radius:20px}
+.nav-link:hover{background:#f5f0dc;color:#b8860b}
+.nav-link.active{color:#b8860b;background:#fff}
+.section{max-width:1150px;margin:auto;padding:36px 20px}
+.section h2{font-size:27px;color:#1a3a2a;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.section h2::before{content:'';width:4px;height:27px;background:#c9a45c;border-radius:2px}
+.search-bar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.search-bar input,.search-bar select{padding:10px 14px;border:1px solid #ddd;border-radius:24px;font-size:14px;font-family:inherit;background:#fff}
+.search-bar input{flex:1;min-width:200px}
+.org-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.org-card{background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:24px}
+.org-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.org-card h3{font-size:17px;color:#1a3a2a;line-height:1.5}
+.org-card .en{font-size:12px;color:#999;margin:4px 0 10px}
+.meta{font-size:13px;color:#b8860b;font-weight:600;margin-bottom:8px}
+.desc{font-size:13px;color:#666;line-height:1.7;min-height:66px}
+.site{display:inline-block;margin-top:14px;padding:8px 18px;border:1px solid #c9a227;border-radius:20px;color:#c9a227;font-size:13px;font-weight:600}
+.site:hover{background:#c9a227;color:#fff}
+.empty{text-align:center;color:#999;padding:40px}
+.site-footer{background:#111;color:#aaa;padding:40px 20px;text-align:center;font-size:13px;line-height:2;margin-top:60px}
+.site-footer a{color:#f5d67a;margin:0 12px}
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1a3a2a;color:#fff;border:none;cursor:pointer;font-size:18px;z-index:1000}
+@media(max-width:900px){.org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.org-grid{grid-template-columns:1fr}.nav-link{font-size:13px;padding:4px 10px}}
+</style>
+</head>
+<body>
+<div class="top-bar" data-i18n="top">中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营</div>
+<header><div class="header-inner">
+<a class="logo" href="index.html"><span data-i18n="brand" style="display:inline;font-size:24px;color:#1a3a2a;font-weight:900">全球中医人才网</span><span>Global TCM Archive</span></a>
+<div class="head-right">
+<select id="language" class="lang-select" aria-label="选择语言 / Select Language">
+<option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+</select>
+<nav class="main-nav">
+<a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
+<a href="hall.html" class="nav-link" data-i18n="nav_hall">中医名人堂</a>
+<a href="international_orgs.html" class="nav-link" data-i18n="nav_intl">国际机构</a>
+<a href="region_orgs.html" class="nav-link active" data-i18n="nav_region">区域机构</a>
+<a href="sources.html" class="nav-link" data-i18n="nav_sources">中医来源</a>
+<a href="about.html" class="nav-link" data-i18n="nav_about">关于我们</a>
+</nav></div></div></header>
+<div class="section">
+<h2 data-i18n="title">区域机构</h2>
+<p style="color:#666" data-i18n="desc">按地区收录各国中医管理、教育与行业机构，了解中医在当地的发展与准入。</p>
+<div class="search-bar">
+<input id="q" type="search">
+<select id="region"></select>
+</div>
+<div class="org-grid" id="grid"></div>
+</div>
+</main>
+<footer class="site-footer">
+<p data-i18n="footer_copy">© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营</p>
+<p><a href="disclaimer.html" data-i18n="disclaimer">免责声明</a><a href="terms.html" data-i18n="terms">服务条款</a><a href="privacy.html" data-i18n="privacy_link">隐私政策</a></p>
+</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
+<script>
+const I={
+'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',title:'区域机构',desc:'按地区收录各国中医管理、教育与行业机构，了解中医在当地的发展与准入。',footer_copy:'© 2026 全球中医人才网 · 金凤凰咨询有限公司运营',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',search:'搜索机构名称、国家或城市',all:'全部地区',founded:'成立',visit:'访问官网',empty:'没有找到符合条件的机构',regions:{asia:'亚洲',europe:'欧洲',americas:'美洲',oceania:'大洋洲',africa:'非洲'}},
+'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',title:'區域機構',desc:'按地區收錄各國中醫管理、教育與行業機構，了解中醫在當地的發展與准入。',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',search:'搜尋機構名稱、國家或城市',all:'全部地區',founded:'成立',visit:'造訪官網',empty:'沒有找到符合條件的機構',regions:{asia:'亞洲',europe:'歐洲',americas:'美洲',oceania:'大洋洲',africa:'非洲'}},
+en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',title:'Regional Organizations',desc:'TCM regulatory, education and professional bodies by region, and local access rules.',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy',search:'Search name, country or city',all:'All regions',founded:'Founded',visit:'Official website',empty:'No organizations found',regions:{asia:'Asia',europe:'Europe',americas:'Americas',oceania:'Oceania',africa:'Africa'}},
+ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',title:'地域機関',desc:'各国の中医学管理、教育、業界機関を地域別に収録し、現地での発展と参入条件を紹介します。',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー',search:'機関名、国、都市を検索',all:'すべての地域',founded:'設立',visit:'公式サイト',empty:'該当する機関が見つかりません',regions:{asia:'アジア',europe:'ヨーロッパ',americas:'アメリカ大陸',oceania:'オセアニア',africa:'アフリカ'}},
+ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',title:'지역 기관',desc:'각국 중의학 관리, 교육, 업계 기관을 지역별로 수록해 현지 발전과 진입 조건을 소개합니다.',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책',search:'기관명, 국가, 도시 검색',all:'전체 지역',founded:'설립',visit:'공식 홈페이지',empty:'조건에 맞는 기관이 없습니다',regions:{asia:'아시아',europe:'유럽',americas:'아메리카',oceania:'오세아니아',africa:'아프리카'}}
+};
+const orgs=[
+{region:'asia',year:1955,url:'https://www.cacms.ac.cn',name:['中国中医科学院','China Academy of Chinese Medical Sciences','中国中医学科学院','중국중의과학원'],place:['中国 · 北京','China · Beijing','中国・北京','중국·베이징'],desc:['中国国家级中医药研究机构，屠呦呦青蒿素研究在此完成。','National TCM research institute where artemisinin was developed.','中国の国家級中医学研究機関。アルテミシニン研究がここで完成しました。','중국 국가급 중의약 연구 기관으로 아르테미시닌 연구가 이곳에서 완성됐습니다.']},
+{region:'asia',year:1986,url:'http://www.natcm.gov.cn',name:['国家中医药管理局','National Administration of TCM','国家中医学管理局','국가중의약관리국'],place:['中国 · 北京','China · Beijing','中国・北京','중국·베이징'],desc:['中国中医药行业主管部门，制定政策与行业标准。','China’s TCM regulator setting policy and standards.','中国の中医学業界主管部門。政策と業界標準を策定します。','중국 중의약 업계 주관 부서로 정책과 업계 표준을 제정합니다.']},
+{region:'asia',year:1999,url:'https://www.cmchk.org.hk',name:['香港中医药管理委员会','Chinese Medicine Council of Hong Kong','香港中医学管理委員会','홍콩중의약관리위원회'],place:['中国香港','Hong Kong, China','中国香港','중국 홍콩'],desc:['负责香港中医师注册与中药商发牌管理。','Regulates TCM practitioner registration in Hong Kong.','香港の中医師登録と生薬商の免許管理を担当します。','홍콩 중의사 등록과 한약상 면허 관리를 담당합니다.']},
+{region:'asia',year:1951,url:'https://www.akom.org',name:['大韩韩医师协会','Association of Korean Medicine','大韓韓医師協会','대한한의사협회'],place:['韩国 · 首尔','South Korea · Seoul','韓国・ソウル','한국·서울'],desc:['韩国韩医师行业组织，推动韩医学教育与医保纳入。','Korean medicine association advancing education and insurance coverage.','韓国の韓医師業界組織。韓医学教育と保険適用を推進します。','한국 한의사 업계 조직으로 한의학 교육과 건강보험 적용을 추진합니다.']},
+{region:'asia',year:1950,url:'https://www.jsam.jp',name:['日本东洋医学会','Japan Society for Oriental Medicine','日本東洋医学会','일본동양의학회'],place:['日本 · 东京','Japan · Tokyo','日本・東京','일본·도쿄'],desc:['日本汉方医学学术团体，推动汉方进入医疗保险。','Japanese Kampo society; Kampo is covered by national insurance.','日本の漢方医学学術団体。漢方の保険適用を推進します。','일본 한방의학 학술 단체로 한방의 건강보험 적용을 추진합니다.']},
+{region:'asia',year:2001,url:'https://www.moh.gov.sg',name:['新加坡中医管理委员会','Traditional Chinese Medicine Practitioners Board','シンガポール中医管理委員会','싱가포르 중의관리위원회'],place:['新加坡','Singapore','シンガポール','싱가포르'],desc:['负责新加坡中医师与针灸师注册管理。','Registers TCM and acupuncture practitioners in Singapore.','シンガポールの中医師と鍼灸師の登録管理を担当します。','싱가포르 중의사와 침구사 등록 관리를 담당합니다.']},
+{region:'europe',year:2001,url:'https://www.rchm.co.uk',name:['英国中草药注册协会','Register of Chinese Herbal Medicine','英国生薬登録協会','영국 한약등록협회'],place:['英国 · 伦敦','United Kingdom · London','イギリス・ロンドン','영국·런던'],desc:['英国中草药从业者自律注册机构，制定执业守则。','UK self-regulatory register for Chinese herbal practitioners.','英国の生薬従事者の自主登録機関。執業規範を定めます。','영국 한약 종사자 자율 등록 기관으로 업무 규범을 정합니다.']},
+{region:'europe',year:1978,url:'https://www.etcma.org',name:['欧洲中医协会','European Traditional Chinese Medicine Association','ヨーロッパ中医学協会','유럽중의학협회'],place:['欧洲多国','Across Europe','ヨーロッパ各国','유럽 각국'],desc:['欧洲各国中医协会联盟，推动教育标准与执业认可。','Federation of European TCM associations for education standards.','ヨーロッパ各国の中医学協会連盟。教育標準と執業認定を推進します。','유럽 각국 중의학협회 연맹으로 교육 표준과 업무 인정을 추진합니다.']},
+{region:'americas',year:1982,url:'https://www.nccaom.org',name:['美国针灸与东方医学认证委员会','NCCAOM','米国鍼灸・東洋医学認定委員会','미국 침구·동양의학 인증위원회'],place:['美国 · 华盛顿','USA · Washington DC','アメリカ・ワシントン','미국·워싱턴'],desc:['美国针灸师全国认证考试机构，多数州以其证书为执照依据。','US national acupuncture certification body used by most states.','米国の鍼灸師全国認定試験機関。多くの州が免許の根拠とします。','미국 침구사 전국 인증 시험 기관으로 대부분 주가 면허 근거로 삼습니다.']},
+{region:'americas',year:1994,url:'https://www.acaom.org',name:['美国针灸与东方医学教育认证委员会','ACAOM','米国鍼灸・東洋医学教育認定委員会','미국 침구·동양의학 교육인증위원회'],place:['美国 · 马里兰','USA · Maryland','アメリカ・メリーランド','미국·메릴랜드'],desc:['认证美国针灸与中医学校的教学质量与学位。','Accredits acupuncture and TCM schools in the US.','米国の鍼灸・中医学学校の教育品質と学位を認定します。','미국 침구·중의학 학교의 교육 품질과 학위를 인증합니다.']},
+{region:'americas',year:2001,url:'https://www.ctcma.bc.ca',name:['加拿大卑诗省中医针灸管理局','College of TCM Practitioners and Acupuncturists of BC','カナダBC州中医鍼灸管理局','캐나다 BC주 중의침구관리국'],place:['加拿大 · 温哥华','Canada · Vancouver','カナダ・バンクーバー','캐나다·밴쿠버'],desc:['北美最早立法管理中医的地区之一，负责注册与执业监管。','Among the first in North America to regulate TCM by law.','北米で最も早く中医を法制管理した地域の一つ。登録と監督を担当します。','북미에서 가장 먼저 중의학을 법으로 관리한 지역 중 하나로 등록과 감독을 담당합니다.']},
+{region:'oceania',year:2012,url:'https://www.ahpra.gov.au',name:['澳大利亚中医药管理局','Chinese Medicine Board of Australia','オーストラリア中医学管理局','호주 중의약관리국'],place:['澳大利亚 · 墨尔本','Australia · Melbourne','オーストラリア・メルボルン','호주·멜버른'],desc:['澳大利亚全国中医师与针灸师注册管理机构。','National registration board for TCM practitioners in Australia.','オーストラリア全国の中医師と鍼灸師の登録管理機関です。','호주 전국 중의사와 침구사 등록 관리 기관입니다.']},
+{region:'africa',year:1982,url:'https://ahpcsa.co.za',name:['南非相关卫生专业委员会','Allied Health Professions Council of South Africa','南アフリカ関連衛生専門職委員会','남아프리카 관련보건전문직위원회'],place:['南非 · 比勒陀利亚','South Africa · Pretoria','南アフリカ・プレトリア','남아프리카·프레토리아'],desc:['管理南非针灸与中医从业者注册，非洲中医立法代表。','Regulates acupuncture and TCM registration in South Africa.','南アフリカの鍼灸・中医従事者登録を管理します。','남아프리카 침구·중의 종사자 등록을 관리합니다.']}
+];
+let lang='zh-CN';const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function idx(){return lang==='en'?1:lang==='ja'?2:lang==='ko'?3:0}
+function render(){
+ const t=I[lang],i=idx(),q=$('#q').value.trim().toLowerCase(),region=$('#region').value;
+ $('#q').placeholder=t.search;
+ const cur=$('#region').value;
+ $('#region').innerHTML='<option value="">'+esc(t.all)+'</option>'+Object.keys(t.regions).map(k=>'<option value="'+k+'">'+esc(t.regions[k])+'</option>').join('');
+ $('#region').value=cur;
+ const list=orgs.filter(o=>(!region||o.region===region)&&(!q||o.name.join(' ').toLowerCase().includes(q)||o.place.join(' ').toLowerCase().includes(q)));
+ $('#grid').innerHTML=list.length?list.map(o=>'<article class="org-card"><h3>'+esc(o.name[i])+'</h3><p class="en">'+esc(o.name[1])+'</p><p class="meta">'+esc(o.place[i])+' · '+esc(t.regions[o.region])+' · '+esc(t.founded)+' '+o.year+'</p><p class="desc">'+esc(o.desc[i])+'</p><a class="site" href="'+o.url+'" target="_blank" rel="noopener">'+esc(t.visit)+' ↗</a></article>').join(''):'<p class="empty">'+esc(t.empty)+'</p>';
+}
+function setLang(next){lang=I[next]?next:'zh-CN';const t=I[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n]});$('#language').value=lang;try{localStorage.setItem('tcm-lang',lang)}catch(e){}render()}
+$('#language').addEventListener('change',e=>setLang(e.target.value));
+$('#q').addEventListener('input',render);$('#region').addEventListener('change',render);
+let init='zh-CN';try{init=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}setLang(init);
+</script>
+<script>
+// 页脚修正：五种语言统一
+(function(){
+  var F={
+    'zh-CN':{footer_copy:'© 2026 全球中医人才网 · Global TCM Talent Network',footer_operator:'全球运营：GOLDENPHONENIXCONSULTINGCO. INC.（美国）· 中国大陆地区独家代理：深圳市金凤凰财务管理咨询有限公司'},
+    'zh-TW':{footer_copy:'© 2026 全球中醫人才網 · Global TCM Talent Network',footer_operator:'全球營運：GOLDENPHONENIXCONSULTINGCO. INC.（美國）· 中國大陸地區獨家代理：深圳市金鳳凰財務管理諮詢有限公司'},
+    en:{footer_copy:'© 2026 Global TCM Talent Network',footer_operator:'Operated globally by GOLDENPHONENIXCONSULTINGCO. INC. (USA) · Exclusive agent in mainland China: Shenzhen Golden Phoenix Financial Management Consulting Co., Ltd.'},
+    ja:{footer_copy:'© 2026 世界中医学人材ネットワーク · Global TCM Talent Network',footer_operator:'世界運営：GOLDENPHONENIXCONSULTINGCO. INC.（米国）· 中国本土の独占代理店：深圳市金鳳凰財務管理コンサルティング有限公司'},
+    ko:{footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · Global TCM Talent Network',footer_operator:'글로벌 운영: GOLDENPHONENIXCONSULTINGCO. INC.(미국) · 중국 본토 독점 대리: 선전시 금봉황 재무관리 컨설팅 유한공사'}
+  };
+  for(var k in F){if(I[k]){I[k].footer_copy=F[k].footer_copy;I[k].footer_operator=F[k].footer_operator}}
+  var footer=document.querySelector('.site-footer');
+  if(footer&&!footer.querySelector('[data-i18n="footer_operator"]')){
+    var p=document.createElement('p');
+    p.setAttribute('data-i18n','footer_operator');
+    p.style.cssText='font-size:12px;opacity:.75;line-height:1.6';
+    footer.insertBefore(p,footer.children[1]||null);
+  }
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

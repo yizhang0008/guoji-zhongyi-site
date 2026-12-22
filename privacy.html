@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私政策 | 全球中医人才网</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFang SC,Microsoft YaHei,sans-serif;color:#222;line-height:1.9;background:#fffaf0}
+a{text-decoration:none!important}
+.top-bar{background:#1a3a2a;color:#fff;padding:8px 20px;font-size:13px;text-align:center}
+.header-inner{max-width:1150px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#1a3a2a}
+.logo span{display:block;font-size:12px;color:#b8860b;font-weight:400}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lang-select{padding:6px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-link{color:#1a3a2a;font-size:14px;font-weight:500;padding:6px 12px;border-radius:20px}
+.nav-link:hover{background:#f5f0dc;color:#b8860b}
+.section{max-width:900px;margin:40px auto;padding:0 20px}
+.section h1{font-size:30px;color:#1a3a2a;text-align:center;margin-bottom:8px}
+.updated{text-align:center;color:#999;font-size:13px;margin-bottom:32px}
+.box{background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:36px}
+.box h3{color:#1a3a2a;font-size:18px;margin:24px 0 10px}
+.box h3:first-child{margin-top:0}
+.box p{color:#444;font-size:15px;margin-bottom:14px}
+.site-footer{background:#111;color:#aaa;padding:40px 20px;text-align:center;font-size:13px;line-height:2;margin-top:60px}
+.site-footer a{color:#f5d67a;margin:0 12px}
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1a3a2a;color:#fff;border:none;cursor:pointer;font-size:18px;z-index:1000}
+@media(max-width:768px){.box{padding:24px 20px}.nav-link{font-size:13px;padding:4px 10px}}
+</style>
+</head>
+<body>
+<div class="top-bar" data-i18n="top">中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营</div>
+<header><div class="header-inner">
+<a class="logo" href="index.html"><span data-i18n="brand" style="display:inline;font-size:24px;color:#1a3a2a;font-weight:900">全球中医人才网</span><span>Global TCM Archive</span></a>
+<div class="head-right">
+<select id="language" class="lang-select" aria-label="选择语言 / Select Language">
+<option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+</select>
+<nav class="main-nav">
+<a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
+<a href="hall.html" class="nav-link" data-i18n="nav_hall">中医名人堂</a>
+<a href="international_orgs.html" class="nav-link" data-i18n="nav_intl">国际机构</a>
+<a href="region_orgs.html" class="nav-link" data-i18n="nav_region">区域机构</a>
+<a href="sources.html" class="nav-link" data-i18n="nav_sources">中医来源</a>
+<a href="about.html" class="nav-link" data-i18n="nav_about">关于我们</a>
+</nav></div></div></header>
+<main class="section">
+<h1 data-i18n="title">隐私政策</h1>
+<p class="updated" data-i18n="updated">最后更新：2026年</p>
+<div class="box" id="content"></div>
+</main>
+<footer class="site-footer">
+<p data-i18n="footer_copy">© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营</p>
+<p><a href="disclaimer.html" data-i18n="disclaimer">免责声明</a><a href="terms.html" data-i18n="terms">服务条款</a><a href="privacy.html" data-i18n="privacy_link">隐私政策</a></p>
+</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
+<script>
+const I={
+'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',title:'隐私政策',updated:'最后更新：2026年',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策'},
+'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',title:'隱私政策',updated:'最後更新：2026年',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策'},
+en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',title:'Privacy Policy',updated:'Last updated: 2026',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy'},
+ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',title:'プライバシーポリシー',updated:'最終更新：2026年',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー'},
+ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',title:'개인정보 정책',updated:'최종 업데이트: 2026년',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책'}
+};
+const C={
+zh:[['一、我们收集什么','本站以档案展示为主。您主动提交入库时，我们收集姓名、擅长、城市、简介，以及您自愿提供的证书、照片等审核资料。您通过邮件联系我们时，我们收集您的邮箱地址与邮件内容。浏览本站时，服务器可能记录访问时间、页面与浏览器类型等基本日志。'],
+['二、我们不收集什么','我们不要求您提供身份证号、护照号等政府证件号码，请勿通过邮件或留言发送此类信息。我们不收集患者的病历、诊断与用药信息，本站也不是医疗记录系统。'],
+['三、公开与不公开','档案中的姓名、擅长、城市、简介经您同意后公开展示。联系方式不公开展示。证书图片中的敏感信息应打码后提交，我们展示时也会做遮盖处理。'],
+['四、语言偏好','本站将您选择的语言保存在您自己浏览器的本地存储中，仅用于下次打开时显示同一语言，不上传服务器。清除浏览器数据即可删除。'],
+['五、信息用途','收集的信息仅用于档案展示、分类审核、信任标识、回复咨询与维护网站安全。我们不出售个人数据，不将档案数据用于与中医传承无关的商业营销。赞助运营方不获取用户数据所有权。'],
+['六、信息共享','除法律要求、或为完成您申请的审核核实所必需外，我们不向第三方共享您的非公开信息。页面中的机构官网链接跳转后，适用该机构自己的隐私政策。'],
+['七、保存与删除','档案按长期传承目的保存。您可随时通过联系邮箱申请更正、隐藏或删除您的全部档案与个人数据，我们核实身份后处理。已故医师档案如家属提出异议，我们同样核查处理。'],
+['八、安全','我们采取合理的技术与管理措施保护数据，但互联网传输无法保证绝对安全。请勿发送密码等敏感信息给我们。'],
+['九、未成年人','本站面向成年从业者与公众文化学习。未成年人提交个人档案应取得监护人同意。'],
+['十、政策更新与联系','本政策更新后在本页公布。隐私疑问与删除申请：info@guojizhongyi.cc.cd']],
+en:[['1. What we collect','When you submit a listing we collect name, specialty, city, biography and any certificates or photos you voluntarily provide for review. Emails give us your address and message. Servers may log visit time, pages and browser type.'],
+['2. What we do not collect','We never ask for government ID or passport numbers; do not send them. We do not collect patient records, diagnoses or medication information.'],
+['3. Public and private','Name, specialty, city and biography are shown publicly with your consent. Contact details are not public. Sensitive parts of certificates should be masked before submission and are covered when displayed.'],
+['4. Language preference','Your language choice is stored only in your browser local storage, never uploaded. Clear browser data to remove it.'],
+['5. How we use information','Only for listing display, category review, trust marks, replies and site security. We do not sell personal data. The sponsoring operator does not own user data.'],
+['6. Sharing','We do not share non-public information except where legally required or necessary for a review you requested. External institution sites have their own policies.'],
+['7. Retention and deletion','Archives are kept long-term for heritage. You may request correction, hiding or deletion of all your data by email; we act after identity verification.'],
+['8. Security','We use reasonable safeguards, but internet transmission cannot be absolutely secure. Never send passwords.'],
+['9. Minors','Listings by minors require guardian consent.'],
+['10. Updates and contact','Updates appear on this page. Privacy questions and deletion requests: info@guojizhongyi.cc.cd']],
+ja:[['一、収集する情報','掲載を投稿する際、氏名、専門、都市、略歴と、任意で提出する証明書や写真を収集します。メール連絡ではアドレスと内容を収集します。サーバーは訪問時刻、ページ、ブラウザ種別を記録する場合があります。'],
+['二、収集しない情報','政府発行の身分証番号やパスポート番号は求めません。送らないでください。患者の病歴、診断、服薬情報は収集しません。'],
+['三、公開と非公開','氏名、専門、都市、略歴は同意のうえ公開します。連絡先は公開しません。証明書の機密部分は伏せて提出し、表示時も隠します。'],
+['四、言語設定','選択した言語はブラウザのローカルストレージにのみ保存され、サーバーへ送信されません。'],
+['五、利用目的','掲載表示、分類審査、信頼表示、返信、サイト安全のためだけに使います。個人データを販売しません。協賛運営者は利用者データの所有権を持ちません。'],
+['六、共有','法律で求められる場合や、申請した審査に必要な場合を除き、非公開情報を第三者と共有しません。'],
+['七、保存と削除','アーカイブは継承のため長期保存します。メールで訂正、非表示、全削除を申請できます。本人確認のうえ対応します。'],
+['八、安全','合理的な保護措置を取りますが、インターネット送信の絶対的安全は保証できません。パスワードを送らないでください。'],
+['九、未成年者','未成年者の掲載には保護者の同意が必要です。'],
+['十、更新と連絡','更新は本ページで公表します。プライバシーの質問と削除申請：info@guojizhongyi.cc.cd']],
+ko:[['1. 수집하는 정보','등록을 제출할 때 이름, 전문 분야, 도시, 약력과 자발적으로 제출한 자격증, 사진을 수집합니다. 이메일 연락 시 주소와 내용을 수집합니다. 서버는 방문 시간, 페이지, 브라우저 종류를 기록할 수 있습니다.'],
+['2. 수집하지 않는 정보','정부 신분증 번호나 여권 번호를 요구하지 않으니 보내지 마세요. 환자 병력, 진단, 복약 정보는 수집하지 않습니다.'],
+['3. 공개와 비공개','이름, 전문 분야, 도시, 약력은 동의 후 공개합니다. 연락처는 공개하지 않습니다. 자격증 민감 부분은 가려서 제출하고 표시할 때도 가립니다.'],
+['4. 언어 설정','선택한 언어는 브라우저 로컬 저장소에만 저장되며 서버로 전송되지 않습니다.'],
+['5. 이용 목적','등록 표시, 분류 심사, 신뢰 표시, 답변, 사이트 보안을 위해서만 사용합니다. 개인 데이터를 판매하지 않습니다. 후원 운영사는 사용자 데이터 소유권을 갖지 않습니다.'],
+['6. 공유','법적 요구나 신청한 심사에 필요한 경우를 제외하고 비공개 정보를 제3자와 공유하지 않습니다.'],
+['7. 보관과 삭제','기록은 전승을 위해 장기 보관합니다. 이메일로 정정, 숨김, 전체 삭제를 신청할 수 있으며 본인 확인 후 처리합니다.'],
+['8. 보안','합리적인 보호 조치를 취하지만 인터넷 전송의 절대적 안전은 보장할 수 없습니다. 비밀번호를 보내지 마세요.'],
+['9. 미성년자','미성년자 등록에는 보호자 동의가 필요합니다.'],
+['10. 업데이트와 연락','업데이트는 이 페이지에 공개합니다. 개인정보 문의와 삭제 신청: info@guojizhongyi.cc.cd']]
+};
+let lang='zh-CN';const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const c=(lang==='zh-CN'||lang==='zh-TW')?C.zh:(C[lang]||C.en);$('#content').innerHTML=c.map(x=>'<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p>').join('')}
+function setLang(next){lang=I[next]?next:'zh-CN';const t=I[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n]});$('#language').value=lang;try{localStorage.setItem('tcm-lang',lang)}catch(e){}render()}
+$('#language').addEventListener('change',e=>setLang(e.target.value));
+let init='zh-CN';try{init=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}setLang(init);
+</script>
+<script>
+// 页脚修正：五种语言统一
+(function(){
+  var F={
+    'zh-CN':{footer_copy:'© 2026 全球中医人才网 · Global TCM Talent Network',footer_operator:'全球运营：GOLDENPHONENIXCONSULTINGCO. INC.（美国）· 中国大陆地区独家代理：深圳市金凤凰财务管理咨询有限公司'},
+    'zh-TW':{footer_copy:'© 2026 全球中醫人才網 · Global TCM Talent Network',footer_operator:'全球營運：GOLDENPHONENIXCONSULTINGCO. INC.（美國）· 中國大陸地區獨家代理：深圳市金鳳凰財務管理諮詢有限公司'},
+    en:{footer_copy:'© 2026 Global TCM Talent Network',footer_operator:'Operated globally by GOLDENPHONENIXCONSULTINGCO. INC. (USA) · Exclusive agent in mainland China: Shenzhen Golden Phoenix Financial Management Consulting Co., Ltd.'},
+    ja:{footer_copy:'© 2026 世界中医学人材ネットワーク · Global TCM Talent Network',footer_operator:'世界運営：GOLDENPHONENIXCONSULTINGCO. INC.（米国）· 中国本土の独占代理店：深圳市金鳳凰財務管理コンサルティング有限公司'},
+    ko:{footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · Global TCM Talent Network',footer_operator:'글로벌 운영: GOLDENPHONENIXCONSULTINGCO. INC.(미국) · 중국 본토 독점 대리: 선전시 금봉황 재무관리 컨설팅 유한공사'}
+  };
+  for(var k in F){if(I[k]){I[k].footer_copy=F[k].footer_copy;I[k].footer_operator=F[k].footer_operator}}
+  var footer=document.querySelector('.site-footer');
+  if(footer&&!footer.querySelector('[data-i18n="footer_operator"]')){
+    var p=document.createElement('p');
+    p.setAttribute('data-i18n','footer_operator');
+    p.style.cssText='font-size:12px;opacity:.75;line-height:1.6';
+    footer.insertBefore(p,footer.children[1]||null);
+  }
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
