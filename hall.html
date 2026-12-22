@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医名人堂 | 全球中医人才网</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFang SC,Microsoft YaHei,sans-serif;color:#222;line-height:1.8;background:#fffaf0}
+a{text-decoration:none!important}
+.top-bar{background:#1a3a2a;color:#fff;padding:8px 20px;font-size:13px;text-align:center}
+.header-inner{max-width:1150px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#1a3a2a}
+.logo span{display:block;font-size:12px;color:#b8860b;font-weight:400}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lang-select{padding:6px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-link{color:#1a3a2a;font-size:14px;font-weight:500;padding:6px 12px;border-radius:20px}
+.nav-link:hover{background:#f5f0dc;color:#b8860b}
+.nav-link.active{color:#b8860b;background:#fff}
+.section{max-width:1150px;margin:auto;padding:36px 20px}
+.section h2{font-size:27px;color:#1a3a2a;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.section h2::before{content:'';width:4px;height:27px;background:#c9a45c;border-radius:2px}
+.tab-bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.tab-btn{padding:10px 20px;border-radius:24px;border:1px solid #e8e8e8;background:#fff;color:#666;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.tab-btn:hover{border-color:#c9a227;color:#c9a227}
+.tab-btn.active{background:#c9a227;border-color:#c9a227;color:#fff}
+.doctor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hall-card{position:relative;background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:24px;overflow:visible;transition:all .3s}
+.hall-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.hall-card.has-candles{padding:24px 48px}
+.side-candles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.candle{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:23px;height:53px;background:linear-gradient(#fff3b2,#f0c45e);border-radius:4px 4px 2px 2px;border:1px solid #e5d9a8}
+.candle:nth-child(2){left:auto;right:8px}
+.candle i{position:absolute;top:-12px;left:7px;width:8px;height:13px;border-radius:60% 60% 48% 48%;background:#ffb900;box-shadow:0 0 7px #ffcb55;animation:flicker .5s ease-in-out infinite alternate}
+.candle.lv4 i{background:#c77dff;box-shadow:0 0 10px #c77dff}
+.candle.lv5 i{background:linear-gradient(#ffe900,#ff1493,#8b00ff);box-shadow:0 0 12px #ff1493;width:11px;height:16px;left:5px;top:-15px}
+@keyframes flicker{from{transform:scale(1)}to{transform:scale(1.12)}}
+.card-inner{position:relative;z-index:1;text-align:center}
+.avatar{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;margin:0 auto 12px}
+.avatar-1{background:#0B3D2E}.avatar-2{background:#1A7A3A}.avatar-3{background:#B77900}
+.card-inner h3{font-size:18px;color:#1a3a2a}
+.card-inner h3 span{display:block;font-size:12px;color:#666;font-weight:400;margin-top:2px}
+.specialty{color:#c9a227;font-size:13px;font-weight:600;margin:8px 0}
+.legacy{color:#666;font-size:13px;line-height:1.6;margin:8px 0;min-height:42px}
+.energy-wrap{background:#e8e8e8;border-radius:10px;height:8px;margin:16px 0 4px;overflow:hidden}
+.energy-bar{height:100%;border-radius:10px;transition:width .5s}
+.energy-labels{display:flex;justify-content:space-between;font-size:11px;color:#999}
+.heart-btn{width:100%;padding:12px;border-radius:24px;border:1px solid #c9a227;background:#fff;color:#c9a227;cursor:pointer;font-size:14px;font-weight:600;margin-top:16px;font-family:inherit}
+.heart-btn:hover:not(:disabled){background:#c9a227;color:#fff}
+.heart-btn:disabled{opacity:.6;cursor:default;background:#f5f0dc}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.actions button{font:inherit;font-size:13px;padding:7px 14px;cursor:pointer;border-radius:22px}
+.btn-msg{background:#fff;color:#1a3a2a;border:1px solid #c8d1c9}
+.commentbox{padding:10px 0;border-top:1px solid #eee;margin-top:10px;font-size:12px;text-align:left}
+.commentbox textarea{display:block;width:100%;margin:5px 0;padding:9px;border:1px solid #ddd;border-radius:8px}
+.commentbox button{border:0;background:#1a3a2a;color:#fff;border-radius:18px;padding:7px 12px;cursor:pointer}
+.commentlist p{padding:7px;background:#f7f5ed;margin:6px 0;overflow-wrap:anywhere}
+.site-footer{background:#111;color:#aaa;padding:40px 20px;text-align:center;font-size:13px;line-height:2;margin-top:60px}
+.site-footer a{color:#f5d67a;margin:0 12px}
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1a3a2a;color:#fff;border:none;cursor:pointer;font-size:18px;z-index:1000}
+@media(max-width:900px){.doctor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.doctor-grid{grid-template-columns:1fr}.hall-card.has-candles{padding:20px 45px}.nav-link{font-size:13px;padding:4px 10px}}
+</style>
+</head>
+<body>
+<div class="top-bar" data-i18n="top">中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营</div>
+<header><div class="header-inner">
+<a class="logo" href="index.html"><span data-i18n="brand" style="display:inline;font-size:24px;color:#1a3a2a;font-weight:900">全球中医人才网</span><span>Global TCM Archive</span></a>
+<div class="head-right">
+<select id="language" class="lang-select" aria-label="选择语言 / Select Language">
+<option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+</select>
+<nav class="main-nav">
+<a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
+<a href="hall.html" class="nav-link active" data-i18n="nav_hall">中医名人堂</a>
+<a href="international_orgs.html" class="nav-link" data-i18n="nav_intl">国际机构</a>
+<a href="region_orgs.html" class="nav-link" data-i18n="nav_region">区域机构</a>
+<a href="sources.html" class="nav-link" data-i18n="nav_sources">中医来源</a>
+<a href="about.html" class="nav-link" data-i18n="nav_about">关于我们</a>
+</nav></div></div></header>
+<div class="section">
+<h2 data-i18n="hall_title">中医名人堂</h2>
+<p style="color:#666" data-i18n="hall_desc">收录古今中医名家，在世名家排在最前，已故先贤点亮蜡烛缅怀，传承中医精华。</p>
+<div class="tab-bar" id="tab-bar"></div>
+<div class="doctor-grid" id="grid"></div>
+</div>
+</main>
+<footer class="site-footer">
+<p data-i18n="footer_copy">© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营</p>
+<p><a href="disclaimer.html" data-i18n="disclaimer">免责声明</a><a href="terms.html" data-i18n="terms">服务条款</a><a href="privacy.html" data-i18n="privacy_link">隐私政策</a></p>
+</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
+<script>
+const I={
+'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',hall_title:'中医名人堂',hall_desc:'收录古今中医名家，在世名家排在最前，已故先贤点亮蜡烛缅怀，传承中医精华。',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区由深圳市金凤凰财务管理咨询有限公司全权代理',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',tabs:['当代在世名家','古代先贤','近现代名家','当代已故名家'],respect:'敬意值',remember:'缅怀',done:'已敬意',msg:'留言',send_msg:'发表留言',visitor:'访客',next:'下一档',max:'已达最高档'},
+'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',hall_title:'中醫名人堂',hall_desc:'收錄古今中醫名家，在世名家排在最前，已故先賢點亮蠟燭緬懷，傳承中醫精華。',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',tabs:['當代在世名家','古代先賢','近現代名家','當代已故名家'],respect:'敬意值',remember:'緬懷',done:'已敬意',msg:'留言',send_msg:'發表留言',visitor:'訪客',next:'下一檔',max:'已達最高檔'},
+en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',hall_title:'TCM Hall of Fame',hall_desc:'Great TCM masters past and present. Living masters come first; candles are lit in remembrance of those who have passed.',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy',tabs:['Living Masters','Ancient Sages','Modern Masters','Recently Deceased'],respect:'Respect',remember:'Remembrance',done:'Respected',msg:'Message',send_msg:'Post message',visitor:'Visitor',next:'Next',max:'Max level'},
+ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',hall_title:'中医名人堂',hall_desc:'古今の中医学の名家を収録。存命の名家を先に、故人にはろうそくを灯して追悼します。',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー',tabs:['現代の存命名家','古代の先賢','近現代の名家','現代の故人'],respect:'敬意値',remember:'追悼',done:'送信済み',msg:'メッセージ',send_msg:'投稿する',visitor:'訪問者',next:'次',max:'最高レベル'},
+ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',hall_title:'중의학 명예의 전당',hall_desc:'고금의 중의학 명가를 수록합니다. 생존 명가를 먼저, 고인에게는 촛불을 밝혀 추모합니다.',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책',tabs:['현대 생존 명가','고대 선현','근현대 명가','현대 고인'],respect:'존경 지수',remember:'추모',done:'표현 완료',msg:'메시지',send_msg:'메시지 게시',visitor:'방문자',next:'다음 단계',max:'최고 단계'}
+};
+const DYNASTY={'现代':{en:'Contemporary',ja:'現代',ko:'현대'},'战国':{en:'Warring States',ja:'戦国',ko:'전국시대'},'东汉':{en:'Eastern Han',ja:'後漢',ko:'후한'},'晋':{en:'Jin Dynasty',ja:'晋',ko:'진나라'},'隋':{en:'Sui Dynasty',ja:'隋',ko:'수나라'},'唐':{en:'Tang Dynasty',ja:'唐',ko:'당나라'},'金元':{en:'Jin-Yuan',ja:'金・元',ko:'금·원'},'元':{en:'Yuan Dynasty',ja:'元',ko:'원나라'},'明':{en:'Ming Dynasty',ja:'明',ko:'명나라'},'清':{en:'Qing Dynasty',ja:'清',ko:'청나라'},'清末':{en:'Late Qing',ja:'清末',ko:'청나라 말기'},'清末民初':{en:'Late Qing to Early Republic',ja:'清末民初',ko:'청말민국초'},'民国':{en:'Republic of China era',ja:'民国',ko:'민국 시기'}};
+// [姓名,朝代,类别,擅长,简介,敬意值,擅长EN,简介EN,擅长JA,简介JA,擅长KO,简介KO]
+const people=[
+['张伯礼','现代','living','心血管/中药','中国工程院院士，中医药现代化领军人物',28900,'Cardiovascular / Herbal medicine','Academician, leader in TCM modernization','循環器・漢方薬','中国工程院院士、中医薬現代化の指導者','심혈관·한약','중국공정원 원사, 중의약 현대화 선도자'],
+['屠呦呦','现代','living','中药学','诺贝尔奖得主，发现青蒿素',31000,'Herbal medicine','Nobel laureate, discoverer of artemisinin','漢方薬学','ノーベル賞受賞者、アルテミシニンの発見者','한약학','노벨상 수상자, 아르테미시닌 발견자'],
+['陈可冀','现代','living','中西医结合','中西医结合泰斗，中国工程院院士',24500,'Integrated medicine','Pioneer of integrated medicine, academician','中西医結合','中西医結合の泰斗、中国工程院院士','중서의 결합','중서의 결합의 태두, 중국공정원 원사'],
+['王阶','现代','living','心血管','冠心病中医诊疗权威，中国中医科学院院长',22800,'Cardiovascular','Authority on coronary heart disease in TCM','循環器','冠心病中医診療の権威','심혈관','관상동맥질환 중의 진료 권위자'],
+['黄煌','现代','living','经方','经方大师，著《张仲景用药法度》',21200,'Classical formulas','Master of classical formulas','経方','経方の大家','경방','경방 대가'],
+['扁鹊','战国','ancient','脉诊/内科','脉学祖师，创望闻问切四诊法',24800,'Pulse diagnosis','Founder of the four diagnostic methods','脈診・内科','脈学の祖、四診法を創始','맥진·내과','맥학의 시조, 사사진법 창시'],
+['张仲景','东汉','ancient','辨证论治','《伤寒杂病论》作者，被尊为医圣，创立六经辨证体系',28500,'Pattern differentiation','Author of Shang Han Za Bing Lun, the Medical Sage','弁証論治','『傷寒雑病論』の著者、医聖','변증론치','『상한잡병론』 저자, 의성'],
+['华佗','东汉','ancient','外科/正骨','外科鼻祖，发明麻沸散，创五禽戏',26200,'Surgery','Pioneer of surgery, inventor of Mafeisan','外科・整骨','外科の鼻祖、麻沸散を発明','외과·정골','외과의 시조, 마비산 발명'],
+['皇甫谧','晋','ancient','针灸','《针灸甲乙经》作者，针灸学奠基人',18900,'Acupuncture','Author of the first acupuncture classic','鍼灸','『鍼灸甲乙経』の著者、鍼灸学の礎','침구','『침구갑을경』 저자, 침구학 기초 확립'],
+['王叔和','晋','ancient','脉学','《脉经》作者，系统整理脉学理论',15600,'Pulse studies','Author of the Pulse Classic','脈学','『脈経』の著者','맥학','『맥경』 저자'],
+['葛洪','晋','ancient','急救/炼丹','《肘后备急方》作者，道教医学代表人物',12300,'Emergency medicine','Author of Handbook of Prescriptions for Emergencies','救急','『肘後備急方』の著者','응급의학','『주후비급방』 저자'],
+['巢元方','隋','ancient','病因学','《诸病源候论》作者，首述病因病理',9800,'Etiology','First systematic work on causes of disease','病因学','『諸病源候論』の著者','병인학','『제병원후론』 저자'],
+['孙思邈','唐','ancient','内科/养生','《千金要方》作者，被尊为药王，提出大医精诚',22400,'Internal medicine','The King of Medicine, author of Qian Jin Yao Fang','内科・養生','『千金要方』の著者、薬王','내과·양생','『천금요방』 저자, 약왕'],
+['王冰','唐','ancient','内经注疏','注《黄帝内经素问》，补入七篇大论',7800,'Classic commentary','Commentator on the Huangdi Neijing','内経注釈','『黄帝内経素問』に注釈','내경 주석','『황제내경소문』 주석'],
+['刘完素','金元','ancient','火热病','寒凉学派创始人，主张六气皆从火化',6500,'Heat diseases','Founder of the Cold and Cool school','火熱病','寒涼学派の創始者','화열병','한량학파 창시자'],
+['张从正','金元','ancient','攻下法','攻邪学派创始人，主张邪去正安',5900,'Purgation','Founder of the Attacking Evil school','攻下法','攻邪学派の創始者','공하법','공 사학파 창시자'],
+['李东垣','金元','ancient','脾胃','脾胃学派创始人，著《脾胃论》',18200,'Spleen-stomach','Founder of the Spleen-Stomach school','脾胃','脾胃学派の創始者、『脾胃論』著者','비위','비위학파 창시자, 『비위론』 저자'],
+['朱丹溪','元','ancient','滋阴降火','滋阴学派创始人，著《格致余论》',5200,'Yin nourishing','Founder of the Yin-Nourishing school','滋陰降火','滋陰学派の創始者','자음강화','자음학파 창시자'],
+['滑伯仁','元','ancient','针灸','针灸理论集大成者',4100,'Acupuncture','Synthesizer of acupuncture theory','鍼灸','鍼灸理論の集大成者','침구','침구 이론 집대성자'],
+['李时珍','明','ancient','中药学','《本草纲目》作者，历经27年完成52卷巨著',31000,'Materia medica','Author of the Compendium of Materia Medica','漢方薬学','『本草綱目』の著者、27年で52巻を完成','한약학','『본초강목』 저자, 27년에 걸쳐 52권 완성'],
+['张景岳','明','ancient','温补','《景岳全书》作者，温补学派代表',16800,'Warming tonification','Author of Jing Yue Quan Shu','温補','『景岳全書』の著者、温補学派代表','온보','『경악전서』 저자, 온보학파 대표'],
+['叶天士','清','modern','温病','《温热论》作者，温病学派奠基人',14500,'Warm diseases','Founder of the Warm Disease school','温病','『温熱論』の著者、温病学派の礎','온병','『온열론』 저자, 온병학파 기초 확립'],
+['吴鞠通','清','modern','温病','《温病条辨》作者，创立三焦辨证',13200,'Warm diseases','Creator of triple-burner differentiation','温病','『温病条弁』の著者、三焦弁証を創始','온병','『온병조변』 저자, 삼초변증 창시'],
+['王孟英','清','modern','温病/养生','《温热经纬》作者，温病四大家之一',11800,'Warm diseases','One of the four great warm-disease masters','温病・養生','『温熱経緯』の著者、温病四大家の一人','온병·양생','『온열경위』 저자, 온병 사대가 중 한 명'],
+['唐宗海','清','modern','中西汇通','中西汇通学派创始人',9600,'East-West integration','Founder of the East-West integration school','中西匯通','中西匯通学派の創始者','중서회통','중서회통학파 창시자'],
+['郑钦安','清末','modern','火神/伤寒','火神派祖师，著《医理真传》',5800,'Fire Spirit school','Founder of the Fire Spirit school','火神・傷寒','火神派の祖師','화신·상한','화신파 시조'],
+['张锡纯','清末民初','modern','中西汇通','《医学衷中参西录》作者，中西汇通大家',15400,'East-West integration','Master of East-West medical integration','中西匯通','『医学衷中参西録』の著者','중서회통','『의학충중참서록』 저자'],
+['丁甘仁','清末民初','modern','内科','上海丁氏中医流派创始人，创办中医专门学校',8400,'Internal medicine','Founder of the Ding school in Shanghai','内科','上海丁氏流派の創始者','내과','상하이 정씨 학파 창시자'],
+['施今墨','民国','modern','内科','施氏中医流派创始人，京津名医',7200,'Internal medicine','Founder of the Shi school','内科','施氏流派の創始者','내과','시씨 학파 창시자'],
+['秦伯未','现代','modern','中医理论','中医理论家，著《中医入门》',9200,'TCM theory','TCM theorist and educator','中医理論','中医理論家、『中医入門』著者','중의 이론','중의 이론가, 『중의입문』 저자'],
+['蒲辅周','现代','modern','内科/伤寒','现代中医泰斗',28900,'Internal medicine','Great master of modern TCM','内科・傷寒','現代中医の泰斗','내과·상한','현대 중의의 태두'],
+['任应秋','现代','modern','中医理论','中医理论家',12800,'TCM theory','TCM theorist','中医理論','中医理論家','중의 이론','중의 이론가'],
+['胡希恕','现代','modern','经方/伤寒','经方大家，六经辨证理论家',17600,'Classical formulas','Master of classical formulas','経方・傷寒','経方の大家、六経弁証理論家','경방·상한','경방 대가, 육경변증 이론가'],
+['刘渡舟','现代','modern','伤寒','伤寒学家，著《伤寒论校注》',16400,'Shang Han studies','Shang Han Lun scholar','傷寒','傷寒学者','상한','상한 학자'],
+['赵绍琴','现代','modern','温病','温病学家',13500,'Warm diseases','Warm-disease scholar','温病','温病学者','온병','온병 학자'],
+['邹云翔','现代','modern','肾病','肾病泰斗，著邹氏中医肾病学',19600,'Kidney disease','Pioneer of TCM nephrology','腎病','腎病の泰斗','신장병','신장병의 태두'],
+['李经纬','现代','modern','医史','中医医史学家，著《中国医学史》',6800,'Medical history','Historian of Chinese medicine','医史','中医医史学者','의사','중의 의사학자'],
+['裘沛然','现代','recent','内科','中医泰斗，著《集思录》',25600,'Internal medicine','Great TCM master','内科','中医の泰斗','내과','중의의 태두'],
+['邓铁涛','现代','recent','脾胃/内科','国医大师，广东中医泰斗',23400,'Spleen-stomach','National TCM master from Guangdong','脾胃・内科','国医大師、広東中医の泰斗','비위·내과','국의대사, 광둥 중의의 태두'],
+['干祖望','现代','recent','耳鼻喉','国医大师，耳鼻喉科泰斗',9800,'ENT','National master of TCM ENT','耳鼻咽喉','国医大師、耳鼻咽喉科の泰斗','이비인후','국의대사, 이비인후과 태두'],
+['朱仁康','现代','recent','皮肤科','中医皮肤科泰斗',8700,'Dermatology','Pioneer of TCM dermatology','皮膚科','中医皮膚科の泰斗','피부과','중의 피부과 태두'],
+['何任','现代','recent','方剂学','方剂学泰斗，浙江中医药大学教授',11200,'Formulas','Master of formula studies','方剤学','方剤学の泰斗','방제학','방제학의 태두'],
+['李可','现代','recent','伤寒/火神','火神派代表，擅长用附子回阳救逆',18900,'Fire Spirit school','Fire Spirit master, expert in aconite use','傷寒・火神','火神派代表、附子の使用に長ける','상한·화신','화신파 대표, 부자 사용에 능함'],
+['晁恩祥','现代','recent','呼吸','中西医结合呼吸病专家',15200,'Respiratory','Expert in respiratory diseases','呼吸器','中西医結合呼吸器病専門家','호흡기','중서의 결합 호흡기 질환 전문가'],
+['吕景山','现代','recent','针灸','针灸大师，著《吕氏针法》',14200,'Acupuncture','Acupuncture master','鍼灸','鍼灸の大家','침구','침구 대가']
+];
+let lang='zh-CN',era='living';const liked=new Set(),notes={};
+const $=s=>document.querySelector(s);const eras=['living','ancient','modern','recent'];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dynastyName(d){return (DYNASTY[d]&&DYNASTY[d][lang])||d}
+function level(n){return n>=31000?5:n>=10000?4:n>=3100?3:n>=1000?2:n>=310?1:0}
+function color(n){return n>=31000?'linear-gradient(90deg,#8B00FF,#FF1493)':n>=10000?'linear-gradient(90deg,#800080,#9400D3)':n>=3100?'linear-gradient(90deg,#FF4500,#FF8C00)':n>=1000?'linear-gradient(90deg,#FF8C00,#FFA500)':'linear-gradient(90deg,#FFD700,#FFA500)'}
+function nextTh(n){const t=[310,1000,3100,10000,31000].find(x=>n<x);return t||31000}
+function render(){
+ const t=I[lang];
+ $('#tab-bar').innerHTML=eras.map((e,i)=>'<button class="tab-btn'+(e===era?' active':'')+'" data-era="'+e+'">'+esc(t.tabs[i])+'</button>').join('');
+ const list=people.map((p,i)=>({p,i})).filter(x=>x.p[2]===era);
+ $('#grid').innerHTML=list.map(({p,i})=>{
+  const dead=era!=='living',count=p[5]+(liked.has(i)?1:0),lv=Math.max(1,level(count));
+  const candles=dead?'<div class="side-candles" aria-hidden="true"><div class="candle lv'+lv+'"><i></i></div><div class="candle lv'+lv+'"><i></i></div></div>':'';
+  const spec=lang==='en'?p[6]:lang==='ja'?p[8]:lang==='ko'?p[10]:p[3];
+  const legacy=lang==='en'?p[7]:lang==='ja'?p[9]:lang==='ko'?p[11]:p[4];
+  const actions='<div class="actions"><button class="btn-msg" data-msg="'+i+'">'+esc(t.msg)+'</button></div><section class="commentbox" hidden><textarea rows="2" maxlength="300"></textarea><button data-send="'+i+'">'+esc(t.send_msg)+'</button><div class="commentlist">'+(notes[i]||[]).map(n=>'<p>'+esc(t.visitor)+'：'+esc(n)+'</p>').join('')+'</div></section>';
+  return '<article class="hall-card'+(dead?' has-candles':'')+'">'+candles+'<div class="card-inner"><div class="avatar avatar-'+(i%3+1)+'">'+esc(p[0][0])+'</div><h3>'+esc(p[0])+'<span>'+esc(dynastyName(p[1]))+'</span></h3><p class="specialty">'+esc(spec)+'</p><p class="legacy">'+esc(legacy)+'</p><div class="energy-wrap"><div class="energy-bar" style="width:'+Math.min(count/31000*100,100)+'%;background:'+color(count)+'"></div></div><div class="energy-labels"><span>'+count.toLocaleString()+'</span><span>'+(count>=31000?esc(t.max):esc(t.next)+' '+nextTh(count).toLocaleString())+'</span></div><button class="heart-btn" data-like="'+i+'" '+(liked.has(i)?'disabled':'')+'>♥ '+esc(liked.has(i)?t.done:(dead?t.remember:t.respect))+' '+count.toLocaleString()+'</button>'+actions+'</div></article>';
+ }).join('');
+}
+function setLang(next){lang=I[next]?next:'zh-CN';const t=I[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n]});$('#language').value=lang;try{localStorage.setItem('tcm-lang',lang)}catch(e){}render()}
+$('#language').addEventListener('change',e=>setLang(e.target.value));
+$('#tab-bar').addEventListener('click',e=>{const b=e.target.closest('[data-era]');if(b){era=b.dataset.era;render()}});
+$('#grid').addEventListener('click',e=>{const like=e.target.closest('[data-like]');if(like){liked.add(+like.dataset.like);render();return}const msg=e.target.closest('[data-msg]');if(msg){const box=msg.closest('.card-inner').querySelector('.commentbox');box.hidden=!box.hidden;return}const send=e.target.closest('[data-send]');if(send){const ta=send.parentElement.querySelector('textarea');if(ta.value.trim()){(notes[send.dataset.send]=notes[send.dataset.send]||[]).push(ta.value.trim());render()}}});
+let init='zh-CN';try{init=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}setLang(init);
+</script>
+</body>
+<script>
+// 页脚修正：五种语言统一
+(function(){
+  var F={
+    'zh-CN':{footer_copy:'© 2026 全球中医人才网 · Global TCM Talent Network',footer_operator:'全球运营：GOLDENPHONENIXCONSULTINGCO. INC.（美国）· 中国大陆地区独家代理：深圳市金凤凰财务管理咨询有限公司'},
+    'zh-TW':{footer_copy:'© 2026 全球中醫人才網 · Global TCM Talent Network',footer_operator:'全球營運：GOLDENPHONENIXCONSULTINGCO. INC.（美國）· 中國大陸地區獨家代理：深圳市金鳳凰財務管理諮詢有限公司'},
+    en:{footer_copy:'© 2026 Global TCM Talent Network',footer_operator:'Operated globally by GOLDENPHONENIXCONSULTINGCO. INC. (USA) · Exclusive agent in mainland China: Shenzhen Golden Phoenix Financial Management Consulting Co., Ltd.'},
+    ja:{footer_copy:'© 2026 世界中医学人材ネットワーク · Global TCM Talent Network',footer_operator:'世界運営：GOLDENPHONENIXCONSULTINGCO. INC.（米国）· 中国本土の独占代理店：深圳市金鳳凰財務管理コンサルティング有限公司'},
+    ko:{footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · Global TCM Talent Network',footer_operator:'글로벌 운영: GOLDENPHONENIXCONSULTINGCO. INC.(미국) · 중국 본토 독점 대리: 선전시 금봉황 재무관리 컨설팅 유한공사'}
+  };
+  for(var k in F){if(I[k]){I[k].footer_copy=F[k].footer_copy;I[k].footer_operator=F[k].footer_operator}}
+  var footer=document.querySelector('.site-footer');
+  if(footer&&!footer.querySelector('[data-i18n="footer_operator"]')){
+    var p=document.createElement('p');
+    p.setAttribute('data-i18n','footer_operator');
+    p.style.cssText='font-size:12px;opacity:.75;line-height:1.6';
+    footer.insertBefore(p,footer.children[1]||null);
+  }
+  setLang(lang);
+})();
+</script>
+</html>
