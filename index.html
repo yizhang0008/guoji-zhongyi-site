@@ -607,7 +607,7 @@ document.addEventListener('click',function(e){
 // 首页补丁：联系方式三栏 + 提交发往表格（第一次）
 (function(){
   var WORKER='https://guoji-baoming.zxinyin759-851.workers.dev/';
-  var SECRET='4dfd664e-e857-4b27-8cfd-c5515a3b51ec';
+  var SECRET='1a9db406-24b3-4be8-a383-559202d53a1e';
   var L={'zh-CN':['手机（必填）','社媒账号','邮箱','您的手机号','WhatsApp / Instagram / Facebook 等（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','社媒帳號','郵箱','您的手機號','WhatsApp / Instagram / Facebook 等（選填）','郵箱（選填）'],en:['Mobile (required)','Social media','Email','Your mobile number','WhatsApp / Instagram / Facebook etc. (optional)','Email (optional)'],ja:['携帯電話（必須）','SNSアカウント','メール','携帯番号','WhatsApp / Instagram / Facebook など（任意）','メール（任意）'],ko:['휴대폰 (필수)','소셜 미디어','이메일','휴대폰 번호','WhatsApp / Instagram / Facebook 등 (선택)','이메일 (선택)']};
   function lang(){try{return localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){return 'zh-CN'}}
   var cat=document.querySelector('#join-cat');
