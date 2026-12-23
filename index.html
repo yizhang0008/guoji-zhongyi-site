@@ -716,7 +716,7 @@ document.addEventListener('click',function(e){
   function bad(el,msg){el.focus();el.style.borderColor='#d9534f';alert(msg)}
   window.addEventListener('click',function(e){
     if(!e.target.closest('#join .btn'))return;
-    var inputs=document.querySelectorAll('#join .form-group input');
+    var inputs=[].slice.call(document.querySelectorAll('#join input')).filter(function(f){return ['file','hidden','checkbox','radio'].indexOf(f.type)===-1});
     if(inputs.length<6)return;
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     var name=inputs[0].value.trim(),city=inputs[1].value.trim(),spec=inputs[2].value.trim();
