@@ -650,29 +650,20 @@ document.addEventListener('click',function(e){
   },true);
 })();
 </script>
- <script>
-// 三栏跟随语言切换
+<script>
+// 三栏跟随语言切换（读下拉框）
 (function(){
   var L={'zh-CN':['手机（必填）','社媒账号','邮箱','您的手机号','WhatsApp / Instagram / Facebook 等（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','社媒帳號','郵箱','您的手機號','WhatsApp / Instagram / Facebook 等（選填）','郵箱（選填）'],en:['Mobile (required)','Social media','Email','Your mobile number','WhatsApp / Instagram / Facebook etc. (optional)','Email (optional)'],ja:['携帯電話（必須）','SNSアカウント','メール','携帯番号','WhatsApp / Instagram / Facebook など（任意）','メール（任意）'],ko:['휴대폰 (필수)','소셜 미디어','이메일','휴대폰 번호','WhatsApp / Instagram / Facebook 등 (선택)','이메일 (선택)']};
-  function cur(){
-    var v='';
-    try{v=localStorage.getItem('tcm-lang')||''}catch(e){}
-    v=v||document.documentElement.lang||'zh-CN';
-    if(v.indexOf('ja')===0||v==='jp')return 'ja';
-    if(v.indexOf('ko')===0||v==='kr')return 'ko';
-    if(v.indexOf('en')===0)return 'en';
-    if(v==='zh-TW'||v==='zh-HK'||v==='tw')return 'zh-TW';
-    return 'zh-CN';
-  }
-  var last='';
   function apply(){
-    var k=cur();if(k===last)return;last=k;
+    var sel=document.querySelector('#language');
+    var k=sel?sel.value:'zh-CN';
+    if(!L[k])k='zh-CN';
     var t=L[k],ids=['f-phone','f-wechat','f-email'];
     for(var i=0;i<3;i++){
       var el=document.getElementById(ids[i]);if(!el)continue;
       var lab=el.closest('.form-group').querySelector('label');
-      if(lab)lab.textContent=t[i];
-      el.placeholder=t[i+3];
+      if(lab&&lab.textContent!==t[i])lab.textContent=t[i];
+      if(el.placeholder!==t[i+3])el.placeholder=t[i+3];
     }
   }
   setInterval(apply,400);apply();
