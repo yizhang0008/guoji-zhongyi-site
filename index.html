@@ -196,6 +196,7 @@ table td{word-break:break-word}
 </footer>
 <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
 <script>
+
 const I={
 'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',h1:'医者仁心 · 点亮中医灯塔',slogan:'中醫是人類文明進步的燈塔，您們攀登燈塔，我們負責傳遞燈塔，誠邀世界人民一起點亮燈塔',recruit:'创世专家招募中',tag_classify:'分类展示',tag_audit:'人工复核',talent_title:'人才分类 · 不以证书论英雄',talent_desc:'中医有特殊性，祖传、民间、学院派，都是中医的根。我们分类，不拒绝。',db_title:'全球中医人才库 · 实时检索',db_desc:'按姓名/城市/擅长关键词、国家、专业、身份类别筛选，快速找到您需要的中医师。',ph_name:'姓名 / Name',ph_city:'城市 / City',ph_key:'擅长关键词 / Specialty',all_country:'所有国家 / Country',all_spec:'所有专业 / Specialty',all_type:'所有类别 / Type',fee_title:'收费说明 · 全部公开',fee_item:'项目',fee_cost:'费用',fee_desc_h:'说明',spec_fee_title:'按专业分类收费',spec_fee_cat:'专业分类',spec_fee_heritage:'祖传传承',spec_fee_license:'执业证',spec_fee_employed:'在职审核',spec_fee_org:'机构展示 $3100',guard_title:'长期守护计划',plan_name:'计划名称',plan_price:'价格',org_title:'机构库 · 全球中医机构',trust_title:'信任体系 · 认证等级',join_title:'免费加入 · 3步完成',step1:'填写基本信息',step2:'上传证书/资料',step3:'等待审核通过',label_name:'姓名',label_city:'所在城市',label_spec:'擅长领域',label_cat:'人才类别',ph_yourname:'您的姓名',ph_cityex:'例如：北京、伦敦、纽约',ph_specex:'例如：针灸、推拿、中药方剂',submit:'提交申请',join_info:'温馨提示：本平台坚持公益理念，个人入库展示长期免费。图片展示、任职核实等增值服务均为自愿参与。',privacy_t:'隐私保护声明',privacy_d:'您的个人信息将被严格保密，仅用于认证审核。您可随时选择删除个人资料，所有数据将被长期清除。',foot_slogan:'医者仁心 · 中医是人类文明的灯塔',foot_sub:'我们来长期存人间，让每一位医者都被看见',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区由深圳市金凤凰财务管理咨询有限公司全权代理',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',respect:'敬意值',remember:'缅怀',msg:'留言',send_msg:'发表留言',visitor:'访客',legend:['基础认证','执业资格验证','三重审核通过','● 在世','◆ 已退休 · 长期档案'],cats:[['祖传传承','祖传 / 民间 / 师承','祖传传承，同样值得被看见。无执业证书也可入库，标注清晰，患者自行选择。','入库展示：免费'],['执业医师','有证书 · 自由执业','持有各机构中医执业证书，个人诊所、自由执业者。上传证书，人工双重审核。','$31'],['在职医师','有证书 · 有工作单位','在医院、医学院、诊所任职的医师。方便发挥更高价值，方便国际间技术交流，研究，学习，互动。','$31']],fees:[['个人入库展示','免费','姓名、擅长、城市、简介，长期免费展示。'],['证件审核费','$31/个','每份证件单独审核，按实际提交的证件数量计费。'],['图片展示费','$31/张','每人最多展示六张图片，一张肖像照片免费，其余照片每张 $31。上传后 60 天未缴费的，自动隐藏该照片。'],['任职核实费','自愿','人工核实任职单位，每单位 $31。未缴费核实的，档案标注”未核实”；未完全核实的，前 60 天显示”待核实”。核实一旦开始，无论结果如何，费用不予退还。']],specFees:[['针灸','免费','$31','$31'],['推拿','免费','$31','$31'],['中药','免费','$31','$31'],['内科','免费','$31','$31'],['祝由科（符咒调理）','免费','$31','$31'],['导引气功','免费','$31','$31'],['其他领域','免费','$31','$31']],plans:[['基础守护','$0','长期免费，基础展示。'],['进阶守护','$124','优先展示，提升曝光。'],['至尊守护','$999','顶级曝光，国际推广。']],trust:[['基础认证 · 灰','无证书也可入库，标注清晰，患者自行选择。'],['执业资格验证 · 蓝','人工双重审核，确认执业资格真实有效。'],['三重审核通过 · 金','最高认证级别，展示价值更高，可用于职称、晋升、国际交流背书。'],['终身守护 · 长期档案','即使医师去世，其档案也将长期保留，供后人研究与学习。']],countries:['中国','美国','英国','日本','韩国','澳大利亚','加拿大','新加坡','其他'],specs:['针灸','推拿 / 正骨','中药 / 方剂','内科 / 亚健康','其他'],types:['祖传传承','执业医师','在职医师']},
 'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',h1:'醫者仁心 · 點亮中醫燈塔',slogan:'中醫是人類文明進步的燈塔，您們攀登燈塔，我們負責傳遞燈塔，誠邀世界人民一起點亮燈塔',recruit:'創世專家招募中',tag_classify:'分類展示',tag_audit:'人工複核',talent_title:'人才分類 · 不以證書論英雄',talent_desc:'中醫有特殊性，祖傳、民間、學院派，都是中醫的根。我們分類，不拒絕。',db_title:'全球中醫人才庫 · 即時檢索',db_desc:'按姓名/城市/擅長關鍵詞、國家、專業、身分類別篩選，快速找到您需要的中醫師。',ph_name:'姓名 / Name',ph_city:'城市 / City',ph_key:'擅長關鍵詞 / Specialty',all_country:'所有國家 / Country',all_spec:'所有專業 / Specialty',all_type:'所有類別 / Type',fee_title:'收費說明 · 全部公開',fee_item:'項目',fee_cost:'費用',fee_desc_h:'說明',spec_fee_title:'按專業分類收費',spec_fee_cat:'專業分類',spec_fee_heritage:'祖傳傳承',spec_fee_license:'執業證',spec_fee_employed:'在職審核',spec_fee_org:'機構展示 $3100',guard_title:'長期守護計畫',plan_name:'計畫名稱',plan_price:'價格',org_title:'機構庫 · 全球中醫機構',trust_title:'信任體系 · 認證等級',join_title:'免費加入 · 3步完成',step1:'填寫基本資訊',step2:'上傳證書/資料',step3:'等待審核通過',label_name:'姓名',label_city:'所在城市',label_spec:'擅長領域',label_cat:'人才類別',ph_yourname:'您的姓名',ph_cityex:'例如：北京、倫敦、紐約',ph_specex:'例如：針灸、推拿、中藥方劑',submit:'提交申請',join_info:'溫馨提示：本平台堅持公益理念，個人入庫展示長期免費。圖片展示、任職核實等增值服務均為自願參與。',privacy_t:'隱私保護聲明',privacy_d:'您的個人資訊將被嚴格保密，僅用於認證審核。您可隨時選擇刪除個人資料，所有資料將被長期清除。',foot_slogan:'醫者仁心 · 中醫是人類文明的燈塔',foot_sub:'我們來長期存人間，讓每一位醫者都被看見',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',respect:'敬意值',remember:'緬懷',msg:'留言',send_msg:'發表留言',visitor:'訪客',legend:['基礎認證','執業資格驗證','三重審核通過','● 在世','◆ 已退休 · 長期檔案'],cats:[['祖傳傳承','祖傳 / 民間 / 師承','祖傳傳承，同樣值得被看見。無執業證書也可入庫，標註清晰，患者自行選擇。','入庫展示：免費'],['執業醫師','有證書 · 自由執業','持有各機構中醫執業證書，個人診所、自由執業者。上傳證書，人工雙重審核。','$31'],['在職醫師','有證書 · 有工作單位','在醫院、醫學院、診所任職的醫師。展示價值更高，可用於職稱、晉升、國際交流背書。','$31']],fees:[['個人入庫展示','免費','姓名、擅長、城市、簡介，長期免費，不收錢。'],['證件審核費','$31/個','每份證件單獨審核，按實際提交的證件數量計費。'],['圖片展示費','$31/張','每人最多展示六張圖片，一張肖像照片免費，其餘照片每張 $31。上傳後 60 天未繳費的，自動隱藏該照片。'],['任職核實費','自願','人工核實任職單位每個單位收費$31；如果不繳費，我們會標明，資訊未核實或者資訊未完全核實前60天會顯示待核實，一旦開始核實，無論結果如何，均不退費']],specFees:[['針灸','免費','$31','$31'],['推拿','免費','$31','$31'],['中藥','免費','$31','$31'],['內科','免費','$31','$31'],['祝由科（符咒調理）','免費','$31','$31'],['導引氣功','免費','$31','$31'],['其他領域','免費','$31','$31']],plans:[['基礎守護','$0','長期免費，基礎展示。'],['進階守護','$124','優先展示，提升曝光。'],['至尊守護','$999','頂級曝光，國際推廣。']],trust:[['基礎認證 · 灰','無證書也可入庫，標註清晰，患者自行選擇。'],['執業資格驗證 · 藍','人工雙重審核，確認執業資格真實有效。'],['三重審核通過 · 金','最高認證級別，展示價值更高，可用於職稱、晉升、國際交流背書。'],['終身守護 · 長期檔案','即使醫師去世，其檔案也將長期保留，供後人研究與學習。']],countries:['中國','美國','英國','日本','韓國','澳洲','加拿大','新加坡','其他'],specs:['針灸','推拿 / 正骨','中藥 / 方劑','內科 / 亞健康','其他'],types:['祖傳傳承','執業醫師','在職醫師']},
@@ -249,8 +250,8 @@ $('#talent-grid').addEventListener('click',e=>{
 });
 let init='zh-CN';try{init=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}
 setLang(init);
-<script>
-<script>
+
+
 // 上传证书/资料：自动在提交按钮上方插入上传框
 (function(){
   var LABELS={'zh-CN':'上传证书/资料（图片或PDF，选填）','zh-TW':'上傳證書/資料（圖片或PDF，選填）',en:'Upload certificate / documents (image or PDF, optional)',ja:'証明書・資料をアップロード（画像またはPDF、任意）',ko:'자격증·자료 업로드 (이미지 또는 PDF, 선택)'};
@@ -287,9 +288,8 @@ setLang(init);
   insert();
   new MutationObserver(insert).observe(document.body,{childList:true,subtree:true});
 })();
-</script>
 
-<script>
+
 // 上传本人相片：预览 + 缩小保存
 (function(){
   var LABELS={'zh-CN':'上传本人相片（用于档案与证书展示，选填）','zh-TW':'上傳本人相片（用於檔案與證書展示，選填）',en:'Upload your photo (for profile and certificate, optional)',ja:'本人の写真をアップロード（アーカイブと証書表示用、任意）',ko:'본인 사진 업로드 (기록과 증서 표시용, 선택)'};
@@ -342,29 +342,8 @@ setLang(init);
   insert();
   new MutationObserver(insert).observe(document.body,{childList:true,subtree:true});
 })();
-</script>
-<script>
-// 页脚修正：五种语言统一
-(function(){
-  var F={
-    'zh-CN':{footer_copy:'© 2026 全球中医人才网 · Global TCM Talent Network',footer_operator:'全球运营：GOLDENPHONENIXCONSULTINGCO. INC.（美国）· 中国大陆地区独家代理：深圳市金凤凰财务管理咨询有限公司'},
-    'zh-TW':{footer_copy:'© 2026 全球中醫人才網 ·,footer_operator:'全球營運：GOLDENPHONENIXCONSULTINGCO. INC.（美國）· 中國大陸地區獨家代理：深圳市金鳳凰財務管理諮詢有限公司'},
-    en:{footer_copy:'© 2026 Global TCM Talent Network',footer_operator:'Operated globally by GOLDENPHONENIXCONSULTINGCO. INC. (USA) · Exclusive agent in mainland China: Shenzhen Golden Phoenix Financial Management Consulting Co., Ltd.'},
-    ja:{footer_copy:'© 2026 世界中医学人材ネットワーク · Global TCM Talent Network',footer_operator:'世界運営：GOLDENPHONENIXCONSULTINGCO. INC.（米国）· 中国本土の独占代理店：深圳市金鳳凰財務管理コンサルティング有限公司'},
-    ko:{footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · Global TCM Talent Network',footer_operator:'글로벌 운영: GOLDENPHONENIXCONSULTINGCO. INC.(미국) · 중국 본토 독점 대리: 선전시 금봉황 재무관리 컨설팅 유한공사'}
-  };
-  for(var k in F){if(I[k]){I[k].footer_copy=F[k].footer_copy;I[k].footer_operator=F[k].footer_operator}}
-  var footer=document.querySelector('.site-footer');
-  if(footer&&!footer.querySelector('[data-i18n="footer_operator"]')){
-    var p=document.createElement('p');
-    p.setAttribute('data-i18n','footer_operator');
-    p.style.cssText='font-size:12px;opacity:.75;line-height:1.6';
-    footer.insertBefore(p,footer.children[1]||null);
-  }
-  setLang(lang);
-})();
-</script>
-<script>
+
+
 // 页脚修正：五种语言统一
 (function(){
   var F={
@@ -384,8 +363,8 @@ setLang(init);
   }
   setLang(lang);
 })();
-</script>
-<script>
+
+
 // 首页修正：分类文案多语言 + 在世专家留言板 + 上传框跟随语言
 (function(){
   // 1. 在职医师文案同步四种语言
@@ -422,8 +401,8 @@ setLang(init);
 
   setLang(lang);addMsg();syncUpload();
 })();
-</script>
-<script>
+
+
 // 机构库三按钮多语言
 (function(){
   var ORG={
@@ -440,8 +419,8 @@ setLang(init);
   document.querySelector('#language').addEventListener('change',function(){setTimeout(syncOrg,50)});
   syncOrg();
 })();
-</script>
-<script>
+
+
 // 守护计划改名 + 宣言 + 三重审核文案订正（五种语言）
 (function(){
   var PLANS={
@@ -482,10 +461,12 @@ setLang(init);
   document.querySelector('#language').addEventListener('change',function(){setTimeout(syncDecl,50)});
   setLang(lang);syncDecl();
 })();
-</script>
-<script>
-// 首页补丁：联系方式三栏 + 提交发往表格
+
+
+// 首页补丁：联系方式三栏 + 提交发往表格（第一次）
 (function(){
+  var WORKER='https://guoji-baoming.zxinyin759-851.workers.dev/';
+  var SECRET='1a9db406-24b3-4be8-a383-559202d53a1e';
   var L={'zh-CN':['手机（必填）','社媒账号','邮箱','您的手机号','WhatsApp / Instagram / Facebook 等（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','社媒帳號','郵箱','您的手機號','WhatsApp / Instagram / Facebook 等（選填）','郵箱（選填）'],en:['Mobile (required)','Social media','Email','Your mobile number','WhatsApp / Instagram / Facebook etc. (optional)','Email (optional)'],ja:['携帯電話（必須）','SNSアカウント','メール','携帯番号','WhatsApp / Instagram / Facebook など（任意）','メール（任意）'],ko:['휴대폰 (필수)','소셜 미디어','이메일','휴대폰 번호','WhatsApp / Instagram / Facebook 등 (선택)','이메일 (선택)']};
   function lang(){try{return localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){return 'zh-CN'}}
   var cat=document.querySelector('#join-cat');
@@ -496,44 +477,77 @@ setLang(init);
       +'<div class="form-group"><label>'+t[2]+'</label><input id="f-email" type="email" placeholder="'+t[5]+'"></div>';
     cat.closest('.form-group').insertAdjacentHTML('afterend',html);
   }
-  setInterval(function(){
+  })();
+
+
+// 三栏跟随语言切换（读下拉框）
+(function(){
+  var L={'zh-CN':['手机（必填）','社媒账号','邮箱','您的手机号','WhatsApp / Instagram / Facebook 等（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','社媒帳號','郵箱','您的手機號','WhatsApp / Instagram / Facebook 等（選填）','郵箱（選填）'],en:['Mobile (required)','Social media','Email','Your mobile number','WhatsApp / Instagram / Facebook etc. (optional)','Email (optional)'],ja:['携帯電話（必須）','SNSアカウント','メール','携帯番号','WhatsApp / Instagram / Facebook など（任意）','メール（任意）'],ko:['휴대폰 (필수)','소셜 미디어','이메일','휴대폰 번호','WhatsApp / Instagram / Facebook 등 (선택)','이메일 (선택)']};
+  function apply(){
     var sel=document.querySelector('#language');
-    var t=L[sel?sel.value:lang()]||L['zh-CN'];
-    ['f-phone','f-wechat','f-email'].forEach(function(id,i){
-      var el=document.getElementById(id);if(!el)return;
+    var k=sel?sel.value:'zh-CN';
+    if(!L[k])k='zh-CN';
+    var t=L[k],ids=['f-phone','f-wechat','f-email'];
+    for(var i=0;i<3;i++){
+      var el=document.getElementById(ids[i]);if(!el)continue;
       var lab=el.closest('.form-group').querySelector('label');
-      if(lab)lab.textContent=t[i];
-      el.placeholder=t[i+3];
-    });
-  },400);
-  window.addEventListener('click',function(e){
-    var btn=e.target.closest('#join .btn');
-    if(!btn)return;
-    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-    var inputs=document.querySelectorAll('#join .form-group input');
-    var name=(inputs[0].value||'').trim(),city=(inputs[1].value||'').trim(),spec=(inputs[2].value||'').trim();
-    var phone=(document.querySelector('#f-phone').value||'').trim();
-    if(!name||!phone){alert('请填写姓名和手机 / Please fill in name and mobile');return}
-    var certNo='';
-    try{certNo=localStorage.getItem('tcm-cert-no')||''}catch(err){}
-    if(!certNo){certNo='GTCM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();try{localStorage.setItem('tcm-cert-no',certNo)}catch(err){}}
-    var data={type:'application',certNo:certNo,name:name,city:city,specialty:spec,
-      category:cat.options[cat.selectedIndex].text,phone:phone,
-      wechat:(document.querySelector('#f-wechat').value||'').trim(),
-      email:(document.querySelector('#f-email').value||'').trim(),
-      certFile:'',photoFile:''};
-    try{data.certFile=localStorage.getItem('tcm-cert-name')||'';if(localStorage.getItem('tcm-photo'))data.photoFile='photo.jpg'}catch(err){}
-    try{var all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');all.push(Object.assign({time:new Date().toISOString()},data));localStorage.setItem('tcm-applications',JSON.stringify(all))}catch(err){}
-    btn.disabled=true;btn.textContent='提交中…';
-    fetch('https://guoji-baoming.zxinyin759-851.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.text()})
-      .then(function(res){
-        if(res.indexOf('ok')===-1)alert('已保存，但表格返回：'+res);
-        location.href='survey.html';
-      })
-      .catch(function(){alert('网络不畅，资料已存在本机，可稍后再试');btn.disabled=false});
-  },true);
+      if(lab&&lab.textContent!==t[i])lab.textContent=t[i];
+      if(el.placeholder!==t[i+3])el.placeholder=t[i+3];
+    }
+  }
+  document.querySelector('#language').addEventListener('change',apply);apply();
 })();
+
+
+// Unified application submission: one validation, one local save, one network request.
+(function(){
+  const btn=document.querySelector('#join .btn');
+  if(!btn)return;
+  const endpoint='https://guoji-baoming.zxinyin759-851.workers.dev/';
+  function invalid(el,message){el.focus();el.style.borderColor='#d9534f';alert(message)}
+  btn.addEventListener('click',async function(e){
+    e.preventDefault();
+    if(btn.disabled)return;
+    const inputs=[...document.querySelectorAll('#join .form-group input')];
+    const [nameField,cityField,specField]=inputs;
+    const phone=document.getElementById('f-phone');
+    const social=document.getElementById('f-wechat');
+    const email=document.getElementById('f-email');
+    const name=nameField.value.trim(),city=cityField.value.trim(),specialty=specField.value.trim();
+    const pv=phone.value.replace(/[\s-]/g,''),ev=email.value.trim();
+    if(!name)return invalid(nameField,'请填写姓名');
+    if(!city)return invalid(cityField,'请填写所在城市');
+    if(!specialty)return invalid(specField,'请填写擅长领域');
+    if(!pv&&!ev)return invalid(phone,'手机和邮箱至少填一个');
+    if(pv&&!/^\+?\d{7,15}$/.test(pv))return invalid(phone,'手机号格式不对，请检查');
+    if(/^1\d{10}$/.test(pv)&&!/^1[3-9]\d{9}$/.test(pv))return invalid(phone,'手机号格式不对，请检查');
+    if(ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev))return invalid(email,'邮箱格式不对，请检查');
+    if(/\.(con|coom|cmo)$/i.test(ev))return invalid(email,'邮箱后缀是不是写错了？应该是 .com');
+    const cat=document.getElementById('join-cat');
+    const data={type:'application',name,city,specialty,category:cat.options[cat.selectedIndex].text,
+      phone:pv,wechat:social.value.trim(),email:ev,
+      certFile:localStorage.getItem('tcm-cert-name')||'',
+      photoFile:localStorage.getItem('tcm-photo')?'photo.jpg':'',
+      certNo:'TCM-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*90+10),
+      time:new Date().toISOString()};
+    try{const all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');all.push(data);localStorage.setItem('tcm-applications',JSON.stringify(all))}
+    catch(err){console.warn('Local save failed',err)}
+    const label=btn.textContent;
+    btn.disabled=true;btn.textContent='提交中…';
+    try{
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      const result=await response.text();
+      if(!result.toLowerCase().includes('ok'))throw new Error(result);
+      alert('提交成功，感谢您的申请！');
+      location.href='survey.html';
+    }catch(err){
+      alert('资料已保存到本机，但网络提交未确认，请检查网络后重试。');
+      btn.disabled=false;btn.textContent=label;
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
