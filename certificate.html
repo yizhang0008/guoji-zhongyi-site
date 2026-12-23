@@ -194,5 +194,28 @@ draw=function(){origDraw();stamp()};
  qrImg.crossOrigin='anonymous';qrImg.onload=function(){draw()};qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&data='+encodeURIComponent(siteUrl);
 setLang(lang);})();
 </script>
+<script>
+(function(){
+  var URL='把首页补丁里的网址粘这里';
+  var no=certNo();
+  if(localStorage.getItem('tcm-cert-sent')===no)return;
+  var all=[];
+  try{all=JSON.parse(localStorage.getItem('tcm-applications')||'[]')}catch(e){}
+  var last=all[all.length-1]||{};
+  var data=Object.assign({},last,{
+    '备注':'证书页',
+    '证书编号':no,
+    certNo:no
+  });
+  fetch(URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(data)
+  }).then(function(){
+    localStorage.setItem('tcm-cert-sent',no);
+  });
+})();
+</script> 
 </body>
 </html>
