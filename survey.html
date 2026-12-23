@@ -189,5 +189,29 @@ document.addEventListener('click',function(e){
   }catch(err){}
 },true);
 </script>
+ <script>
+// 提交问卷时，把申请+问卷发到 Worker → Google 表格
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#submit'))return;
+  try{
+    var apps=JSON.parse(localStorage.getItem('tcm-applications')||'[]');
+    var app=apps[apps.length-1]||{};
+    var readable={},n=0;
+    PARTS.forEach(function(p){p.qs.forEach(function(q){
+      var a=answers[n];
+      if(Array.isArray(a))readable[q.t[0]]=a.map(function(i){return q.o[i][0]}).join('、');
+      else if(a!==undefined)readable[q.t[0]]=q.o[a][0];
+      if(answers['other'+n])readable[q.t[0]+'（其他）']=answers['other'+n];
+      n++;
+    })});
+    fetch('https://guoji-baoming.zxinyin759-851.workers.dev/',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'application+survey',time:new Date().toISOString(),lang:lang,application:app,survey:readable}),
+      keepalive:true
+    }).catch(function(){});
+  }catch(err){}
+},true);
+</script>
 </body>
 </html>
