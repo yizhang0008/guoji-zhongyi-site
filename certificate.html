@@ -223,5 +223,37 @@ setLang(lang);})();
   setLang(lang);
 })();
 </script>
+<script>
+(function(){
+  var FILES={'zh-CN':'cert-template.jpg','zh-TW':'cert-template-tw.jpg','en':'cert-template-en.jpg','ja':'cert-template-ja.jpg','ko':'cert-template-ko.jpg'};
+  var cache={};
+  function tpl(){
+    var f=FILES[lang]||FILES['zh-CN'];
+    if(!cache[f]){var im=new Image();im.onload=function(){draw()};im.src=f;cache[f]=im}
+    return cache[f];
+  }
+  draw=function(){
+    var im=tpl(),cv=document.querySelector('#cert'),ctx=cv.getContext('2d');
+    if(!im.complete||!im.naturalWidth)return;
+    cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+    var W=cv.width,H=cv.height;
+    ctx.drawImage(im,0,0,W,H);
+    ctx.fillStyle='#1a1a1a';ctx.textAlign='center';
+    ctx.font='900 '+(W*0.062)+'px "STKaiti","KaiTi","PingFang SC",serif';
+    ctx.fillText(getName(),W*0.5,H*0.465);
+    ctx.textAlign='left';ctx.fillStyle='#333';
+    ctx.font='400 '+(W*0.016)+'px sans-serif';
+    ctx.fillText(certNo(),W*0.438,H*0.872);
+    ctx.fillText(new Date().toLocaleDateString(lang),W*0.438,H*0.932);
+    var photo=localStorage.getItem('tcm-photo');
+    if(photo){
+      var p=new Image();
+      p.onload=function(){ctx.drawImage(p,W*0.812,H*0.225,W*0.12,H*0.22)};
+      p.src=photo;
+    }
+  };
+  setLang(lang);
+})();
+</script>
 </body>
 </html>
