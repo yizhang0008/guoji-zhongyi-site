@@ -194,36 +194,7 @@ draw=function(){origDraw();stamp()};
  qrImg.crossOrigin='anonymous';qrImg.onload=function(){draw()};qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&data='+encodeURIComponent(siteUrl);
 setLang(lang);})();
 </script>
-<script>
-(function(){
-  var tpl=new Image();
-  tpl.onload=function(){draw()};
-  tpl.src='cert-template.jpg';
-  draw=function(){
-    var cv=document.querySelector('#cert'),ctx=cv.getContext('2d');
-    if(!tpl.complete||!tpl.naturalWidth)return;
-    cv.width=tpl.naturalWidth;cv.height=tpl.naturalHeight;
-    var W=cv.width,H=cv.height;
-    ctx.drawImage(tpl,0,0,W,H);
-    ctx.fillStyle='#1a1a1a';ctx.textAlign='center';
-    ctx.font='900 '+(W*0.062)+'px "STKaiti","KaiTi","PingFang SC",serif';
-    ctx.fillText(getName(),W*0.5,H*0.465);
-    ctx.textAlign='left';ctx.fillStyle='#333';
-    ctx.font='400 '+(W*0.016)+'px sans-serif';
-    ctx.fillText(certNo(),W*0.438,H*0.872);
-    var d=new Date();
-    ctx.fillText(d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日',W*0.438,H*0.932);
-    var photo=localStorage.getItem('tcm-photo');
-    if(photo){
-      var p=new Image();
-      p.onload=function(){ctx.drawImage(p,W*0.812,H*0.225,W*0.12,H*0.22)};
-      p.src=photo;
-    }
-  };
-  setLang(lang);
-})();
-</script>
-<script>
+  <script>
 (function(){
   var FILES={'zh-CN':'cert-template.jpg','zh-TW':'cert-template-tw.jpg','en':'cert-template-en.jpg','ja':'cert-template-ja.jpg','ko':'cert-template-ko.jpg'};
   var cache={};
@@ -253,6 +224,33 @@ setLang(lang);})();
     }
   };
   setLang(lang);
+})();
+</script>
+<script>
+(function(){
+  var URL='https://script.google.com/macros/s/AKfycbwMSIXlwYXYikEuJGKX4_SGr28pdo2I1A6RT9NREXUfdTSW1UFU3wiieItTZYRW_3h1Og/exec';
+  var no=certNo();
+  var flag='tcm-cert-sent-'+no;
+  if(localStorage.getItem(flag))return;
+  var last={};
+  try{
+    var all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');
+    last=all[all.length-1]||{};
+  }catch(e){}
+  function pick(re){
+    for(var k in last){if(re.test(k)&&last[k])return last[k]}
+    return '';
+  }
+  var app=Object.assign({},last,{
+    name:getName(),
+    phone:last.phone||pick(/phone|手机|电话|電話|携帯|휴대/i),
+    certNo:no
+  });
+  fetch(URL,{
+    method:'POST',mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({type:'certificate',application:app})
+  }).then(function(){localStorage.setItem(flag,'1')}).catch(function(){});
 })();
 </script>
 </body>
