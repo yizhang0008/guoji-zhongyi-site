@@ -195,59 +195,33 @@ draw=function(){origDraw();stamp()};
 setLang(lang);})();
 </script>
 <script>
-draw=function(){
-  var c=I[lang].cert,ctx=document.querySelector('#cert').getContext('2d'),W=1640,H=1160;
-  ctx.fillStyle='#f7f0dc';ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='rgba(160,130,80,.12)';
-  for(var i=0;i<260;i++){var x=Math.random()*W,y=Math.random()*H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+30-Math.random()*60,y+4-Math.random()*8);ctx.stroke()}
-  ctx.strokeStyle='#b9973f';ctx.lineWidth=6;ctx.strokeRect(44,44,W-88,H-88);
-  ctx.lineWidth=2;ctx.strokeRect(72,72,W-144,H-144);
-  ctx.fillStyle='#1a3a2a';ctx.fillRect(W/2-360,96,720,92);
-  ctx.strokeStyle='#c9a227';ctx.lineWidth=3;ctx.strokeRect(W/2-360,96,720,92);
-  ctx.textAlign='center';ctx.fillStyle='#fff';
-  ctx.font='900 46px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(c.org,W/2,158);
-  ctx.fillStyle='#b8860b';ctx.font='400 26px sans-serif';
-  ctx.fillText(c.en,W/2,228);
-  ctx.fillStyle='#1a3a2a';ctx.font='900 92px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(c.title,W/2,348);
-  ctx.fillStyle='#666';ctx.font='400 34px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(c.honor,W/2,428);
-  ctx.strokeStyle='#c9a227';ctx.lineWidth=3;
-  ctx.beginPath();ctx.roundRect(W/2-300,462,600,150,75);ctx.stroke();
-  ctx.fillStyle='#1a3a2a';ctx.font='900 84px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(getName(),W/2,568);
-  ctx.fillStyle='#444';ctx.font='400 38px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(c.body1,W/2,700);
-  ctx.fillText(c.body2,W/2,760);
-  ctx.fillStyle='#8a6d2f';ctx.font='400 30px "PingFang SC","Microsoft YaHei",sans-serif';
-  '转发集满33赞验证通过'.split('').forEach(function(ch,i){ctx.fillText(ch,122,300+i*42)});
-  ctx.save();ctx.translate(W-270,820);ctx.rotate(-0.16);ctx.globalAlpha=.72;
-  ctx.strokeStyle='#c0392b';ctx.lineWidth=4;ctx.strokeRect(-105,-38,210,76);
-  ctx.fillStyle='#c0392b';ctx.font='900 40px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(c.status,0,15);ctx.restore();ctx.globalAlpha=1;
-  ctx.strokeStyle='#c9a227';ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(110,920);ctx.lineTo(W-110,920);ctx.stroke();
-  if(window._qr&&window._qr.complete&&window._qr.naturalWidth)ctx.drawImage(window._qr,130,945,130,130);
-  ctx.textAlign='left';ctx.fillStyle='#555';ctx.font='400 29px sans-serif';
-  var d=new Date(),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  ctx.fillText(c.no+'：'+certNo(),300,1000);
-  ctx.fillText(c.date+'：'+date,300,1052);
-  ctx.textAlign='right';ctx.fillStyle='#1a3a2a';
-  ctx.font='700 36px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText(c.issuer,W-260,1000);
-  ctx.font='400 26px sans-serif';ctx.fillText('guojizhongyi.cc.cd/',W-260,1052);
-  ctx.strokeStyle='#c0392b';ctx.lineWidth=4;
-  ctx.beginPath();ctx.arc(W-165,1005,62,0,7);ctx.stroke();
-  ctx.fillStyle='#c0392b';ctx.textAlign='center';
-  ctx.font='900 30px "PingFang SC","Microsoft YaHei",sans-serif';
-  ctx.fillText('官方',W-165,995);ctx.fillText('印章',W-165,1035);
-};
-window._qr=new Image();
-window._qr.crossOrigin='anonymous';
-window._qr.onload=function(){draw()};
-window._qr.src='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&data='+encodeURIComponent('https://guojizhongyi.cc.cd/');
-setLang(lang);
+(function(){
+  var tpl=new Image();
+  tpl.onload=function(){draw()};
+  tpl.src='cert-template.jpg';
+  draw=function(){
+    var cv=document.querySelector('#cert'),ctx=cv.getContext('2d');
+    if(!tpl.complete||!tpl.naturalWidth)return;
+    cv.width=tpl.naturalWidth;cv.height=tpl.naturalHeight;
+    var W=cv.width,H=cv.height;
+    ctx.drawImage(tpl,0,0,W,H);
+    ctx.fillStyle='#1a1a1a';ctx.textAlign='center';
+    ctx.font='900 '+(W*0.062)+'px "STKaiti","KaiTi","PingFang SC",serif';
+    ctx.fillText(getName(),W*0.5,H*0.465);
+    ctx.textAlign='left';ctx.fillStyle='#333';
+    ctx.font='400 '+(W*0.016)+'px sans-serif';
+    ctx.fillText(certNo(),W*0.438,H*0.872);
+    var d=new Date();
+    ctx.fillText(d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日',W*0.438,H*0.932);
+    var photo=localStorage.getItem('tcm-photo');
+    if(photo){
+      var p=new Image();
+      p.onload=function(){ctx.drawImage(p,W*0.812,H*0.225,W*0.12,H*0.22)};
+      p.src=photo;
+    }
+  };
+  setLang(lang);
+})();
 </script>
 </body>
 </html>
