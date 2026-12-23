@@ -603,5 +603,52 @@ document.addEventListener('click',function(e){
   setLang(lang);syncDecl();
 })();
 </script>
+<script>
+// 首页补丁：联系方式三栏 + 提交发往表格（第一次）
+(function(){
+  var WORKER='https://guoji-baoming.zxinyin759-851.workers.dev/';
+  var SECRET='4dfd664e-e857-4b27-8cfd-c5515a3b51ec';
+  var L={'zh-CN':['手机（必填）','微信','邮箱','您的手机号','微信号（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','微信','郵箱','您的手機號','微信號（選填）','郵箱（選填）'],en:['Mobile (required)','WeChat','Email','Your mobile number','WeChat ID (optional)','Email (optional)'],ja:['携帯電話（必須）','WeChat','メール','携帯番号','WeChat ID（任意）','メール（任意）'],ko:['휴대폰 (필수)','위챗','이메일','휴대폰 번호','위챗 ID (선택)','이메일 (선택)']};
+  function lang(){try{return localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){return 'zh-CN'}}
+  var cat=document.querySelector('#join-cat');
+  if(cat&&!document.querySelector('#f-phone')){
+    var t=L[lang()]||L['zh-CN'];
+    var html='<div class="form-group"><label>'+t[0]+'</label><input id="f-phone" type="tel" placeholder="'+t[3]+'"></div>'
+      +'<div class="form-group"><label>'+t[1]+'</label><input id="f-wechat" placeholder="'+t[4]+'"></div>'
+      +'<div class="form-group"><label>'+t[2]+'</label><input id="f-email" type="email" placeholder="'+t[5]+'"></div>';
+    cat.closest('.form-group').insertAdjacentHTML('afterend',html);
+  }
+  window.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    var txt=(btn.textContent||'').trim();
+    if(['提交申请','提交申請','Submit application','申請する','신청 제출'].indexOf(txt)===-1)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var join=document.querySelector('#join');
+    var inputs=join.querySelectorAll('.form-group input');
+    var name=(inputs[0].value||'').trim(),city=(inputs[1].value||'').trim(),spec=(inputs[2].value||'').trim();
+    var phone=(document.querySelector('#f-phone').value||'').trim();
+    if(!name||!phone){alert('请填写姓名和手机 / Please fill in name and mobile');return}
+    var certNo='';
+    try{certNo=localStorage.getItem('tcm-cert-no')||''}catch(err){}
+    if(!certNo){certNo='GTCM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();try{localStorage.setItem('tcm-cert-no',certNo)}catch(err){}}
+    var data={secret:SECRET,type:'application',certNo:certNo,name:name,city:city,specialty:spec,
+      category:cat.options[cat.selectedIndex].text,phone:phone,
+      wechat:(document.querySelector('#f-wechat').value||'').trim(),
+      email:(document.querySelector('#f-email').value||'').trim(),
+      certFile:'',photoFile:''};
+    try{data.certFile=localStorage.getItem('tcm-cert-name')||'';if(localStorage.getItem('tcm-photo'))data.photoFile='photo.jpg'}catch(err){}
+    try{var all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');all.push(Object.assign({time:new Date().toISOString()},data));localStorage.setItem('tcm-applications',JSON.stringify(all))}catch(err){}
+    btn.disabled=true;btn.textContent='提交中…';
+    fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.text()})
+      .then(function(res){
+        if(res.indexOf('ok')===-1)alert('已保存，但表格返回：'+res);
+        location.href='survey.html';
+      })
+      .catch(function(){alert('网络不畅，资料已存在本机，可稍后再试');btn.disabled=false;btn.textContent=txt});
+  },true);
+})();
+</script>
 </body>
 </html>
