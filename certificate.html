@@ -262,5 +262,48 @@ document.getElementById('share').onclick=async function(){
 };
 draw();
 </script>
+<script>
+// 证书多语言：跟随首页语言
+(function(){
+  var lang='zh-CN';
+  try{lang=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}
+  if(lang==='zh-CN')return;
+  var T={
+  'zh-TW':{'全球中医人才网荣誉证书':'全球中醫人才網榮譽證書','感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。':'感謝您完成檔案填寫與問卷。這是您的待驗證榮譽證書，可下載保存，也可轉發到社交媒體。','上传照片':'上傳照片','下载证书图片':'下載證書圖片','转发分享':'轉發分享','回到首页':'回到首頁','证书状态为待验证。本证书为文化纪念，不构成执业资格证明。':'證書狀態為待驗證。本證書為文化紀念，不構成執業資格證明。','医':'醫','全球中医人才网':'全球中醫人才網','荣誉证书':'榮譽證書','兹 授 予':'茲 授 予','授予':'授予','荣誉':'榮譽','照片 PHOTO':'照片 PHOTO','特此证书，以表彰您为中医文化传承所作的贡献':'特此證書，以表彰您為中醫文化傳承所作的貢獻','您以深厚的中医造诣与仁心仁术，长期致力于中医药传承、':'您以深厚的中醫造詣與仁心仁術，長期致力於中醫藥傳承、','学术交流与人才培养，为推动全球中医药事业发展作出了积极贡献。':'學術交流與人才培養，為推動全球中醫藥事業發展作出了積極貢獻。','愿中医之光，惠及天下；仁心仁术，泽被后人。':'願中醫之光，惠及天下；仁心仁術，澤被後人。','待验证':'待驗證','扫码关注':'掃碼關注','全球中医人才网官方平台':'全球中醫人才網官方平台','证书编号：':'證書編號：','颁发日期：':'頒發日期：','签发单位：全球中医人才网':'簽發單位：全球中醫人才網','颁发人（签名）：':'頒發人（簽名）：','全球中医':'全球中醫','人才网':'人才網','二维码加载中':'二維碼載入中'},
+  en:{'全球中医人才网荣誉证书':'Global TCM Talent Network Certificate','感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。':'Thank you for completing your profile and questionnaire. This is your pending-verification certificate. Download it or share it on social media.','上传照片':'Upload photo','下载证书图片':'Download certificate','转发分享':'Share','回到首页':'Back to home','证书状态为待验证。本证书为文化纪念，不构成执业资格证明。':'Status: pending verification. This certificate is a cultural keepsake and is not proof of a practice license.','医':'TCM','全球中医人才网':'Global TCM Talent Network','荣誉证书':'Certificate of Honor','兹 授 予':'Presented to','授予':'Honor','荣誉':'Award','照片 PHOTO':'PHOTO','特此证书，以表彰您为中医文化传承所作的贡献':'In recognition of your contribution to TCM heritage','您以深厚的中医造诣与仁心仁术，长期致力于中医药传承、':'For your deep TCM knowledge and compassionate care, and your','学术交流与人才培养，为推动全球中医药事业发展作出了积极贡献。':'long dedication to heritage, exchange and training worldwide.','愿中医之光，惠及天下；仁心仁术，泽被后人。':'May the light of TCM benefit the world and future generations.','待验证':'Pending','扫码关注':'Scan to follow','全球中医人才网官方平台':'Official Platform','证书编号：':'Certificate No.: ','颁发日期：':'Date issued: ','签发单位：全球中医人才网':'Issued by: Global TCM Talent Network','颁发人（签名）：':'Issuer (signature): ','全球中医':'Global TCM','人才网':'Network','二维码加载中':'QR loading'},
+  ja:{'全球中医人才网荣誉证书':'世界中医学人材ネットワーク栄誉証書','感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。':'記録とアンケートのご入力ありがとうございます。こちらは審査待ちの栄誉証書です。ダウンロードやSNSへの共有ができます。','上传照片':'写真をアップロード','下载证书图片':'証書画像をダウンロード','转发分享':'共有する','回到首页':'ホームに戻る','证书状态为待验证。本证书为文化纪念，不构成执业资格证明。':'状態：審査待ち。本証書は文化的な記念であり、施術資格の証明ではありません。','医':'医','全球中医人才网':'世界中医学人材ネットワーク','荣誉证书':'栄誉証書','兹 授 予':'授与いたします','授予':'授与','荣誉':'栄誉','照片 PHOTO':'写真 PHOTO','特此证书，以表彰您为中医文化传承所作的贡献':'中医文化の継承への貢献を称え、ここに証書を授与します','您以深厚的中医造诣与仁心仁术，长期致力于中医药传承、':'深い中医の造詣と仁心をもって、長年にわたり継承、','学术交流与人才培养，为推动全球中医药事业发展作出了积极贡献。':'学術交流、人材育成に尽力し、世界の中医学の発展に貢献されました。','愿中医之光，惠及天下；仁心仁术，泽被后人。':'中医の光が世界を照らし、仁心が後世に伝わりますように。','待验证':'審査待ち','扫码关注':'スキャンしてフォロー','全球中医人才网官方平台':'公式プラットフォーム','证书编号：':'証書番号：','颁发日期：':'発行日：','签发单位：全球中医人才网':'発行機関：世界中医学人材ネットワーク','颁发人（签名）：':'発行者（署名）：','全球中医':'世界中医','人才网':'人材ネットワーク','二维码加载中':'QR読込中'},
+  ko:{'全球中医人才网荣誉证书':'글로벌 중의학 인재 네트워크 명예 증서','感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。':'기록과 설문을 완료해 주셔서 감사합니다. 심사 대기 중인 명예 증서입니다. 다운로드하거나 소셜 미디어에 공유할 수 있습니다.','上传照片':'사진 업로드','下载证书图片':'증서 이미지 다운로드','转发分享':'공유하기','回到首页':'홈으로 돌아가기','证书状态为待验证。本证书为文化纪念，不构成执业资格证明。':'상태: 심사 대기 중. 본 증서는 문화 기념품이며 진료 자격 증명이 아닙니다.','医':'의','全球中医人才网':'글로벌 중의학 인재 네트워크','荣誉证书':'명예 증서','兹 授 予':'다음 분께 수여합니다','授予':'수여','荣誉':'명예','照片 PHOTO':'사진 PHOTO','特此证书，以表彰您为中医文化传承所作的贡献':'중의학 문화 전승에 기여하신 공로를 기려 이 증서를 드립니다','您以深厚的中医造诣与仁心仁术，长期致力于中医药传承、':'깊은 중의학 조예와 인술로 오랫동안 전승, 학술 교류와','学术交流与人才培养，为推动全球中医药事业发展作出了积极贡献。':'인재 양성에 힘쓰며 세계 중의학 발전에 기여하셨습니다.','愿中医之光，惠及天下；仁心仁术，泽被后人。':'중의학의 빛이 세상을 비추고 인술이 후대에 전해지기를 바랍니다.','待验证':'심사 대기','扫码关注':'스캔하여 팔로우','全球中医人才网官方平台':'공식 플랫폼','证书编号：':'증서 번호: ','颁发日期：':'발급일: ','签发单位：全球中医人才网':'발급 기관: 글로벌 중의학 인재 네트워크','颁发人（签名）：':'발급자 (서명): ','全球中医':'글로벌 중의학','人才网':'인재 네트워크','二维码加载中':'QR 로딩 중'}
+  };
+  var map=T[lang];if(!map)return;
+  document.documentElement.lang=lang;
+  document.title=map['全球中医人才网荣誉证书']||document.title;
+  document.querySelectorAll('h1,.sub,button,a.btn,.note').forEach(function(el){
+    var t=el.textContent.trim();
+    if(map[t])el.textContent=map[t];
+  });
+  // 证书画布文字翻译：拦截 fillText，译文太长时自动缩小字号
+  var orig=ctx.fillText.bind(ctx);
+  ctx.fillText=function(text,x,y){
+    var s=String(text),out=s;
+    if(map[s])out=map[s];
+    else{
+      for(var k in map){
+        if(k.length>2&&s.indexOf(k)===0){out=map[k]+s.slice(k.length);break}
+      }
+    }
+    if(out!==s){
+      var old=ctx.font;
+      var m=old.match(/(\d+(?:\.\d+)?)px/);
+      if(m){
+        var ratio=Math.min(1,(s.length*1.6)/Math.max(out.length,1));
+        if(ratio<1)ctx.font=old.replace(m[0],Math.max(14,Math.floor(+m[1]*ratio))+'px');
+      }
+      orig(out,x,y);
+      ctx.font=old;
+    }else orig(text,x,y);
+  };
+  draw();
+})();
+</script>
 </body>
 </html>
