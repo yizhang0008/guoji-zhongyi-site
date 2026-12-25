@@ -554,7 +554,7 @@ setLang(init);
 (function(){
   const btn=document.querySelector('#join .btn');
   if(!btn)return;
-  const endpoint='https://tcm-talent-api-production.up.railway.app/api/v1/persons/';
+ const endpoint='https://script.google.com/macros/s/AKfycbwMSIXlwYXYikEuJGKX4_SGr28pdo2I1A6RT9NREXUfdTSW1UFU3wiieItTZYRW_3h1Og/exec';
   function invalid(el,message){el.focus();el.style.borderColor='#d9534f';alert(message)}
   btn.addEventListener('click',async function(e){
     e.preventDefault();
@@ -577,7 +577,8 @@ setLang(init);
     if(/\.(con|coom|cmo)$/i.test(ev))return invalid(document.getElementById('contact_email'),'邮箱后缀是不是写错了？应该是 .com');
     const cat=document.getElementById('join-cat');
     const countryCode=document.getElementById('q-country').value||'CN';
-  const data={name,city,specialty,category:cat.options[cat.selectedIndex].text,
+    const data={type:'application',name,city,specialty,category:cat.options[cat.selectedIndex].text,
+    phone:contactPhone,wechat:wechat,email:contactEmail,
     country_code:countryCode||'CN',
     contact_whatsapp:whatsapp,
     contact_wechat:wechat,
@@ -597,7 +598,7 @@ setLang(init);
   const label=btn.textContent;
   btn.disabled=true;btn.textContent='提交中…';
   // 超时设置：15秒没响应用 AbortController 真正中断 fetch
-  const TIMEOUT = 15000;
+  const TIMEOUT = 60000;
   const controller = new AbortController();
   let timer;
   let response;
@@ -606,10 +607,11 @@ setLang(init);
     timer = setTimeout(() => {
       controller.abort();
     }, TIMEOUT);
-    response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+    response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:controller.signal});
     clearTimeout(timer);
     if(!response.ok)throw new Error('HTTP '+response.status);
     result=await response.text();
+    if(!result.startsWith('ok'))throw new Error(result);
     alert('提交成功，感谢您的申请！');
   }catch(err){
     const isAbort = err.name === 'AbortError';
