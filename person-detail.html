@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人专属简介 · 全球中医人才网</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFang SC,Microsoft YaHei,sans-serif;color:#222;line-height:1.7;background:#fffaf0}
+a{text-decoration:none!important}
+.top-bar{background:#1a3a2a;color:#fff;padding:8px 20px;font-size:13px;text-align:center}
+.header-inner{max-width:1150px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#1a3a2a}
+.logo span{display:block;font-size:12px;color:#b8860b;font-weight:400}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lang-select{padding:6px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-link{color:#1a3a2a;font-size:14px;font-weight:500;padding:6px 12px;border-radius:20px}
+.nav-link:hover{background:#f5f0dc;color:#b8860b}
+.nav-link.active{color:#b8860b;background:#fff}
+.section{max-width:1150px;margin:auto;padding:36px 20px}
+.section h2{font-size:27px;color:#1a3a2a;margin-bottom:8px}
+.box{background:#fdf6e9;padding:20px;border-radius:16px}
+.box-white{background:#fff;padding:20px;border-radius:16px;border:1px solid #eee}
+.sec-title{font-size:20px;font-weight:700;color:#1a3c34;border-left:4px solid #c9a45c;padding-left:10px;margin:0 0 14px}
+.badge{display:inline-block;background:#fff3cd;padding:3px 10px;border-radius:20px;font-size:12px;color:#666}
+.avatar{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:#1A7A3A;flex:0 0 100px}
+.detail-avatar-box{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:24px;margin-bottom:24px}
+.detail-meta h1{font-size:24px;color:#1a3a2a;margin:0 0 6px}
+.detail-meta .sub{color:#666;font-size:14px;margin-bottom:10px}
+.detail-meta .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+.detail-heart{padding:8px 20px;border:1px solid #c9a227;background:#fff;color:#c9a227;border-radius:24px;font-weight:600;cursor:pointer;font-size:14px}
+.detail-heart.liked{background:#c9a227;color:#fff}
+.detail-back{color:#1a3a2a;font-size:13px}
+.side-candles{position:relative;display:inline-block;pointer-events:none}
+.candle{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:23px;height:53px;background:linear-gradient(#fff3b2,#f0c45e);border-radius:4px 4px 2px 2px;border:1px solid #e5d9a8}
+.candle:nth-child(2){left:auto;right:8px}
+.candle i{position:absolute;top:-12px;left:7px;width:8px;height:13px;border-radius:60% 60% 48% 48%;background:#ffb900;box-shadow:0 0 7px #ffcb55;animation:flicker .5s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(1)}to{transform:scale(1.12)}}
+.candle.lv4 i{background:#c77dff;box-shadow:0 0 10px #c77dff}
+.candle.lv5 i{background:linear-gradient(#ffe900,#ff1493,#8b00ff);box-shadow:0 0 12px #ff1493;width:11px;height:16px;left:5px;top:-15px}
+.energy-wrap{background:#e8e8e8;border-radius:10px;height:8px;margin:12px 0 8px;overflow:hidden}
+.energy-bar{height:100%;background:linear-gradient(90deg,#c9a227,#b8860b);border-radius:10px;transition:width .5s}
+.energy-labels{display:flex;justify-content:space-between;font-size:11px;color:#999}
+.tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-top:8px}
+.tag-active{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7}
+.tag-deceased{background:#fce4ec;color:#c62828;border:1px solid #f48fb1}
+.tag-pending{background:#fff3e0;color:#e65100;border:1px solid #ffb300}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+@media(max-width:768px){.detail-grid{grid-template-columns:1fr}}
+.info-table{width:100%;border-collapse:collapse}
+.info-table td{padding:10px;border-bottom:1px solid #eee;font-size:14px}
+.info-table td:first-child{width:34%;color:#666}
+.photos-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.photos-wrap{grid-template-columns:repeat(2,1fr)}}
+.photo-item{aspect-ratio:1;background:#f5f0dc;border:1px solid #ddd;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#999;position:relative;overflow:hidden}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block}
+.comment-box2{background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:20px;margin-top:20px}
+.comment-box2 textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-family:inherit;resize:vertical}
+.comment-box2 button{margin-top:8px;padding:8px 18px;border:1px solid #c9a227;background:#fff;color:#c9a227;border-radius:20px;cursor:pointer;font-weight:600;font-size:13px}
+.comment-item{padding:10px;background:#f7f5ed;border-radius:8px;margin-top:8px;font-size:13px;line-height:1.6}
+.empty-state{text-align:center;color:#999;padding:60px}
+.site-footer{background:#111;color:#aaa;padding:40px 20px;text-align:center;font-size:13px;line-height:2;margin-top:60px}
+.site-footer a{color:#f5d67a;margin:0 12px}
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1a3a2a;color:#fff;border:none;cursor:pointer;font-size:18px;z-index:1000}
+</style>
+</head>
+<body>
+<div class="top-bar" data-i18n="top">中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营</div>
+<header><div class="header-inner">
+<a class="logo" href="index.html"><span data-i18n="brand" style="display:inline;font-size:24px;color:#1a3a2a;font-weight:900">全球中医人才网</span><span>Global TCM Archive</span></a>
+<div class="head-right">
+<select id="language" class="lang-select" aria-label="选择语言 / Select Language">
+<option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+</select>
+<nav class="main-nav">
+<a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
+<a href="hall.html" class="nav-link" data-i18n="nav_hall">中医名人堂</a>
+<a href="international_orgs.html" class="nav-link" data-i18n="nav_intl">国际机构</a>
+<a href="region_orgs.html" class="nav-link" data-i18n="nav_region">区域机构</a>
+<a href="sources.html" class="nav-link" data-i18n="nav_sources">中医来源</a>
+<a href="about.html" class="nav-link" data-i18n="nav_about">关于我们</a>
+</nav></div></div></header>
+
+<section class="section">
+<div class="person-wrap" style="max-width:900px;margin:0 auto">
+  <div id="detail-not-found" class="empty-state" style="display:none">未找到该人物</div>
+  <div id="detail-content" style="display:none">
+    <div class="detail-avatar-box">
+      <div id="detail-avatar" class="avatar">X</div>
+      <div class="detail-meta">
+        <h1 id="detail-name">姓名</h1>
+        <p id="detail-sub" class="sub"></p>
+        <div class="actions">
+          <button id="detail-heart" class="detail-heart">♥ 敬意 0</button>
+          <a href="index.html" class="detail-back">← 返回人才库</a>
+        </div>
+      </div>
+    </div>
+    <div id="detail-candles" style="text-align:center;margin-bottom:16px;display:none">
+      <div class="side-candles"><div class="candle"><i></i></div><div class="candle"><i></i></div></div>
+    </div>
+    <div class="detail-grid">
+      <div class="box">
+        <h3 class="sec-title" data-i18n="detail_info">基本信息</h3>
+        <table class="info-table">
+          <tr><td data-i18n="d_name">姓名</td><td id="d-name"></td></tr>
+          <tr><td data-i18n="d_city">城市</td><td id="d-city"></td></tr>
+          <tr><td data-i18n="d_country">国家</td><td id="d-country"></td></tr>
+          <tr><td data-i18n="d_specialty">专业/专长</td><td id="d-specialty"></td></tr>
+          <tr><td data-i18n="d_category">人才类别</td><td id="d-category"></td></tr>
+          <tr><td data-i18n="d_status">生死状态</td><td id="d-status"></td></tr>
+          <tr><td data-i18n="d_level">认证等级</td><td id="d-level"></td></tr>
+          <tr><td data-i18n="d_views">敬意值</td><td id="d-views"></td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h3 class="sec-title" data-i18n="detail_intro">个人简介</h3>
+        <p id="detail-intro" style="line-height:1.8;color:#444;white-space:pre-wrap"></p>
+      </div>
+    </div>
+    <div class="box">
+      <h3 class="sec-title" data-i18n="detail_photos">档案照片（最多6张）</h3>
+      <div class="photos-wrap" id="detail-photos"></div>
+    </div>
+    <div class="comment-box2">
+      <h3 class="sec-title" data-i18n="detail_msg" style="margin-top:0">留言板</h3>
+      <textarea id="detail-comment" rows="2" placeholder="留下您的缅怀或敬意..."></textarea>
+      <button data-send data-i18n="detail_send">发表留言</button>
+      <div id="detail-commentlist" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer class="site-footer">
+<p data-i18n="footer_copy">© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营</p>
+<p><a href="disclaimer.html" data-i18n="disclaimer">免责声明</a><a href="terms.html" data-i18n="terms">服务条款</a><a href="privacy.html" data-i18n="privacy_link">隐私政策</a></p>
+</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
+<script>
+const I={
+'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',detail_info:'基本信息',detail_intro:'个人简介',detail_photos:'档案照片（最多6张）',detail_msg:'留言板',detail_send:'发表留言',d_name:'姓名',d_city:'城市',d_country:'国家',d_specialty:'专业/专长',d_category:'人才类别',d_status:'生死状态',d_level:'认证等级',d_views:'敬意值',detail_alive:'在世',detail_deceased:'已故',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区由深圳市金凤凰财务管理咨询有限公司全权代理',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',respect:'敬意值',remember:'缅怀',done:'已敬意',not_found:'未找到该人物'},
+'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',detail_info:'基本信息',detail_intro:'個人簡介',detail_photos:'檔案照片（最多6張）',detail_msg:'留言板',detail_send:'發表留言',d_name:'姓名',d_city:'城市',d_country:'國家',d_specialty:'專業/專長',d_category:'人才類別',d_status:'生死狀態',d_level:'認證等級',d_views:'敬意值',detail_alive:'在世',detail_deceased:'已逝',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',respect:'敬意值',remember:'緬懷',done:'已敬意',not_found:'未找到該人物'},
+'en':{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',detail_info:'Profile',detail_intro:'Introduction',detail_photos:'Archive Photos (up to 6)',detail_msg:'Message Board',detail_send:'Post Message',d_name:'Name',d_city:'City',d_country:'Country',d_specialty:'Specialty',d_category:'Category',d_status:'Status',d_level:'Verification Level',d_views:'Respect Count',detail_alive:'Living',detail_deceased:'Deceased',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy',respect:'Respect',remember:'Remembrance',done:'Respected',not_found:'Person not found'},
+'ja':{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',detail_info:'基本情報',detail_intro:'紹介文',detail_photos:'アーカイブ写真（最大6枚）',detail_msg:'メッセージボード',detail_send:'投稿する',d_name:'氏名',d_city:'都市',d_country:'国',d_specialty:'専門分野',d_category:'人材区分',d_status:'生死状態',d_level:'認証レベル',d_views:'敬意値',detail_alive:'存命',detail_deceased:'故人',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー',respect:'敬意値',remember:'追悼',done:'送信済み',not_found:'人物が見つかりませんでした'},
+'ko':{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',detail_info:'기본 정보',detail_intro:'소개 글',detail_photos:'아카이브 사진 (최대 6장)',detail_msg:'메시지 게시판',detail_send:'메시지 게시',d_name:'이름',d_city:'도시',d_country:'국가',d_specialty:'전문 분야',d_category:'인재 구분',d_status:'생사 상태',d_level:'인증 등급',d_views:'존경 지수',detail_alive:'생존',detail_deceased:'고인',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책',respect:'존경 지수',remember:'추모',done:'표현 완료',not_found:'인물을 찾을 수 없습니다'}
+};
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setLang(next){
+ lang=I[next]?next:'zh-CN';document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{if(I[lang][el.dataset.i18n])el.textContent=I[lang][el.dataset.i18n]});
+ $('#language').value=lang;try{localStorage.setItem('tcm-lang',lang)}catch(e){}render();
+}
+function catZh(cat){return {'ancestral':'祖传传承','licensed':'执业医师','employed':'在职医师'}[cat]||cat}
+function levelLv(n){return n>=31000?5:n>=10000?4:n>=3100?3:n>=1000?2:n>=310?1:1}
+function render(){
+ const t=I[lang];
+ const p=window.__person||{};
+ if(!p.name){$('#detail-not-found').style.display='block';$('#detail-content').style.display='none';return}
+ $('#detail-not-found').style.display='none';$('#detail-content').style.display='block';
+ $('#detail-name').textContent=esc(p.name);
+ $('#detail-sub').textContent=esc(p.city||'')+(p.country?' · '+esc(p.country):'');
+ $('#d-name').textContent=esc(p.name);
+ $('#d-city').textContent=esc(p.city||'—');
+ $('#d-country').textContent=esc(p.country||'—');
+ $('#d-specialty').textContent=esc(p.specialty||'—');
+ $('#d-category').textContent=esc(catZh(p.category));
+ $('#d-status').textContent=p.life_status==='deceased'?t.detail_deceased:t.detail_alive;
+ $('#d-level').textContent=typeof p.verification_level==='number'?'等级'+p.verification_level:'—';
+ $('#d-views').textContent=typeof p.page_views==='number'?p.page_views.toLocaleString():0;
+ $('#detail-intro').textContent=esc(p.introduction||'该人物暂无详细简介。');
+ const dead=p.life_status==='deceased';
+ $('#detail-candles').style.display=dead?'block':'none';
+ const heart=$('#detail-heart');
+ const liked=JSON.parse(localStorage.getItem('tcm-liked-'+p.uuid||p.id)||'false');
+ heart.textContent=esc(liked?t.done:(dead?t.remember:t.respect))+' '+(typeof p.page_views==='number'?p.page_views:0);
+ heart.className='detail-heart'+(liked?' liked':'');
+ heart.onclick=function(){localStorage.setItem('tcm-liked-'+(p.uuid||p.id),'true');heart.className='detail-heart liked';heart.textContent=esc(t.done)+' '+(typeof p.page_views==='number'?p.page_views:0)};
+ // 照片墙：最多6张，第一张用上传照片/头像，其余占位
+ const photos=$('#detail-photos');photos.innerHTML='';
+ const photoUrl=localStorage.getItem('tcm-photo-'+(p.uuid||p.id))||'';
+ for(let i=0;i<6;i++){
+  const item=document.createElement('div');item.className='photo-item';
+  if(i===0&&photoUrl){item.innerHTML='<img src="'+esc(photoUrl)+'" alt="photo">';}
+  else{item.innerHTML='<div class="placeholder">暂无照片</div>';}
+  photos.appendChild(item);
+ }
+ // 留言
+ const key='tcm-notes-'+(p.uuid||p.id);
+ const list=$('#detail-commentlist');list.innerHTML='';
+ (JSON.parse(localStorage.getItem(key)||'[]')).forEach(n=>{
+  const div=document.createElement('div');div.className='comment-item';div.textContent=esc(n);list.appendChild(div);
+ });
+ $('#detail-comment').value='';
+}
+$('#language').addEventListener('change',e=>setLang(e.target.value));
+$('#detail-comment').addEventListener('input',function(){this.style.height='auto';this.style.height=this.scrollHeight+'px'});
+$('#detail-comment').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#detail-comment-box-btn')&&document.querySelector('[data-send]').click()}});
+$('[data-send]').addEventListener('click',function(){
+ const ta=$('#detail-comment');const v=ta.value.trim();if(!v)return;
+ const key='tcm-notes-'+(window.__person&&(window.__person.uuid||window.__person.id));
+ try{const arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push(v);localStorage.setItem(key,JSON.stringify(arr))}catch(e){}
+ render();
+});
+// 加载人物数据
+(async function(){
+ const params=new URLSearchParams(location.search);
+ const uuid=params.get('uuid');const id=params.get('id');
+ if(!uuid&&!id){render();return}
+ try{
+  const url=uuid?'https://tcm-talent-api-production.up.railway.app/api/v1/persons/uuid/'+encodeURIComponent(uuid):'https://tcm-talent-api-production.up.railway.app/api/v1/persons/'+encodeURIComponent(id);
+  const res=await fetch(url);
+  if(!res.ok)throw new Error('http '+res.status);
+  const p=await res.json();
+  window.__person=p;render();
+ }catch(e){console.warn('加载人物失败',e);$('#detail-not-found').style.display='block';}
+})();
+let lang='zh-CN';try{lang=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}setLang(lang);
+</script>
+</body>
+</html>

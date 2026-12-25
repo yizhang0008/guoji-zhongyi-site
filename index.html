@@ -43,8 +43,16 @@ a{text-decoration:none!important}
 .doctor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .doctor-card{position:relative;display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:20px 22px;min-height:218px;overflow:visible}
 .doctor-card.has-candles{padding:22px 48px 20px}
+.hall-card{position:relative;background:#fff;border:1px solid #EDE3C8;border-radius:16px;padding:24px;overflow:visible;transition:all .3s;text-align:center}
+.hall-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.hall-card.has-candles{padding:24px 48px}
+.card-inner{position:relative;z-index:1}
+.specialty{color:#c9a227;font-size:13px;font-weight:600;margin:8px 0}
+.legacy{color:#666;font-size:13px;line-height:1.6;margin:8px 0;min-height:42px}
+.candle.lv4 i{background:#c77dff;box-shadow:0 0 10px #c77dff}
+.candle.lv5 i{background:linear-gradient(#ffe900,#ff1493,#8b00ff);box-shadow:0 0 12px #ff1493;width:11px;height:16px;left:5px;top:-15px}
 .avatar{flex:0 0 50px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:700;color:#fff;position:relative;z-index:1}
-.avatar-2{background:#1A7A3A}.avatar-3{background:#B77900}.avatar-4{background:#7A4A00}.avatar-5{background:#2E6B2E}
+.avatar-1{background:#6E2C00}.avatar-2{background:#1A7A3A}.avatar-3{background:#B77900}.avatar-4{background:#7A4A00}.avatar-5{background:#2E6B2E}
 .doctor-info{min-width:0;flex:1;position:relative;z-index:1}
 .doctor-info h3{margin:2px 0 8px;font-size:17px}
 .doctor-info h3 a{color:#104535}
@@ -107,6 +115,12 @@ table td{word-break:break-word}
 #spec-fee-table th:nth-child(3),#spec-fee-table td:nth-child(3){width:22%}
 #spec-fee-table th:nth-child(4),#spec-fee-table td:nth-child(4){width:22%}
 #spec-fee-table td{word-break:break-word}
+.card-inner h3 span{display:block;font-size:12px;color:#666;font-weight:400;margin-top:2px}
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:768px){.join-grid{grid-template-columns:1fr}}
+.step-card{display:flex;align-items:center;gap:10px}
+.step-card h3{margin:0}
+.step-card p{margin:0}
 </style>
 </head>
 <body>
@@ -177,14 +191,20 @@ table td{word-break:break-word}
 <div class="section" id="join">
 <h2 data-i18n="join_title">免费加入 · 3步完成</h2>
 <div class="grid-3" style="margin:20px 0">
-<div class="card"><h3>1</h3><p data-i18n="step1">填写基本信息</p></div>
-<div class="card"><h3>2</h3><p data-i18n="step2">上传证书/资料</p></div>
-<div class="card"><h3>3</h3><p data-i18n="step3">等待审核通过</p></div>
+<div class="card step-card"><h3>1</h3><p data-i18n="step1">填写基本信息</p></div>
+<div class="card step-card"><h3>2</h3><p data-i18n="step2">上传证书/资料</p></div>
+<div class="card step-card"><h3>3</h3><p data-i18n="step3">等待审核通过</p></div>
 </div>
-<div class="form-group"><label data-i18n="label_name">姓名</label><input data-ph="ph_yourname" placeholder="您的姓名"></div>
-<div class="form-group"><label data-i18n="label_city">所在城市</label><input data-ph="ph_cityex" placeholder="例如：北京、伦敦、纽约"></div>
-<div class="form-group"><label data-i18n="label_spec">擅长领域</label><input data-ph="ph_specex" placeholder="例如：针灸、推拿、中药方剂"></div>
-<div class="form-group"><label data-i18n="label_cat">人才类别</label><select id="join-cat"></select></div>
+<div class="join-grid">
+<div class="form-group"><input type="text" data-ph="ph_join_name" placeholder="姓名（必填）"></div>
+<div class="form-group"><input type="text" data-ph="ph_join_city" placeholder="所在城市（必填）"></div>
+<div class="form-group"><input type="text" data-ph="ph_join_spec" placeholder="擅长领域（必填）"></div>
+<div class="form-group"><select id="join-cat"><option value="" data-i18n="ph_join_cat">人才类别（请选择）</option></select></div>
+<div class="form-group"><input id="contact_whatsapp" type="text" data-ph="ph_join_wa" placeholder="WhatsApp（选填）"></div>
+<div class="form-group"><input id="contact_wechat" type="text" data-ph="ph_join_wechat" placeholder="微信（选填）"></div>
+<div class="form-group"><input id="contact_email" type="email" data-ph="ph_join_email" placeholder="邮箱（选填）"></div>
+<div class="form-group"><input id="contact_phone" type="tel" data-ph="ph_join_phone" placeholder="手机（必填）"></div>
+</div>
 <button class="btn" data-i18n="submit">提交申请</button>
 <div class="info-box" data-i18n="join_info">温馨提示：本平台坚持公益理念，个人入库展示长期免费。图片展示、任职核实等增值服务均为自愿参与。</div>
 <div class="privacy"><strong data-i18n="privacy_t">隐私保护声明</strong><br><span data-i18n="privacy_d">您的个人信息将被严格保密，仅用于认证审核。您可随时选择删除个人资料，所有数据将被长期清除。</span></div>
@@ -198,28 +218,95 @@ table td{word-break:break-word}
 <script>
 
 const I={
-'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',h1:'医者仁心 · 点亮中医灯塔',slogan:'中醫是人類文明進步的燈塔，您們攀登燈塔，我們負責傳遞燈塔，誠邀世界人民一起點亮燈塔',recruit:'创世专家招募中',tag_classify:'分类展示',tag_audit:'人工复核',talent_title:'人才分类 · 不以证书论英雄',talent_desc:'中医有特殊性，祖传、民间、学院派，都是中医的根。我们分类，不拒绝。',db_title:'全球中医人才库 · 实时检索',db_desc:'按姓名/城市/擅长关键词、国家、专业、身份类别筛选，快速找到您需要的中医师。',ph_name:'姓名 / Name',ph_city:'城市 / City',ph_key:'擅长关键词 / Specialty',all_country:'所有国家 / Country',all_spec:'所有专业 / Specialty',all_type:'所有类别 / Type',fee_title:'收费说明 · 全部公开',fee_item:'项目',fee_cost:'费用',fee_desc_h:'说明',spec_fee_title:'按专业分类收费',spec_fee_cat:'专业分类',spec_fee_heritage:'祖传传承',spec_fee_license:'执业证',spec_fee_employed:'在职审核',spec_fee_org:'机构展示 $3100',guard_title:'长期守护计划',plan_name:'计划名称',plan_price:'价格',org_title:'机构库 · 全球中医机构',trust_title:'信任体系 · 认证等级',join_title:'免费加入 · 3步完成',step1:'填写基本信息',step2:'上传证书/资料',step3:'等待审核通过',label_name:'姓名',label_city:'所在城市',label_spec:'擅长领域',label_cat:'人才类别',ph_yourname:'您的姓名',ph_cityex:'例如：北京、伦敦、纽约',ph_specex:'例如：针灸、推拿、中药方剂',submit:'提交申请',join_info:'温馨提示：本平台坚持公益理念，个人入库展示长期免费。图片展示、任职核实等增值服务均为自愿参与。',privacy_t:'隐私保护声明',privacy_d:'您的个人信息将被严格保密，仅用于认证审核。您可随时选择删除个人资料，所有数据将被长期清除。',foot_slogan:'医者仁心 · 中医是人类文明的灯塔',foot_sub:'我们来长期存人间，让每一位医者都被看见',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区由深圳市金凤凰财务管理咨询有限公司全权代理',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',respect:'敬意值',remember:'缅怀',msg:'留言',send_msg:'发表留言',visitor:'访客',legend:['基础认证','执业资格验证','三重审核通过','● 在世','◆ 已退休 · 长期档案'],cats:[['祖传传承','祖传 / 民间 / 师承','祖传传承，同样值得被看见。无执业证书也可入库，标注清晰，患者自行选择。','入库展示：免费'],['执业医师','有证书 · 自由执业','持有各机构中医执业证书，个人诊所、自由执业者。上传证书，人工双重审核。','$31'],['在职医师','有证书 · 有工作单位','在医院、医学院、诊所任职的医师。方便发挥更高价值，方便国际间技术交流，研究，学习，互动。','$31']],fees:[['个人入库展示','免费','姓名、擅长、城市、简介，长期免费展示。'],['证件审核费','$31/个','每份证件单独审核，按实际提交的证件数量计费。'],['图片展示费','$31/张','每人最多展示六张图片，一张肖像照片免费，其余照片每张 $31。上传后 60 天未缴费的，自动隐藏该照片。'],['任职核实费','自愿','人工核实任职单位，每单位 $31。未缴费核实的，档案标注”未核实”；未完全核实的，前 60 天显示”待核实”。核实一旦开始，无论结果如何，费用不予退还。']],specFees:[['针灸','免费','$31','$31'],['推拿','免费','$31','$31'],['中药','免费','$31','$31'],['内科','免费','$31','$31'],['祝由科（符咒调理）','免费','$31','$31'],['导引气功','免费','$31','$31'],['其他领域','免费','$31','$31']],plans:[['基础守护','$0','长期免费，基础展示。'],['进阶守护','$124','优先展示，提升曝光。'],['至尊守护','$999','顶级曝光，国际推广。']],trust:[['基础认证 · 灰','无证书也可入库，标注清晰，患者自行选择。'],['执业资格验证 · 蓝','人工双重审核，确认执业资格真实有效。'],['三重审核通过 · 金','最高认证级别，展示价值更高，可用于职称、晋升、国际交流背书。'],['终身守护 · 长期档案','即使医师去世，其档案也将长期保留，供后人研究与学习。']],countries:['中国','美国','英国','日本','韩国','澳大利亚','加拿大','新加坡','其他'],specs:['针灸','推拿 / 正骨','中药 / 方剂','内科 / 亚健康','其他'],types:['祖传传承','执业医师','在职医师']},
-'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',h1:'醫者仁心 · 點亮中醫燈塔',slogan:'中醫是人類文明進步的燈塔，您們攀登燈塔，我們負責傳遞燈塔，誠邀世界人民一起點亮燈塔',recruit:'創世專家招募中',tag_classify:'分類展示',tag_audit:'人工複核',talent_title:'人才分類 · 不以證書論英雄',talent_desc:'中醫有特殊性，祖傳、民間、學院派，都是中醫的根。我們分類，不拒絕。',db_title:'全球中醫人才庫 · 即時檢索',db_desc:'按姓名/城市/擅長關鍵詞、國家、專業、身分類別篩選，快速找到您需要的中醫師。',ph_name:'姓名 / Name',ph_city:'城市 / City',ph_key:'擅長關鍵詞 / Specialty',all_country:'所有國家 / Country',all_spec:'所有專業 / Specialty',all_type:'所有類別 / Type',fee_title:'收費說明 · 全部公開',fee_item:'項目',fee_cost:'費用',fee_desc_h:'說明',spec_fee_title:'按專業分類收費',spec_fee_cat:'專業分類',spec_fee_heritage:'祖傳傳承',spec_fee_license:'執業證',spec_fee_employed:'在職審核',spec_fee_org:'機構展示 $3100',guard_title:'長期守護計畫',plan_name:'計畫名稱',plan_price:'價格',org_title:'機構庫 · 全球中醫機構',trust_title:'信任體系 · 認證等級',join_title:'免費加入 · 3步完成',step1:'填寫基本資訊',step2:'上傳證書/資料',step3:'等待審核通過',label_name:'姓名',label_city:'所在城市',label_spec:'擅長領域',label_cat:'人才類別',ph_yourname:'您的姓名',ph_cityex:'例如：北京、倫敦、紐約',ph_specex:'例如：針灸、推拿、中藥方劑',submit:'提交申請',join_info:'溫馨提示：本平台堅持公益理念，個人入庫展示長期免費。圖片展示、任職核實等增值服務均為自願參與。',privacy_t:'隱私保護聲明',privacy_d:'您的個人資訊將被嚴格保密，僅用於認證審核。您可隨時選擇刪除個人資料，所有資料將被長期清除。',foot_slogan:'醫者仁心 · 中醫是人類文明的燈塔',foot_sub:'我們來長期存人間，讓每一位醫者都被看見',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',respect:'敬意值',remember:'緬懷',msg:'留言',send_msg:'發表留言',visitor:'訪客',legend:['基礎認證','執業資格驗證','三重審核通過','● 在世','◆ 已退休 · 長期檔案'],cats:[['祖傳傳承','祖傳 / 民間 / 師承','祖傳傳承，同樣值得被看見。無執業證書也可入庫，標註清晰，患者自行選擇。','入庫展示：免費'],['執業醫師','有證書 · 自由執業','持有各機構中醫執業證書，個人診所、自由執業者。上傳證書，人工雙重審核。','$31'],['在職醫師','有證書 · 有工作單位','在醫院、醫學院、診所任職的醫師。展示價值更高，可用於職稱、晉升、國際交流背書。','$31']],fees:[['個人入庫展示','免費','姓名、擅長、城市、簡介，長期免費，不收錢。'],['證件審核費','$31/個','每份證件單獨審核，按實際提交的證件數量計費。'],['圖片展示費','$31/張','每人最多展示六張圖片，一張肖像照片免費，其餘照片每張 $31。上傳後 60 天未繳費的，自動隱藏該照片。'],['任職核實費','自願','人工核實任職單位每個單位收費$31；如果不繳費，我們會標明，資訊未核實或者資訊未完全核實前60天會顯示待核實，一旦開始核實，無論結果如何，均不退費']],specFees:[['針灸','免費','$31','$31'],['推拿','免費','$31','$31'],['中藥','免費','$31','$31'],['內科','免費','$31','$31'],['祝由科（符咒調理）','免費','$31','$31'],['導引氣功','免費','$31','$31'],['其他領域','免費','$31','$31']],plans:[['基礎守護','$0','長期免費，基礎展示。'],['進階守護','$124','優先展示，提升曝光。'],['至尊守護','$999','頂級曝光，國際推廣。']],trust:[['基礎認證 · 灰','無證書也可入庫，標註清晰，患者自行選擇。'],['執業資格驗證 · 藍','人工雙重審核，確認執業資格真實有效。'],['三重審核通過 · 金','最高認證級別，展示價值更高，可用於職稱、晉升、國際交流背書。'],['終身守護 · 長期檔案','即使醫師去世，其檔案也將長期保留，供後人研究與學習。']],countries:['中國','美國','英國','日本','韓國','澳洲','加拿大','新加坡','其他'],specs:['針灸','推拿 / 正骨','中藥 / 方劑','內科 / 亞健康','其他'],types:['祖傳傳承','執業醫師','在職醫師']},
-en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',h1:'Compassionate Healers · Lighting the TCM Lighthouse',slogan:'TCM is a lighthouse of human civilization. You climb the lighthouse; we pass its light on. We invite people everywhere to light it together.',recruit:'Founding experts wanted',tag_classify:'Categorized listings',tag_audit:'Human review',talent_title:'Talent Categories · Not Judged by Certificates Alone',talent_desc:'TCM is distinctive: family lineages, folk practice and academic training are all its roots. We categorize; we do not reject.',db_title:'Global TCM Talent Directory · Live Search',db_desc:'Filter by name, city, specialty keywords, country, field and category to find the practitioner you need.',ph_name:'Name',ph_city:'City',ph_key:'Specialty keywords',all_country:'All countries',all_spec:'All specialties',all_type:'All categories',fee_title:'Fees · Fully Public',fee_item:'Item',fee_cost:'Fee',fee_desc_h:'Details',spec_fee_title:'Fees by Specialty',spec_fee_cat:'Specialty',spec_fee_heritage:'Lineage',spec_fee_license:'License',spec_fee_employed:'Employed',spec_fee_org:'Organization Display $3100',guard_title:'Long-term Care Plans',plan_name:'Plan',plan_price:'Price',org_title:'Organizations · Global TCM Institutions',trust_title:'Trust System · Verification Levels',join_title:'Join Free · 3 Steps',step1:'Fill in basic information',step2:'Upload certificates / documents',step3:'Wait for review approval',label_name:'Name',label_city:'City',label_spec:'Specialty',label_cat:'Category',ph_yourname:'Your name',ph_cityex:'e.g. Beijing, London, New York',ph_specex:'e.g. acupuncture, tuina, herbal formulas',submit:'Submit application',join_info:'Note: This platform is public-interest oriented. Personal listings are free long-term. Photo display, employer verification and other add-on services are entirely voluntary.',privacy_t:'Privacy Notice',privacy_d:'Your personal information is kept strictly confidential and used only for verification review. You may delete your profile at any time and all data will be permanently removed.',foot_slogan:'Compassionate Healers · TCM Is a Lighthouse of Human Civilization',foot_sub:'We preserve for the long term, so every healer is seen',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy',respect:'Respect',remember:'Remembrance',msg:'Message',send_msg:'Post message',visitor:'Visitor',legend:['Basic verification','License verified','Triple review passed','● Living','◆ Retired · Long-term archive'],cats:[['Lineage','Family / Folk / Apprenticeship','Lineage traditions deserve to be seen. Listing is open without a practice certificate, clearly labeled for patients to choose.','Listing: Free'],['Licensed Practitioner','Certified · Independent practice','Holders of TCM practice certificates, private clinics and independent practitioners. Upload certificates for dual human review.','$31'],['Employed Practitioner','Certified · With an institution','Practitioners at hospitals, medical schools and clinics. Greater display value for titles, promotion and international exchange.','$31']],fees:[['Personal listing','Free','Name, specialty, city and biography, free long-term, no charge.'],['Certificate review','$31 each','Each certificate is reviewed separately and charged by the number of certificates submitted.'],['Photo display','$31 each','Up to six photos per person. One portrait photo is free; each additional photo is $31. Photos unpaid 60 days after upload will be hidden.'],['Employer verification','Voluntary','Manual verification is $31 per employer. If unpaid, profiles are marked unverified, or pending verification for the first 60 days. Once verification begins, no refund regardless of outcome.']],specFees:[['Acupuncture','Free','$31','$31'],['Tuina / Bone-setting','Free','$31','$31'],['Herbal medicine / Formulas','Free','$31','$31'],['Internal medicine / Sub-health','Free','$31','$31'],['Zhu You Ke (Talisman Healing)','Free','$31','$31'],['Daoyin Qigong','Free','$31','$31'],['Other Fields','Free','$31','$31']],plans:[['Basic','$0','Free long-term, basic display.'],['Advanced','$124','Priority display, greater visibility.'],['Premium','$999','Top visibility, international promotion.']],trust:[['Basic · Grey','Listing open without certificates, clearly labeled for patients to choose.'],['License Verified · Blue','Dual human review confirming a genuine, valid practice qualification.'],['Triple Review · Gold','Highest verification level, greater display value for titles, promotion and international exchange.'],['Lifelong Care · Long-term Archive','Even after a practitioner passes away, the archive is preserved for future study.']],countries:['China','United States','United Kingdom','Japan','South Korea','Australia','Canada','Singapore','Other'],specs:['Acupuncture','Tuina / Bone-setting','Herbal medicine / Formulas','Internal medicine / Sub-health','Other'],types:['Lineage','Licensed','Employed']},
-ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',h1:'医者の仁心 · 中医の灯台を灯す',slogan:'中医は人類文明の進歩の灯台です。皆様が灯台に登り、私たちが灯を伝え、世界の人々と共に灯すことを願います',recruit:'創設専門家募集中',tag_classify:'区分表示',tag_audit:'人による審査',talent_title:'人材区分 · 証明書だけで判断しない',talent_desc:'中医には特殊性があります。家伝、民間、学院派はすべて中医の根です。私たちは区分しますが、拒みません。',db_title:'世界中医学人材データベース · リアルタイム検索',db_desc:'氏名・都市・専門キーワード、国、専門分野、区分で絞り込み、必要な中医師を素早く見つけられます。',ph_name:'氏名',ph_city:'都市',ph_key:'専門キーワード',all_country:'すべての国',all_spec:'すべての専門分野',all_type:'すべての区分',fee_title:'料金案内 · すべて公開',fee_item:'項目',fee_cost:'料金',fee_desc_h:'説明',spec_fee_title:'専門分野別料金',spec_fee_cat:'専門分野',spec_fee_heritage:'家伝継承',spec_fee_license:'施術証明書',spec_fee_employed:'勤務医',spec_fee_org:'機関展示 $3100',guard_title:'長期保存プラン',plan_name:'プラン名',plan_price:'価格',org_title:'機関データベース · 世界の中医学機関',trust_title:'信頼制度 · 認証レベル',join_title:'無料登録 · 3ステップ',step1:'基本情報を入力',step2:'証明書・資料を提出',step3:'審査完了を待つ',label_name:'氏名',label_city:'都市',label_spec:'専門分野',label_cat:'人材区分',ph_yourname:'お名前',ph_cityex:'例：北京、ロンドン、ニューヨーク',ph_specex:'例：鍼灸、推拿、漢方処方',submit:'申請する',join_info:'お知らせ：本プラットフォームは公益を理念とし、個人掲載は長期無料です。写真掲載、勤務先確認などの追加サービスはすべて任意です。',privacy_t:'プライバシー保護声明',privacy_d:'個人情報は厳重に管理し、認証審査のみに使用します。いつでも削除でき、すべてのデータは完全に消去されます。',foot_slogan:'医者の仁心 · 中医は人類文明の灯台',foot_sub:'長く記録を残し、すべての医者が見られるように',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー',respect:'敬意値',remember:'追悼',msg:'メッセージ',send_msg:'投稿する',visitor:'訪問者',legend:['基本認証','施術資格確認済み','三重審査合格','● 存命','◆ 引退 · 長期記録'],cats:[['家伝継承','家伝 / 民間 / 師承','家伝の継承も見られる価値があります。施術証明書がなくても掲載でき、明確に表示して患者が選べます。','掲載：無料'],['有資格施術者','証明書あり · 自由開業','各機関の中医施術証明書を持つ個人診療所・自由開業者。証明書を提出し、人が二重に審査します。','$31'],['勤務医','証明書あり · 勤務先あり','病院、医学院、診療所に勤務する医師。肩書き、昇進、国際交流の裏付けとして表示価値が高まります。','$31']],fees:[['個人掲載','無料','氏名、専門、都市、略歴。長期無料で料金はかかりません。'],['証明書審査料','$31/件','各証明書を個別に審査し、提出された証明書の数に応じて課金します。'],['写真掲載料','$31/枚','1人最大6枚まで。肖像写真1枚は無料、その他は1枚$31。アップロード後60日間未払いの写真は非表示になります。'],['勤務先確認料','任意','勤務先の人手による確認は1機関$31。未払いの場合は未確認と表示し、完全確認前の60日間は確認待ちと表示します。確認開始後は結果にかかわらず返金しません']],specFees:[['鍼灸','無料','$31','$31'],['推拿 / 整骨','無料','$31','$31'],['漢方薬 / 処方','無料','$31','$31'],['内科 / 未病','無料','$31','$31'],['祝由科（符咒調理）','無料','$31','$31'],['導引気功','無料','$31','$31'],['その他','無料','$31','$31']],plans:[['基本','$0','長期無料、基本掲載。'],['上級','$124','優先掲載、露出向上。'],['プレミアム','$999','最高の露出、国際的な紹介。']],trust:[['基本認証 · 灰','証明書がなくても掲載でき、明確に表示して患者が選べます。'],['施術資格確認 · 青','人が二重に審査し、資格が本物で有効か確認します。'],['三重審査合格 · 金','最高の認証レベル。肩書き、昇進、国際交流の裏付けとして表示価値が高まります。'],['生涯保存 · 長期記録','医師が亡くなった後も記録を長く保管し、研究と学習に役立てます。']],countries:['中国','米国','英国','日本','韓国','オーストラリア','カナダ','シンガポール','その他'],specs:['鍼灸','推拿 / 整骨','漢方薬 / 処方','内科 / 未病','その他'],types:['家伝継承','有資格施術者','勤務医']},
-ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',h1:'의자의 인심 · 중의학 등대를 밝히다',slogan:'중의학은 인류 문명 진보의 등대입니다. 여러분이 등대에 오르고 저희가 빛을 전하며, 세계인과 함께 밝히기를 초대합니다',recruit:'창립 전문가 모집 중',tag_classify:'분류 표시',tag_audit:'담당자 검토',talent_title:'인재 분류 · 자격증만으로 판단하지 않습니다',talent_desc:'중의학은 특수합니다. 가전, 민간, 학원파 모두 중의학의 뿌리입니다. 저희는 분류하되 거부하지 않습니다.',db_title:'세계 중의학 인재 데이터베이스 · 실시간 검색',db_desc:'이름/도시/전문 키워드, 국가, 전문 분야, 구분으로 검색하여 필요한 중의사를 빠르게 찾으세요.',ph_name:'이름',ph_city:'도시',ph_key:'전문 키워드',all_country:'모든 국가',all_spec:'모든 전문 분야',all_type:'모든 구분',fee_title:'요금 안내 · 전부 공개',fee_item:'항목',fee_cost:'요금',fee_desc_h:'설명',spec_fee_title:'전문 분야별 요금',spec_fee_cat:'전문 분야',spec_fee_heritage:'가전 전승',spec_fee_license:'자격증',spec_fee_employed:'재직 심사',spec_fee_org:'기관 전시 $3100',guard_title:'장기 보존 계획',plan_name:'계획명',plan_price:'가격',org_title:'기관 목록 · 세계 중의학 기관',trust_title:'신뢰 체계 · 인증 등급',join_title:'무료 가입 · 3단계 완료',step1:'기본 정보 입력',step2:'자격증/자료 제출',step3:'심사 통과 대기',label_name:'이름',label_city:'도시',label_spec:'전문 분야',label_cat:'인재 구분',ph_yourname:'성함',ph_cityex:'예: 베이징, 런던, 뉴욕',ph_specex:'예: 침술, 추나, 한약 처방',submit:'신청 제출',join_info:'안내: 본 플랫폼은 공익을 지향하며 개인 등록 표시는 장기 무료입니다. 사진 표시, 근무처 확인 등 부가 서비스는 모두 자발적입니다.',privacy_t:'개인정보 보호 선언',privacy_d:'개인정보는 엄격히 비밀로 유지되며 인증 심사 목적으로만 사용됩니다. 언제든 삭제를 선택할 수 있으며 모든 데이터는 완전히 삭제됩니다.',foot_slogan:'의자의 인심 · 중의학은 인류 문명의 등대',foot_sub:'오래도록 기록하여 모든 의자가 보이도록',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책',respect:'존경 지수',remember:'추모',msg:'메시지',send_msg:'메시지 게시',visitor:'방문자',legend:['기본 인증','면허 확인 완료','삼중 심사 통과','● 생존','◆ 은퇴 · 장기 기록'],cats:[['가전 전승','가전 / 민간 / 사사','가전 전승도 보일 가치가 있습니다. 면허가 없어도 등록할 수 있으며 명확히 표시해 환자가 선택합니다.','등록 표시: 무료'],['면허 의료인','자격증 보유 · 자유 진료','각 기관의 중의학 면허를 보유한 개인 의원, 자유 진료자. 자격증을 제출하면 담당자가 이중 심사합니다.','$31'],['재직 의료인','자격증 보유 · 근무 기관 있음','병원, 의학원, 의원에 근무하는 의사. 직함, 승진, 국제 교류의 근거로 표시 가치가 높습니다.','$31']],fees:[['개인 등록 표시','무료','이름, 전문, 도시, 약력. 장기 무료이며 요금이 없습니다.'],['자격증 심사료','$31/건','각 자격증을 개별 심사하며, 제출한 자격증 수에 따라 요금이 부과됩니다.'],['사진 표시료','$31/장','1인 최대 6장까지. 인물 사진 1장은 무료, 나머지는 장당 $31입니다. 업로드 후 60일간 미납 시 해당 사진은 숨겨집니다.'],['근무처 확인료','자발적','근무처 수동 확인은 기관당 $31입니다. 미납 시 미확인으로 표시하고, 완전 확인 전 60일간 확인 대기로 표시합니다. 확인 시작 후에는 결과와 관계없이 환불되지 않습니다']],specFees:[['침술','무료','$31','$31'],['추나 / 정골','무료','$31','$31'],['한약 / 처방','무료','$31','$31'],['내과 / 아건강','무료','$31','$31'],['주유과 (부적 치유)','무료','$31','$31'],['도인 기공','무料','$31','$31'],['기타 분야','무료','$31','$31']],plans:[['기본','$0','장기 무료, 기본 표시.'],['고급','$124','우선 표시, 노출 향상.'],['프리미엄','$999','최고 노출, 국제 홍보.']],trust:[['기본 인증 · 회색','자격증이 없어도 등록할 수 있으며 명확히 표시해 환자가 선택합니다.'],['면허 확인 · 파랑','담당자 이중 심사로 자격이 진짜이고 유효한지 확인합니다.'],['삼중 심사 통과 · 금','최고 인증 등급으로 직함, 승진, 국제 교류의 근거로 표시 가치가 높습니다.'],['평생 보존 · 장기 기록','의사가 세상을 떠나도 기록을 오래 보존하여 후대의 연구와 학습에 쓰입니다.']],countries:['중국','미국','영국','일본','한국','호주','캐나다','싱가포르','기타'],specs:['침술','추나 / 정골','한약 / 처방','내과 / 아건강','기타'],types:['가전 전승','면허 의료인','재직 의료인']}
+'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',h1:'医者仁心 · 点亮中医灯塔',slogan:'中醫是人類文明進步的燈塔，您們攀登燈塔，我們負責傳遞燈塔，誠邀世界人民一起點亮燈塔',recruit:'创世专家招募中',tag_classify:'分类展示',tag_audit:'人工复核',talent_title:'人才分类 · 不以证书论英雄',talent_desc:'中医有特殊性，祖传、民间、学院派，都是中医的根。我们分类，不拒绝。',db_title:'全球中医人才库 · 实时检索',db_desc:'按姓名/城市/擅长关键词、国家、专业、身份类别筛选，快速找到您需要的中医师。',ph_name:'姓名 / Name',ph_city:'城市 / City',ph_key:'擅长关键词 / Specialty',all_country:'所有国家 / Country',all_spec:'所有专业 / Specialty',all_type:'所有类别 / Type',fee_title:'收费说明 · 全部公开',fee_item:'项目',fee_cost:'费用',fee_desc_h:'说明',spec_fee_title:'按专业分类收费',spec_fee_cat:'专业分类',spec_fee_heritage:'祖传传承',spec_fee_license:'执业证',spec_fee_employed:'在职审核',spec_fee_org:'机构展示 $3100',guard_title:'长期守护计划',plan_name:'计划名称',plan_price:'价格',org_title:'机构库 · 全球中医机构',trust_title:'信任体系 · 认证等级',join_title:'免费加入 · 3步完成',step1:'填写基本信息',step2:'留下联系方式',step3:'等待审核通过',label_name:'姓名',label_city:'所在城市',label_spec:'擅长领域',label_cat:'人才类别',ph_yourname:'您的姓名',ph_cityex:'例如：北京、伦敦、纽约',ph_specex:'例如：针灸、推拿、中药方剂',submit:'提交申请',join_info:'温馨提示：本平台坚持公益理念，个人入库展示长期免费。图片展示、任职核实等增值服务均为自愿参与。',privacy_t:'隐私保护声明',privacy_d:'您的个人信息将被严格保密，仅用于认证审核。您可随时选择删除个人资料，所有数据将被长期清除。',foot_slogan:'医者仁心 · 中医是人类文明的灯塔',foot_sub:'我们来长期存人间，让每一位医者都被看见',footer_copy:'© 2026 全球中医人才网 · 中国大陆地区由深圳市金凤凰财务管理咨询有限公司全权代理',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',respect:'敬意值',remember:'缅怀',msg:'留言',send_msg:'发表留言',visitor:'访客',legend:['基础认证','执业资格验证','三重审核通过','● 在世','◆ 已退休 · 长期档案'],cats:[['祖传传承','祖传 / 民间 / 师承','祖传传承，同样值得被看见。无执业证书也可入库，标注清晰，患者自行选择。','入库展示：免费'],['执业医师','有证书 · 自由执业','持有各机构中医执业证书，个人诊所、自由执业者。上传证书，人工双重审核。','$31'],['在职医师','有证书 · 有工作单位','在医院、医学院、诊所任职的医师。方便发挥更高价值，方便国际间技术交流，研究，学习，互动。','$31']],fees:[['个人入库展示','免费','姓名、擅长、城市、简介，长期免费展示。'],['证件审核费','$31/个','每份证件单独审核，按实际提交的证件数量计费。'],['图片展示费','$31/张','每人最多展示六张图片，一张肖像照片免费，其余照片每张 $31。上传后 60 天未缴费的，自动隐藏该照片。'],['任职核实费','自愿','人工核实任职单位，每单位 $31。未缴费核实的，档案标注”未核实”；未完全核实的，前 60 天显示”待核实”。核实一旦开始，无论结果如何，费用不予退还。']],specFees:[['针灸','免费','$31','$31'],['推拿','免费','$31','$31'],['中药','免费','$31','$31'],['内科','免费','$31','$31'],['祝由科（符咒调理）','免费','$31','$31'],['导引气功','免费','$31','$31'],['其他领域','免费','$31','$31']],plans:[['基础守护','$0','长期免费，基础展示。'],['进阶守护','$124','优先展示，提升曝光。'],['至尊守护','$999','顶级曝光，国际推广。']],trust:[['基础认证 · 灰','无证书也可入库，标注清晰，患者自行选择。'],['执业资格验证 · 蓝','人工双重审核，确认执业资格真实有效。'],['三重审核通过 · 金','最高认证级别，展示价值更高，可用于职称、晋升、国际交流背书。'],['终身守护 · 长期档案','即使医师去世，其档案也将长期保留，供后人研究与学习。']],countries:['中国','美国','英国','日本','韩国','澳大利亚','加拿大','新加坡','其他'],specs:['针灸','推拿 / 正骨','中药 / 方剂','内科 / 亚健康','其他'],types:['祖传传承','执业医师','在职医师']},
+'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',h1:'醫者仁心 · 點亮中醫燈塔',slogan:'中醫是人類文明進步的燈塔，您們攀登燈塔，我們負責傳遞燈塔，誠邀世界人民一起點亮燈塔',recruit:'創世專家招募中',tag_classify:'分類展示',tag_audit:'人工複核',talent_title:'人才分類 · 不以證書論英雄',talent_desc:'中醫有特殊性，祖傳、民間、學院派，都是中醫的根。我們分類，不拒絕。',db_title:'全球中醫人才庫 · 即時檢索',db_desc:'按姓名/城市/擅長關鍵詞、國家、專業、身分類別篩選，快速找到您需要的中醫師。',ph_name:'姓名 / Name',ph_city:'城市 / City',ph_key:'擅長關鍵詞 / Specialty',all_country:'所有國家 / Country',all_spec:'所有專業 / Specialty',all_type:'所有類別 / Type',fee_title:'收費說明 · 全部公開',fee_item:'項目',fee_cost:'費用',fee_desc_h:'說明',spec_fee_title:'按專業分類收費',spec_fee_cat:'專業分類',spec_fee_heritage:'祖傳傳承',spec_fee_license:'執業證',spec_fee_employed:'在職審核',spec_fee_org:'機構展示 $3100',guard_title:'長期守護計畫',plan_name:'計畫名稱',plan_price:'價格',org_title:'機構庫 · 全球中醫機構',trust_title:'信任體系 · 認證等級',join_title:'免費加入 · 3步完成',step1:'填寫基本資訊',step2:'留下聯絡方式',step3:'等待審核通過',label_name:'姓名',label_city:'所在城市',label_spec:'擅長領域',label_cat:'人才類別',ph_yourname:'您的姓名',ph_cityex:'例如：北京、倫敦、紐約',ph_specex:'例如：針灸、推拿、中藥方劑',submit:'提交申請',join_info:'溫馨提示：本平台堅持公益理念，個人入庫展示長期免費。圖片展示、任職核實等增值服務均為自願參與。',privacy_t:'隱私保護聲明',privacy_d:'您的個人資訊將被嚴格保密，僅用於認證審核。您可隨時選擇刪除個人資料，所有資料將被長期清除。',foot_slogan:'醫者仁心 · 中醫是人類文明的燈塔',foot_sub:'我們來長期存人間，讓每一位醫者都被看見',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',respect:'敬意值',remember:'緬懷',msg:'留言',send_msg:'發表留言',visitor:'訪客',legend:['基礎認證','執業資格驗證','三重審核通過','● 在世','◆ 已退休 · 長期檔案'],cats:[['祖傳傳承','祖傳 / 民間 / 師承','祖傳傳承，同樣值得被看見。無執業證書也可入庫，標註清晰，患者自行選擇。','入庫展示：免費'],['執業醫師','有證書 · 自由執業','持有各機構中醫執業證書，個人診所、自由執業者。上傳證書，人工雙重審核。','$31'],['在職醫師','有證書 · 有工作單位','在醫院、醫學院、診所任職的醫師。展示價值更高，可用於職稱、晉升、國際交流背書。','$31']],fees:[['個人入庫展示','免費','姓名、擅長、城市、簡介，長期免費，不收錢。'],['證件審核費','$31/個','每份證件單獨審核，按實際提交的證件數量計費。'],['圖片展示費','$31/張','每人最多展示六張圖片，一張肖像照片免費，其餘照片每張 $31。上傳後 60 天未繳費的，自動隱藏該照片。'],['任職核實費','自願','人工核實任職單位每個單位收費$31；如果不繳費，我們會標明，資訊未核實或者資訊未完全核實前60天會顯示待核實，一旦開始核實，無論結果如何，均不退費']],specFees:[['針灸','免費','$31','$31'],['推拿','免費','$31','$31'],['中藥','免費','$31','$31'],['內科','免費','$31','$31'],['祝由科（符咒調理）','免費','$31','$31'],['導引氣功','免費','$31','$31'],['其他領域','免費','$31','$31']],plans:[['基礎守護','$0','長期免費，基礎展示。'],['進階守護','$124','優先展示，提升曝光。'],['至尊守護','$999','頂級曝光，國際推廣。']],trust:[['基礎認證 · 灰','無證書也可入庫，標註清晰，患者自行選擇。'],['執業資格驗證 · 藍','人工雙重審核，確認執業資格真實有效。'],['三重審核通過 · 金','最高認證級別，展示價值更高，可用於職稱、晉升、國際交流背書。'],['終身守護 · 長期檔案','即使醫師去世，其檔案也將長期保留，供後人研究與學習。']],countries:['中國','美國','英國','日本','韓國','澳洲','加拿大','新加坡','其他'],specs:['針灸','推拿 / 正骨','中藥 / 方劑','內科 / 亞健康','其他'],types:['祖傳傳承','執業醫師','在職醫師']},
+en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',h1:'Compassionate Healers · Lighting the TCM Lighthouse',slogan:'TCM is a lighthouse of human civilization. You climb the lighthouse; we pass its light on. We invite people everywhere to light it together.',recruit:'Founding experts wanted',tag_classify:'Categorized listings',tag_audit:'Human review',talent_title:'Talent Categories · Not Judged by Certificates Alone',talent_desc:'TCM is distinctive: family lineages, folk practice and academic training are all its roots. We categorize; we do not reject.',db_title:'Global TCM Talent Directory · Live Search',db_desc:'Filter by name, city, specialty keywords, country, field and category to find the practitioner you need.',ph_name:'Name',ph_city:'City',ph_key:'Specialty keywords',all_country:'All countries',all_spec:'All specialties',all_type:'All categories',fee_title:'Fees · Fully Public',fee_item:'Item',fee_cost:'Fee',fee_desc_h:'Details',spec_fee_title:'Fees by Specialty',spec_fee_cat:'Specialty',spec_fee_heritage:'Lineage',spec_fee_license:'License',spec_fee_employed:'Employed',spec_fee_org:'Organization Display $3100',guard_title:'Long-term Care Plans',plan_name:'Plan',plan_price:'Price',org_title:'Organizations · Global TCM Institutions',trust_title:'Trust System · Verification Levels',join_title:'Join Free · 3 Steps',step1:'Fill in basic information',step2:'Leave contact information',step3:'Wait for review approval',label_name:'Name',label_city:'City',label_spec:'Specialty',label_cat:'Category',ph_yourname:'Your name',ph_cityex:'e.g. Beijing, London, New York',ph_specex:'e.g. acupuncture, tuina, herbal formulas',submit:'Submit application',join_info:'Note: This platform is public-interest oriented. Personal listings are free long-term. Photo display, employer verification and other add-on services are entirely voluntary.',privacy_t:'Privacy Notice',privacy_d:'Your personal information is kept strictly confidential and used only for verification review. You may delete your profile at any time and all data will be permanently removed.',foot_slogan:'Compassionate Healers · TCM Is a Lighthouse of Human Civilization',foot_sub:'We preserve for the long term, so every healer is seen',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy',respect:'Respect',remember:'Remembrance',msg:'Message',send_msg:'Post message',visitor:'Visitor',legend:['Basic verification','License verified','Triple review passed','● Living','◆ Retired · Long-term archive'],cats:[['Lineage','Family / Folk / Apprenticeship','Lineage traditions deserve to be seen. Listing is open without a practice certificate, clearly labeled for patients to choose.','Listing: Free'],['Licensed Practitioner','Certified · Independent practice','Holders of TCM practice certificates, private clinics and independent practitioners. Upload certificates for dual human review.','$31'],['Employed Practitioner','Certified · With an institution','Practitioners at hospitals, medical schools and clinics. Greater display value for titles, promotion and international exchange.','$31']],fees:[['Personal listing','Free','Name, specialty, city and biography, free long-term, no charge.'],['Certificate review','$31 each','Each certificate is reviewed separately and charged by the number of certificates submitted.'],['Photo display','$31 each','Up to six photos per person. One portrait photo is free; each additional photo is $31. Photos unpaid 60 days after upload will be hidden.'],['Employer verification','Voluntary','Manual verification is $31 per employer. If unpaid, profiles are marked unverified, or pending verification for the first 60 days. Once verification begins, no refund regardless of outcome.']],specFees:[['Acupuncture','Free','$31','$31'],['Tuina / Bone-setting','Free','$31','$31'],['Herbal medicine / Formulas','Free','$31','$31'],['Internal medicine / Sub-health','Free','$31','$31'],['Zhu You Ke (Talisman Healing)','Free','$31','$31'],['Daoyin Qigong','Free','$31','$31'],['Other Fields','Free','$31','$31']],plans:[['Basic','$0','Free long-term, basic display.'],['Advanced','$124','Priority display, greater visibility.'],['Premium','$999','Top visibility, international promotion.']],trust:[['Basic · Grey','Listing open without certificates, clearly labeled for patients to choose.'],['License Verified · Blue','Dual human review confirming a genuine, valid practice qualification.'],['Triple Review · Gold','Highest verification level, greater display value for titles, promotion and international exchange.'],['Lifelong Care · Long-term Archive','Even after a practitioner passes away, the archive is preserved for future study.']],countries:['China','United States','United Kingdom','Japan','South Korea','Australia','Canada','Singapore','Other'],specs:['Acupuncture','Tuina / Bone-setting','Herbal medicine / Formulas','Internal medicine / Sub-health','Other'],types:['Lineage','Licensed','Employed']},
+ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',h1:'医者の仁心 · 中医の灯台を灯す',slogan:'中医は人類文明の進歩の灯台です。皆様が灯台に登り、私たちが灯を伝え、世界の人々と共に灯すことを願います',recruit:'創設専門家募集中',tag_classify:'区分表示',tag_audit:'人による審査',talent_title:'人材区分 · 証明書だけで判断しない',talent_desc:'中医には特殊性があります。家伝、民間、学院派はすべて中医の根です。私たちは区分しますが、拒みません。',db_title:'世界中医学人材データベース · リアルタイム検索',db_desc:'氏名・都市・専門キーワード、国、専門分野、区分で絞り込み、必要な中医師を素早く見つけられます。',ph_name:'氏名',ph_city:'都市',ph_key:'専門キーワード',all_country:'すべての国',all_spec:'すべての専門分野',all_type:'すべての区分',fee_title:'料金案内 · すべて公開',fee_item:'項目',fee_cost:'料金',fee_desc_h:'説明',spec_fee_title:'専門分野別料金',spec_fee_cat:'専門分野',spec_fee_heritage:'家伝継承',spec_fee_license:'施術証明書',spec_fee_employed:'勤務医',spec_fee_org:'機関展示 $3100',guard_title:'長期保存プラン',plan_name:'プラン名',plan_price:'価格',org_title:'機関データベース · 世界の中医学機関',trust_title:'信頼制度 · 認証レベル',join_title:'無料登録 · 3ステップ',step1:'基本情報を入力',step2:'連絡先を記入',step3:'審査完了を待つ',label_name:'氏名',label_city:'都市',label_spec:'専門分野',label_cat:'人材区分',ph_yourname:'お名前',ph_cityex:'例：北京、ロンドン、ニューヨーク',ph_specex:'例：鍼灸、推拿、漢方処方',submit:'申請する',join_info:'お知らせ：本プラットフォームは公益を理念とし、個人掲載は長期無料です。写真掲載、勤務先確認などの追加サービスはすべて任意です。',privacy_t:'プライバシー保護声明',privacy_d:'個人情報は厳重に管理し、認証審査のみに使用します。いつでも削除でき、すべてのデータは完全に消去されます。',foot_slogan:'医者の仁心 · 中医は人類文明の灯台',foot_sub:'長く記録を残し、すべての医者が見られるように',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー',respect:'敬意値',remember:'追悼',msg:'メッセージ',send_msg:'投稿する',visitor:'訪問者',legend:['基本認証','施術資格確認済み','三重審査合格','● 存命','◆ 引退 · 長期記録'],cats:[['家伝継承','家伝 / 民間 / 師承','家伝の継承も見られる価値があります。施術証明書がなくても掲載でき、明確に表示して患者が選べます。','掲載：無料'],['有資格施術者','証明書あり · 自由開業','各機関の中医施術証明書を持つ個人診療所・自由開業者。証明書を提出し、人が二重に審査します。','$31'],['勤務医','証明書あり · 勤務先あり','病院、医学院、診療所に勤務する医師。肩書き、昇進、国際交流の裏付けとして表示価値が高まります。','$31']],fees:[['個人掲載','無料','氏名、専門、都市、略歴。長期無料で料金はかかりません。'],['証明書審査料','$31/件','各証明書を個別に審査し、提出された証明書の数に応じて課金します。'],['写真掲載料','$31/枚','1人最大6枚まで。肖像写真1枚は無料、その他は1枚$31。アップロード後60日間未払いの写真は非表示になります。'],['勤務先確認料','任意','勤務先の人手による確認は1機関$31。未払いの場合は未確認と表示し、完全確認前の60日間は確認待ちと表示します。確認開始後は結果にかかわらず返金しません']],specFees:[['鍼灸','無料','$31','$31'],['推拿 / 整骨','無料','$31','$31'],['漢方薬 / 処方','無料','$31','$31'],['内科 / 未病','無料','$31','$31'],['祝由科（符咒調理）','無料','$31','$31'],['導引気功','無料','$31','$31'],['その他','無料','$31','$31']],plans:[['基本','$0','長期無料、基本掲載。'],['上級','$124','優先掲載、露出向上。'],['プレミアム','$999','最高の露出、国際的な紹介。']],trust:[['基本認証 · 灰','証明書がなくても掲載でき、明確に表示して患者が選べます。'],['施術資格確認 · 青','人が二重に審査し、資格が本物で有効か確認します。'],['三重審査合格 · 金','最高の認証レベル。肩書き、昇進、国際交流の裏付けとして表示価値が高まります。'],['生涯保存 · 長期記録','医師が亡くなった後も記録を長く保管し、研究と学習に役立てます。']],countries:['中国','米国','英国','日本','韓国','オーストラリア','カナダ','シンガポール','その他'],specs:['鍼灸','推拿 / 整骨','漢方薬 / 処方','内科 / 未病','その他'],types:['家伝継承','有資格施術者','勤務医']},
+ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',h1:'의자의 인심 · 중의학 등대를 밝히다',slogan:'중의학은 인류 문명 진보의 등대입니다. 여러분이 등대에 오르고 저희가 빛을 전하며, 세계인과 함께 밝히기를 초대합니다',recruit:'창립 전문가 모집 중',tag_classify:'분류 표시',tag_audit:'담당자 검토',talent_title:'인재 분류 · 자격증만으로 판단하지 않습니다',talent_desc:'중의학은 특수합니다. 가전, 민간, 학원파 모두 중의학의 뿌리입니다. 저희는 분류하되 거부하지 않습니다.',db_title:'세계 중의학 인재 데이터베이스 · 실시간 검색',db_desc:'이름/도시/전문 키워드, 국가, 전문 분야, 구분으로 검색하여 필요한 중의사를 빠르게 찾으세요.',ph_name:'이름',ph_city:'도시',ph_key:'전문 키워드',all_country:'모든 국가',all_spec:'모든 전문 분야',all_type:'모든 구분',fee_title:'요금 안내 · 전부 공개',fee_item:'항목',fee_cost:'요금',fee_desc_h:'설명',spec_fee_title:'전문 분야별 요금',spec_fee_cat:'전문 분야',spec_fee_heritage:'가전 전승',spec_fee_license:'자격증',spec_fee_employed:'재직 심사',spec_fee_org:'기관 전시 $3100',guard_title:'장기 보존 계획',plan_name:'계획명',plan_price:'가격',org_title:'기관 목록 · 세계 중의학 기관',trust_title:'신뢰 체계 · 인증 등급',join_title:'무료 가입 · 3단계 완료',step1:'기본 정보 입력',step2:'연락처 남기기',step3:'심사 통과 대기',label_name:'이름',label_city:'도시',label_spec:'전문 분야',label_cat:'인재 구분',ph_yourname:'성함',ph_cityex:'예: 베이징, 런던, 뉴욕',ph_specex:'예: 침술, 추나, 한약 처방',submit:'신청 제출',join_info:'안내: 본 플랫폼은 공익을 지향하며 개인 등록 표시는 장기 무료입니다. 사진 표시, 근무처 확인 등 부가 서비스는 모두 자발적입니다.',privacy_t:'개인정보 보호 선언',privacy_d:'개인정보는 엄격히 비밀로 유지되며 인증 심사 목적으로만 사용됩니다. 언제든 삭제를 선택할 수 있으며 모든 데이터는 완전히 삭제됩니다.',foot_slogan:'의자의 인심 · 중의학은 인류 문명의 등대',foot_sub:'오래도록 기록하여 모든 의자가 보이도록',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책',respect:'존경 지수',remember:'추모',msg:'메시지',send_msg:'메시지 게시',visitor:'방문자',legend:['기본 인증','면허 확인 완료','삼중 심사 통과','● 생존','◆ 은퇴 · 장기 기록'],cats:[['가전 전승','가전 / 민간 / 사사','가전 전승도 보일 가치가 있습니다. 면허가 없어도 등록할 수 있으며 명확히 표시해 환자가 선택합니다.','등록 표시: 무료'],['면허 의료인','자격증 보유 · 자유 진료','각 기관의 중의학 면허를 보유한 개인 의원, 자유 진료자. 자격증을 제출하면 담당자가 이중 심사합니다.','$31'],['재직 의료인','자격증 보유 · 근무 기관 있음','병원, 의학원, 의원에 근무하는 의사. 직함, 승진, 국제 교류의 근거로 표시 가치가 높습니다.','$31']],fees:[['개인 등록 표시','무료','이름, 전문, 도시, 약력. 장기 무료이며 요금이 없습니다.'],['자격증 심사료','$31/건','각 자격증을 개별 심사하며, 제출한 자격증 수에 따라 요금이 부과됩니다.'],['사진 표시료','$31/장','1인 최대 6장까지. 인물 사진 1장은 무료, 나머지는 장당 $31입니다. 업로드 후 60일간 미납 시 해당 사진은 숨겨집니다.'],['근무처 확인료','자발적','근무처 수동 확인은 기관당 $31입니다. 미납 시 미확인으로 표시하고, 완전 확인 전 60일간 확인 대기로 표시합니다. 확인 시작 후에는 결과와 관계없이 환불되지 않습니다']],specFees:[['침술','무료','$31','$31'],['추나 / 정골','무료','$31','$31'],['한약 / 처방','무료','$31','$31'],['내과 / 아건강','무료','$31','$31'],['주유과 (부적 치유)','무료','$31','$31'],['도인 기공','무料','$31','$31'],['기타 분야','무료','$31','$31']],plans:[['기본','$0','장기 무료, 기본 표시.'],['고급','$124','우선 표시, 노출 향상.'],['프리미엄','$999','최고 노출, 국제 홍보.']],trust:[['기본 인증 · 회색','자격증이 없어도 등록할 수 있으며 명확히 표시해 환자가 선택합니다.'],['면허 확인 · 파랑','담당자 이중 심사로 자격이 진짜이고 유효한지 확인합니다.'],['삼중 심사 통과 · 금','최고 인증 등급으로 직함, 승진, 국제 교류의 근거로 표시 가치가 높습니다.'],['평생 보존 · 장기 기록','의사가 세상을 떠나도 기록을 오래 보존하여 후대의 연구와 학습에 쓰입니다.']],countries:['중국','미국','영국','일본','한국','호주','캐나다','싱가포르','기타'],specs:['침술','추나 / 정골','한약 / 처방','내과 / 아건강','기타'],types:['가전 전승','면허 의료인','재직 의료인']}
 };
 const people=[
+['张伯礼','现代','living','心血管/中药','中国工程院院士，中医药现代化领军人物',28900,'Cardiovascular / Herbal medicine','Academician, leader in TCM modernization','循環器・漢方薬','中国工程院院士、中医薬現代化の指導者','심혈관·한약','중국공정원 원사, 중의약 현대화 선도자'],
+['屠呦呦','现代','living','中药学','诺贝尔奖得主，发现青蒿素',31000,'Herbal medicine','Nobel laureate, discoverer of artemisinin','漢方薬学','ノーベル賞受賞者、アルテミシニンの発見者','한약학','노벨상 수상자, 아르테미시닌 발견자'],
+['陈可冀','现代','living','中西医结合','中西医结合泰斗，中国工程院院士',24500,'Integrated medicine','Pioneer of integrated medicine, academician','中西医結合','中西医結合の泰斗、中国工程院院士','중서의 결합','중서의 결합의 태두, 중국공정원 원사'],
+['王阶','现代','living','心血管','冠心病中医诊疗权威，中国中医科学院院长',22800,'Cardiovascular','Authority on coronary heart disease in TCM','循環器','冠心病中医診療の権威','심혈관','관상동맥질환 중의 진료 권위자'],
+['黄煌','现代','living','经方','经方大师，著《张仲景用药法度》',21200,'Classical formulas','Master of classical formulas','経方','経方の大家','경방','경방 대가'],
+['扁鹊','战国','ancient','脉诊/内科','脉学祖师，创望闻问切四诊法',24800,'Pulse diagnosis','Founder of the four diagnostic methods','脈診・内科','脈学の祖、四診法を創始','맥진·내과','맥학의 시조, 사사진법 창시'],
+['张仲景','东汉','ancient','辨证论治','《伤寒杂病论》作者，被尊为医圣，创立六经辨证体系',28500,'Pattern differentiation','Author of Shang Han Za Bing Lun, the Medical Sage','弁証論治','『傷寒雑病論』の著者、医聖','변증론치','『상한잡병론』 저자, 의성'],
+['华佗','东汉','ancient','外科/正骨','外科鼻祖，发明麻沸散，创五禽戏',26200,'Surgery','Pioneer of surgery, inventor of Mafeisan','外科・整骨','外科の鼻祖、麻沸散を発明','외과·정골','외과의 시조, 마비산 발명'],
+['皇甫谧','晋','ancient','针灸','《针灸甲乙经》作者，针灸学奠基人',18900,'Acupuncture','Author of the first acupuncture classic','鍼灸','『鍼灸甲乙経』の著者、鍼灸学の礎','침구','『침구갑을경』 저자, 침구학 기초 확립'],
+['王叔和','晋','ancient','脉学','《脉经》作者，系统整理脉学理论',15600,'Pulse studies','Author of the Pulse Classic','脈学','『脈経』の著者','맥학','『맥경』 저자'],
+['葛洪','晋','ancient','急救/炼丹','《肘后备急方》作者，道教医学代表人物',12300,'Emergency medicine','Author of Handbook of Prescriptions for Emergencies','救急','『肘後備急方』の著者','응급의학','『주후비급방』 저자'],
+['巢元方','隋','ancient','病因学','《诸病源候论》作者，首述病因病理',9800,'Etiology','First systematic work on causes of disease','病因学','『諸病源候論』の著者','병인학','『제병원후론』 저자'],
+['孙思邈','唐','ancient','内科/养生','《千金要方》作者，被尊为药王，提出大医精诚',22400,'Internal medicine','The King of Medicine, author of Qian Jin Yao Fang','内科・養生','『千金要方』の著者、薬王','내과·양생','『천금요방』 저자, 약왕'],
+['王冰','唐','ancient','内经注疏','注《黄帝内经素问》，补入七篇大论',7800,'Classic commentary','Commentator on the Huangdi Neijing','内経注釈','『黄帝内経素問』に注釈','내경 주석','『황제내경소문』 주석'],
+['刘完素','金元','ancient','火热病','寒凉学派创始人，主张六气皆从火化',6500,'Heat diseases','Founder of the Cold and Cool school','火熱病','寒涼学派の創始者','화열병','한량학파 창시자'],
+['张从正','金元','ancient','攻下法','攻邪学派创始人，主张邪去正安',5900,'Purgation','Founder of the Attacking Evil school','攻下法','攻邪学派の創始者','공하법','공 사학파 창시자'],
+['李东垣','金元','ancient','脾胃','脾胃学派创始人，著《脾胃论》',18200,'Spleen-stomach','Founder of the Spleen-Stomach school','脾胃','脾胃学派の創始者、『脾胃論』著者','비위','비위학파 창시자, 『비위론』 저자'],
+['朱丹溪','元','ancient','滋阴降火','滋阴学派创始人，著《格致余论》',5200,'Yin nourishing','Founder of the Yin-Nourishing school','滋陰降火','滋陰学派の創始者','자음강화','자음학파 창시자'],
+['滑伯仁','元','ancient','针灸','针灸理论集大成者',4100,'Acupuncture','Synthesizer of acupuncture theory','鍼灸','鍼灸理論の集大成者','침구','침구 이론 집대성자'],
+['李时珍','明','ancient','中药学','《本草纲目》作者，历经27年完成52卷巨著',31000,'Materia medica','Author of the Compendium of Materia Medica','漢方薬学','『本草綱目』の著者、27年で52巻を完成','한약학','『본초강목』 저자, 27년에 걸쳐 52권 완성'],
+['张景岳','明','ancient','温补','《景岳全书》作者，温补学派代表',16800,'Warming tonification','Author of Jing Yue Quan Shu','温補','『景岳全書』の著者、温補学派代表','온보','『경악전서』 저자, 온보학파 대표'],
+['叶天士','清','modern','温病','《温热论》作者，温病学派奠基人',14500,'Warm diseases','Founder of the Warm Disease school','温病','『温熱論』の著者、温病学派の礎','온병','『온열론』 저자, 온병학파 기초 확립'],
+['吴鞠通','清','modern','温病','《温病条辨》作者，创立三焦辨证',13200,'Warm diseases','Creator of triple-burner differentiation','温病','『温病条弁』の著者、三焦弁証を創始','온병','『온병조변』 저자, 삼초변증 창시'],
+['王孟英','清','modern','温病/养生','《温热经纬》作者，温病四大家之一',11800,'Warm diseases','One of the four great warm-disease masters','温病・養生','『温熱経緯』の著者、温病四大家の一人','온병·양생','『온열경위』 저자, 온병 사대가 중 한 명'],
+['唐宗海','清','modern','中西汇通','中西汇通学派创始人',9600,'East-West integration','Founder of the East-West integration school','中西匯通','中西匯通学派の創始者','중서회통','중서회통학파 창시자'],
+['郑钦安','清末','modern','火神/伤寒','火神派祖师，著《医理真传》',5800,'Fire Spirit school','Founder of the Fire Spirit school','火神・傷寒','火神派の祖師','화신·상한','화신파 시조'],
+['张锡纯','清末民初','modern','中西汇通','《医学衷中参西录》作者，中西汇通大家',15400,'East-West integration','Master of East-West medical integration','中西匯通','『医学衷中参西録』の著者','중서회통','『의학충중참서록』 저자'],
+['丁甘仁','清末民初','modern','内科','上海丁氏中医流派创始人，创办中医专门学校',8400,'Internal medicine','Founder of the Ding school in Shanghai','内科','上海丁氏流派の創始者','내과','상하이 정씨 학파 창시자'],
+['施今墨','民国','modern','内科','施氏中医流派创始人，京津名医',7200,'Internal medicine','Founder of the Shi school','内科','施氏流派の創始者','내과','시씨 학파 창시자'],
+['秦伯未','现代','modern','中医理论','中医理论家，著《中医入门》',9200,'TCM theory','TCM theorist and educator','中医理論','中医理論家、『中医入門』著者','중의 이론','중의 이론가, 『중의입문』 저자'],
+['蒲辅周','现代','modern','内科/伤寒','现代中医泰斗',28900,'Internal medicine','Great master of modern TCM','内科・傷寒','現代中医の泰斗','내과·상한','현대 중의의 태두'],
+['任应秋','现代','modern','中医理论','中医理论家',12800,'TCM theory','TCM theorist','中医理論','中医理論家','중의 이론','중의 이론가'],
+['胡希恕','现代','modern','经方/伤寒','经方大家，六经辨证理论家',17600,'Classical formulas','Master of classical formulas','経方・傷寒','経方の大家、六経弁証理論家','경방·상한','경방 대가, 육경변증 이론가'],
+['刘渡舟','现代','modern','伤寒','伤寒学家，著《伤寒论校注》',16400,'Shang Han studies','Shang Han Lun scholar','傷寒','傷寒学者','상한','상한 학자'],
+['赵绍琴','现代','modern','温病','温病学家',13500,'Warm diseases','Warm-disease scholar','温病','温病学者','온병','온병 학자'],
+['邹云翔','现代','modern','肾病','肾病泰斗，著邹氏中医肾病学',19600,'Kidney disease','Pioneer of TCM nephrology','腎病','腎病の泰斗','신장병','신장병의 태두'],
+['李经纬','现代','modern','医史','中医医史学家，著《中国医学史》',6800,'Medical history','Historian of Chinese medicine','医史','中医医史学者','의사','중의 의사학자'],
+['裘沛然','现代','recent','内科','中医泰斗，著《集思录》',25600,'Internal medicine','Great TCM master','内科','中医の泰斗','내과','중의의 태두'],
+['邓铁涛','现代','recent','脾胃/内科','国医大师，广东中医泰斗',23400,'Spleen-stomach','National TCM master from Guangdong','脾胃・内科','国医大師、広東中医の泰斗','비위·내과','국의대사, 광둥 중의의 태두'],
+['干祖望','现代','recent','耳鼻喉','国医大师，耳鼻喉科泰斗',9800,'ENT','National master of TCM ENT','耳鼻咽喉','国医大師、耳鼻咽喉科の泰斗','이비인후','국의대사, 이비인후과 태두'],
+['朱仁康','现代','recent','皮肤科','中医皮肤科泰斗',8700,'Dermatology','Pioneer of TCM dermatology','皮膚科','中医皮膚科の泰斗','피부과','중의 피부과 태두'],
+['何任','现代','recent','方剂学','方剂学泰斗，浙江中医药大学教授',11200,'Formulas','Master of formula studies','方剤学','方剤学の泰斗','방제학','방제학의 태두'],
+['李可','现代','recent','伤寒/火神','火神派代表，擅长用附子回阳救逆',18900,'Fire Spirit school','Fire Spirit master, expert in aconite use','傷寒・火神','火神派代表、附子の使用に長ける','상한·화신','화신파 대표, 부자 사용에 능함'],
+['晁恩祥','现代','recent','呼吸','中西医结合呼吸病专家',15200,'Respiratory','Expert in respiratory diseases','呼吸器','中西医結合呼吸器病専門家','호흡기','중서의 결합 호흡기 질환 전문가'],
+['吕景山','现代','recent','针灸','针灸大师，著《吕氏针法》',14200,'Acupuncture','Acupuncture master','鍼灸','鍼灸の大家','침구','침구 대가']
 ];
+let talentVisible=6;
 let lang='zh-CN';const liked=new Set();const notes={};
 const $=s=>document.querySelector(s);
+renderPeople();
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fillSelect(el,items,all){const old=el.value;el.innerHTML='<option value="">'+esc(all)+'</option>'+items.map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join('');el.value=old}
-function renderPeople(){
- const t=I[lang],name=$('#q-name').value.trim(),city=$('#q-city').value.trim(),key=$('#q-key').value.trim();
- const c=$('#q-country').value,s=$('#q-spec').value,ty=$('#q-type').value;
- const list=people.filter(p=>(!name||p.name.includes(name))&&(!city||p.city.includes(city))&&(!key||p.detail['zh-CN'][0].includes(key))&&(!c||+c===p.country)&&(!s||+s===p.spec)&&(!ty||+ty===p.type));
- $('#talent-grid').innerHTML=list.map(p=>{
+function renderCard(p,t){
   const d=p.detail[lang],count=p.likes+(liked.has(p.id)?1:0),dead=p.status==='deceased';
-  const candles=dead?'<div class="side-candles" aria-hidden="true"><div class="candle"><i></i></div><div class="candle"><i></i></div></div>':'';
-  const energy=dead?'':'<div class="energy-wrap"><div class="energy-bar" style="width:'+Math.min(count/33*100,100)+'%"></div></div><div class="energy-labels"><span>0</span><span>33</span></div>';
+  const lv=Math.max(1,count>=31000?5:count>=10000?4:count>=3100?3:count>=1000?2:1);
+  const candles=dead?'<div class="side-candles" aria-hidden="true"><div class="candle lv'+lv+'"><i></i></div><div class="candle lv'+lv+'"><i></i></div></div>':'';
+  const respectLabel=t&&t.respect?esc(t.respect):'敬意值';
   const actions=dead?'<div class="actions"><button class="btn-tribute" data-like="'+p.id+'">'+esc(t.remember)+'</button><button class="btn-msg" data-msg="'+p.id+'">'+esc(t.msg)+'</button></div><section class="commentbox" hidden><textarea rows="2" maxlength="300"></textarea><button data-send="'+p.id+'">'+esc(t.send_msg)+'</button><div class="commentlist">'+(notes[p.id]||[]).map(n=>'<p>'+esc(t.visitor)+'：'+esc(n)+'</p>').join('')+'</div></section>':'';
-  return '<article class="doctor-card'+(dead?' has-candles':'')+'">'+candles+'<div class="avatar avatar-'+p.avatar+'">'+esc(p.name[0])+'</div><div class="doctor-info"><h3><a href="#" onclick="return false">'+esc(p.name)+' ↗</a></h3><p class="spec">'+esc(d[0])+'</p><p class="org">'+d[1]+'</p>'+energy+'<p class="like-count">'+esc(dead?t.remember:t.respect)+' <strong>'+count+'</strong> / 33</p><span class="tag '+(dead?'tag-deceased':p.status==='active'?'tag-active':'tag-pending')+'">'+esc(d[2])+'</span>'+actions+'<button class="heart-btn'+(liked.has(p.id)?' liked':'')+'" data-like="'+p.id+'" aria-label="♥">♥</button></div></article>';
+  const head=p.photo?'<img src="'+p.photo+'" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 12px;display:block">':'<div class="avatar avatar-'+p.avatar+'" style="width:80px;height:80px;font-size:28px;margin:0 auto 12px">'+esc(p.name[0])+'</div>';
+  return '<article class="hall-card'+(dead?' has-candles':'')+'">'+candles+'<div class="card-inner">'+head+'<h3>'+esc(p.name)+'</h3><span class="badge" style="display:inline-block;margin:6px 0 10px">'+esc(d[2]||'')+'</span><p class="specialty">'+esc(d[0])+'</p><p class="legacy">'+esc(d[1])+'</p><div class="actions">'+actions+'</div><button class="heart-btn" data-like="'+p.id+'" '+(liked.has(p.id)?'disabled':'')+'>♥ '+respectLabel+'</button></div></article>';
+}
+function level(n){return n>=31000?5:n>=10000?4:n>=3100?3:n>=1000?2:n>=310?1:0}
+function color(n){return n>=31000?'linear-gradient(90deg,#8B00FF,#FF1493)':n>=10000?'linear-gradient(90deg,#800080,#9400D3)':n>=3100?'linear-gradient(90deg,#FF4500,#FF8C00)':n>=1000?'linear-gradient(90deg,#FF8C00,#FFA500)':'linear-gradient(90deg,#FFD700,#FFA500)'}
+function nextTh(n){const t=[310,1000,3100,10000,31000].find(x=>n<x);return t||31000}
+function renderPeople(){
+ // 直接使用 hall.html 的 people 数据和渲染逻辑
+ const t=I[lang];
+ // 本地申请转名人堂同款数据结构
+ const apps=JSON.parse(localStorage.getItem('tcm-applications')||'[]');
+ const localPeople=apps.map((a,i)=>[
+   a.name||'', '现代', 'living', a.specialty||'', a.city||'', 0,
+   a.specialty||'', a.city||'', a.specialty||'', a.city||'', a.specialty||'', a.city||''
+ ]);
+ // 本地新录入在前，名人堂原有数据（people 变量）在后
+ const merged=[...localPeople,...people];
+ // 只取前6位，用 hall.html 的渲染模板
+ const list=merged.slice(0,6).map((p,i)=>({p,i}));
+ $('#talent-grid').innerHTML=list.map(({p,i})=>{
+   const dead=false,count=p[5]+(liked.has(i)?1:0);
+   const spec=lang==='en'?p[6]:lang==='ja'?p[8]:lang==='ko'?p[10]:p[3];
+   const legacy=lang==='en'?p[7]:lang==='ja'?p[9]:lang==='ko'?p[11]:p[4];
+   return '<article class="hall-card"><div class="card-inner"><div class="avatar avatar-'+(i%3+1)+'">'+esc(p[0][0])+'</div><h3>'+esc(p[0])+'<span>'+esc(p[1])+'</span></h3><p class="specialty">'+esc(spec)+'</p><p class="legacy">'+esc(legacy)+'</p><div class="energy-wrap"><div class="energy-bar" style="width:'+Math.min(count/31000*100,100)+'%;background:linear-gradient(90deg,#FFD700,#FFA500)"></div></div><div class="energy-labels"><span>'+count.toLocaleString()+'</span><span>'+nextTh(count).toLocaleString()+'</span></div><button class="heart-btn" data-like="'+i+'" '+(liked.has(i)?'disabled':'')+'>♥ '+esc(t.respect)+' '+count.toLocaleString()+'</button><div class="actions"><button class="btn-msg" data-msg="'+i+'">'+esc(t.msg)+'</button></div><section class="commentbox" hidden><textarea rows="2" maxlength="300"></textarea><button data-send="'+i+'">'+esc(t.send_msg)+'</button><div class="commentlist">'+(notes[i]||[]).map(n=>'<p>'+esc(t.visitor)+'：'+esc(n)+'</p>').join('')+'</div></section></div></article>';
  }).join('');
 }
 function setLang(next){
@@ -463,91 +550,96 @@ setLang(init);
 })();
 
 
-// 首页补丁：联系方式三栏 + 提交发往表格（第一次）
-(function(){
-  var WORKER='https://guoji-baoming.zxinyin759-851.workers.dev/';
-  var SECRET='5a10bf18-5d08-471e-ba17-ba04215d45e8';
-  var L={'zh-CN':['手机（必填）','社媒账号','邮箱','您的手机号','WhatsApp / Instagram / Facebook 等（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','社媒帳號','郵箱','您的手機號','WhatsApp / Instagram / Facebook 等（選填）','郵箱（選填）'],en:['Mobile (required)','Social media','Email','Your mobile number','WhatsApp / Instagram / Facebook etc. (optional)','Email (optional)'],ja:['携帯電話（必須）','SNSアカウント','メール','携帯番号','WhatsApp / Instagram / Facebook など（任意）','メール（任意）'],ko:['휴대폰 (필수)','소셜 미디어','이메일','휴대폰 번호','WhatsApp / Instagram / Facebook 등 (선택)','이메일 (선택)']};
-  function lang(){try{return localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){return 'zh-CN'}}
-  var cat=document.querySelector('#join-cat');
-  if(cat&&!document.querySelector('#f-phone')){
-    var t=L[lang()]||L['zh-CN'];
-    var html='<div class="form-group"><label>'+t[0]+'</label><input id="f-phone" type="tel" placeholder="'+t[3]+'"></div>'
-      +'<div class="form-group"><label>'+t[1]+'</label><input id="f-wechat" placeholder="'+t[4]+'"></div>'
-      +'<div class="form-group"><label>'+t[2]+'</label><input id="f-email" type="email" placeholder="'+t[5]+'"></div>';
-    cat.closest('.form-group').insertAdjacentHTML('afterend',html);
-  }
-  })();
-
-
-// 三栏跟随语言切换（读下拉框）
-(function(){
-  var L={'zh-CN':['手机（必填）','社媒账号','邮箱','您的手机号','WhatsApp / Instagram / Facebook 等（选填）','邮箱（选填）'],'zh-TW':['手機（必填）','社媒帳號','郵箱','您的手機號','WhatsApp / Instagram / Facebook 等（選填）','郵箱（選填）'],en:['Mobile (required)','Social media','Email','Your mobile number','WhatsApp / Instagram / Facebook etc. (optional)','Email (optional)'],ja:['携帯電話（必須）','SNSアカウント','メール','携帯番号','WhatsApp / Instagram / Facebook など（任意）','メール（任意）'],ko:['휴대폰 (필수)','소셜 미디어','이메일','휴대폰 번호','WhatsApp / Instagram / Facebook 등 (선택)','이메일 (선택)']};
-  function apply(){
-    var sel=document.querySelector('#language');
-    var k=sel?sel.value:'zh-CN';
-    if(!L[k])k='zh-CN';
-    var t=L[k],ids=['f-phone','f-wechat','f-email'];
-    for(var i=0;i<3;i++){
-      var el=document.getElementById(ids[i]);if(!el)continue;
-      var lab=el.closest('.form-group').querySelector('label');
-      if(lab&&lab.textContent!==t[i])lab.textContent=t[i];
-      if(el.placeholder!==t[i+3])el.placeholder=t[i+3];
-    }
-  }
-  document.querySelector('#language').addEventListener('change',apply);apply();
-})();
-
-
 // Unified application submission: one validation, one local save, one network request.
 (function(){
   const btn=document.querySelector('#join .btn');
   if(!btn)return;
-  const endpoint='https://guoji-baoming.zxinyin759-851.workers.dev/';
+  const endpoint='https://tcm-talent-api-production.up.railway.app/api/v1/persons/';
   function invalid(el,message){el.focus();el.style.borderColor='#d9534f';alert(message)}
   btn.addEventListener('click',async function(e){
     e.preventDefault();
     if(btn.disabled)return;
     const inputs=[...document.querySelectorAll('#join .form-group input')];
     const [nameField,cityField,specField]=inputs;
-    const phone=document.getElementById('f-phone');
-    const social=document.getElementById('f-wechat');
-    const email=document.getElementById('f-email');
     const name=nameField.value.trim(),city=cityField.value.trim(),specialty=specField.value.trim();
-    const pv=phone.value.replace(/[\s-]/g,''),ev=email.value.trim();
+    const whatsapp=document.getElementById('contact_whatsapp').value.trim();
+    const wechat=document.getElementById('contact_wechat').value.trim();
+    const contactEmail=document.getElementById('contact_email').value.trim();
+    const contactPhone=document.getElementById('contact_phone').value.trim();
+    const pv=contactPhone.replace(/[\s-]/g,''),ev=contactEmail.trim();
     if(!name)return invalid(nameField,'请填写姓名');
     if(!city)return invalid(cityField,'请填写所在城市');
     if(!specialty)return invalid(specField,'请填写擅长领域');
-    if(!pv&&!ev)return invalid(phone,'手机和邮箱至少填一个');
-    if(pv&&!/^\+?\d{7,15}$/.test(pv))return invalid(phone,'手机号格式不对，请检查');
-    if(/^1\d{10}$/.test(pv)&&!/^1[3-9]\d{9}$/.test(pv))return invalid(phone,'手机号格式不对，请检查');
-    if(ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev))return invalid(email,'邮箱格式不对，请检查');
-    if(/\.(con|coom|cmo)$/i.test(ev))return invalid(email,'邮箱后缀是不是写错了？应该是 .com');
+    if(!pv&&!ev)return invalid(document.getElementById('contact_phone'),'手机和邮箱至少填一个');
+    if(pv&&!/^\+?\d{7,15}$/.test(pv))return invalid(document.getElementById('contact_phone'),'手机号格式不对，请检查');
+    if(/^1\d{10}$/.test(pv)&&!/^1[3-9]\d{9}$/.test(pv))return invalid(document.getElementById('contact_phone'),'手机号格式不对，请检查');
+    if(ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev))return invalid(document.getElementById('contact_email'),'邮箱格式不对，请检查');
+    if(/\.(con|coom|cmo)$/i.test(ev))return invalid(document.getElementById('contact_email'),'邮箱后缀是不是写错了？应该是 .com');
     const cat=document.getElementById('join-cat');
-    const data={type:'application',name,city,specialty,category:cat.options[cat.selectedIndex].text,
-      phone:pv,wechat:social.value.trim(),email:ev,
-      certFile:localStorage.getItem('tcm-cert-name')||'',
-      photoFile:localStorage.getItem('tcm-photo')?'photo.jpg':'',
-      certNo:'TCM-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*90+10),
-      time:new Date().toISOString()};
-    try{const all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');all.push(data);localStorage.setItem('tcm-applications',JSON.stringify(all))}
-    catch(err){console.warn('Local save failed',err)}
-    const label=btn.textContent;
-    btn.disabled=true;btn.textContent='提交中…';
-    try{
-      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      const result=await response.text();
-      if(!result.toLowerCase().includes('ok'))throw new Error(result);
-      alert('提交成功，感谢您的申请！');
-      location.href='survey.html';
-    }catch(err){
-      alert('资料已保存到本机，但网络提交未确认，请检查网络后重试。');
-      btn.disabled=false;btn.textContent=label;
-    }
+    const countryCode=document.getElementById('q-country').value||'CN';
+  const data={name,city,specialty,category:cat.options[cat.selectedIndex].text,
+    country_code:countryCode||'CN',
+    contact_whatsapp:whatsapp,
+    contact_wechat:wechat,
+    contact_email:contactEmail,
+    contact_phone:contactPhone,
+    experience_years:0,
+    life_status:'alive',
+    status:'pending',
+    verification_level:0
+  };
+  const label=btn.textContent;
+  btn.disabled=true;btn.textContent='提交中…';
+  // 超时设置：15秒没响应用 AbortController 真正中断 fetch
+  const TIMEOUT = 15000;
+  const controller = new AbortController();
+  let timer;
+  let response;
+  let result;
+  try{
+    timer = setTimeout(() => {
+      controller.abort();
+    }, TIMEOUT);
+    response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+    clearTimeout(timer);
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    result=await response.text();
+    if(!result.toLowerCase().includes('ok'))throw new Error(result);
+    alert('提交成功，感谢您的申请！');
+  }catch(err){
+    const isAbort = err.name === 'AbortError';
+    const isTimeout = err.message && err.message.includes('timeout');
+    const isCORS = err.message && /failed|cors|cross-origin/i.test(err.message);
+    let reason = err.message || '未知错误';
+    if(isTimeout) reason = '请求超时（15秒未响应）';
+    else if(isCORS) reason = '跨域请求被拦截（CORS）';
+    else if(isAbort) reason = '请求已中断';
+    console.error('提交失败 - 请求地址:', endpoint);
+    console.error('HTTP状态码:', (typeof response !== 'undefined' && response) ? response.status : 'N/A');
+    console.error('错误原因:', reason);
+    alert('资料已保存到本机，但网络提交未确认，请检查网络后重试。\n\n错误详情：' + reason);
+  }finally{
+    btn.disabled=false;
+    btn.textContent=label;
+    if(timer) clearTimeout(timer);
+    location.href='survey.html';
+  }
   });
 })();
 
+</script>
+<script>
+(function(){
+  var P={
+    'zh-CN':{ph_join_name:'姓名（必填）',ph_join_city:'所在城市（必填）',ph_join_spec:'擅长领域（必填）',ph_join_cat:'人才类别（请选择）',ph_join_wa:'WhatsApp（选填）',ph_join_wechat:'微信（选填）',ph_join_email:'邮箱（选填）',ph_join_phone:'手机（必填）'},
+    'zh-TW':{ph_join_name:'姓名（必填）',ph_join_city:'所在城市（必填）',ph_join_spec:'擅長領域（必填）',ph_join_cat:'人才類別（請選擇）',ph_join_wa:'WhatsApp（選填）',ph_join_wechat:'微信（選填）',ph_join_email:'郵箱（選填）',ph_join_phone:'手機（必填）'},
+    en:{ph_join_name:'Name (required)',ph_join_city:'City (required)',ph_join_spec:'Specialty (required)',ph_join_cat:'Category (please select)',ph_join_wa:'WhatsApp (optional)',ph_join_wechat:'WeChat (optional)',ph_join_email:'Email (optional)',ph_join_phone:'Mobile (required)'},
+    ja:{ph_join_name:'氏名（必須）',ph_join_city:'都市（必須）',ph_join_spec:'専門分野（必須）',ph_join_cat:'人材区分（選択してください）',ph_join_wa:'WhatsApp（任意）',ph_join_wechat:'WeChat（任意）',ph_join_email:'メール（任意）',ph_join_phone:'携帯電話（必須）'},
+    ko:{ph_join_name:'이름 (필수)',ph_join_city:'도시 (필수)',ph_join_spec:'전문 분야 (필수)',ph_join_cat:'인재 구분 (선택)',ph_join_wa:'WhatsApp (선택)',ph_join_wechat:'WeChat (선택)',ph_join_email:'이메일 (선택)',ph_join_phone:'휴대폰 (필수)'}
+  };
+  for(var k in P){ if(I[k]) for(var key in P[k]) I[k][key]=P[k][key]; }
+  setLang(lang);
+})();
 </script>
 </body>
 </html>

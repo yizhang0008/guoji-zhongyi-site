@@ -6,252 +6,261 @@
 <title>荣誉证书 | 全球中医人才网</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:PingFang SC,Microsoft YaHei,sans-serif;color:#222;line-height:1.8;background:#fffaf0}
-a{text-decoration:none!important}
-.top-bar{background:#1a3a2a;color:#fff;padding:8px 20px;font-size:13px;text-align:center}
-.header-inner{max-width:1150px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{font-size:24px;font-weight:900;color:#1a3a2a}
-.logo span{display:block;font-size:12px;color:#b8860b;font-weight:400}
-.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.lang-select{padding:6px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}
-.main-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.nav-link{color:#1a3a2a;font-size:14px;font-weight:500;padding:6px 12px;border-radius:20px}
-.nav-link:hover{background:#f5f0dc;color:#b8860b}
-.section{max-width:900px;margin:40px auto;padding:0 20px;text-align:center}
-.section h1{font-size:28px;color:#1a3a2a;margin-bottom:8px}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#fffaf0;color:#222;text-align:center;padding:30px 16px 60px}
+h1{color:#1a3a2a;font-size:28px;margin-bottom:8px}
 .sub{color:#666;font-size:14px;margin-bottom:24px}
-#cert{width:100%;max-width:820px;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.16);background:#fff}
+#cert{width:100%;max-width:900px;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.16);background:#fff}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.actions button,.actions a{padding:13px 28px;border-radius:28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;border:none}
-.btn-gold{background:#c9a227;color:#fff}
-.btn-green{background:#1a3a2a;color:#fff}
-.btn-line{background:#fff;color:#1a3a2a;border:1px solid #c8d1c9!important}
+button,a.btn{padding:13px 28px;border-radius:28px;font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:inherit;text-decoration:none}
+.gold{background:#c9a227;color:#fff}.green{background:#1a3a2a;color:#fff}
+.line{background:#fff;color:#1a3a2a;border:1px solid #c8d1c9}
 .note{color:#999;font-size:13px;margin-top:18px}
-.site-footer{background:#111;color:#aaa;padding:40px 20px;text-align:center;font-size:13px;line-height:2;margin-top:60px}
-.site-footer a{color:#f5d67a;margin:0 12px}
-@media(max-width:768px){.nav-link{font-size:13px;padding:4px 10px}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
 <body>
-<div class="top-bar" data-i18n="top">中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营</div>
-<header><div class="header-inner">
-<a class="logo" href="index.html"><span data-i18n="brand" style="display:inline;font-size:24px;color:#1a3a2a;font-weight:900">全球中医人才网</span><span>Global TCM Archive</span></a>
-<div class="head-right">
-<select id="language" class="lang-select" aria-label="选择语言 / Select Language">
-<option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
-</select>
-<nav class="main-nav">
-<a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
-<a href="hall.html" class="nav-link" data-i18n="nav_hall">中医名人堂</a>
-<a href="international_orgs.html" class="nav-link" data-i18n="nav_intl">国际机构</a>
-<a href="region_orgs.html" class="nav-link" data-i18n="nav_region">区域机构</a>
-<a href="sources.html" class="nav-link" data-i18n="nav_sources">中医来源</a>
-<a href="about.html" class="nav-link" data-i18n="nav_about">关于我们</a>
-</nav></div></div></header>
-<main class="section">
-<h1 data-i18n="title">全球中医人才网荣誉证书</h1>
-<p class="sub" data-i18n="sub">感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。</p>
+<h1>全球中医人才网荣誉证书</h1>
+<p class="sub">感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。</p>
 <canvas id="cert" width="1640" height="1160"></canvas>
 <div class="actions">
-<button class="btn-gold" id="download" data-i18n="download">下载证书图片</button>
-<button class="btn-green" id="share" data-i18n="share">转发分享</button>
-<a class="btn-line" href="index.html" data-i18n="back">回到首页</a>
+<button class="gold" id="uploadBtn">上传照片</button>
+<button class="gold" id="download">下载证书图片</button>
+<button class="green" id="share">转发分享</button>
+<a class="btn line" href="index.html">回到首页</a>
 </div>
-<div class="actions">
-<a class="btn-green" href="index.html" data-i18n="enter_site">进入全球中医人才网</a>
-<a class="btn-gold" href="hall.html" data-i18n="view_talents">查看人才库</a>
-</div>
-<p class="note" data-i18n="site_intro" style="max-width:720px;margin:18px auto 0">全球中医人才网是中医人才档案与传承平台，汇集全球中医师、传承人与机构，让世界看见中医，让传承永远延续。</p>
-<p class="note" data-i18n="note">证书状态为待验证。审核通过后，信任标识将按灰、蓝、金三级规则更新。本证书为文化纪念，不构成执业资格证明。</p>
-</main>
-<footer class="site-footer">
-<p data-i18n="footer_copy">© 2026 全球中医人才网 · 中国大陆地区受权给深圳市金凤凰财务管理咨询有限公司运营</p>
-<p><a href="disclaimer.html" data-i18n="disclaimer">免责声明</a><a href="terms.html" data-i18n="terms">服务条款</a><a href="privacy.html" data-i18n="privacy_link">隐私政策</a></p>
-</footer>
-<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到页眉">↑</button>
-</footer>
+<input type="file" id="photoInput" accept="image/*" hidden>
+<p class="note">证书状态为待验证。本证书为文化纪念，不构成执业资格证明。</p>
 <script>
-const I={
-'zh-CN':{top:'中医人才档案与传承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.运营',brand:'全球中医人才网',nav_home:'首页',nav_hall:'中医名人堂',nav_intl:'国际机构',nav_region:'区域机构',nav_sources:'中医来源',nav_about:'关于我们',title:'全球中医人才网荣誉证书',sub:'感谢您完成档案填写与问卷。这是您的待验证荣誉证书，可下载保存，也可转发到社交媒体。',download:'下载证书图片',share:'转发分享',back:'回到首页',note:'证书状态为待验证。审核通过后，信任标识将按灰、蓝、金三级规则更新。本证书为文化纪念，不构成执业资格证明。',footer_copy:'© 2026 全球中医人才网 · 金凤凰咨询有限公司运营',disclaimer:'免责声明',terms:'服务条款',privacy_link:'隐私政策',cert:{org:'全球中医人才网',en:'GLOBAL TCM TALENT NETWORK',title:'荣誉证书',honor:'兹授予',body1:'感谢您加入全球中医人才档案，',body2:'为中医文化传承与记录贡献力量。',status:'待验证',no:'证书编号',date:'颁发日期',issuer:'全球中医人才网',share_text:'我已加入全球中医人才档案，这是我的待验证荣誉证书。让世界看见中医，让传承永远延续。'}},
-'zh-TW':{top:'中醫人才檔案與傳承平台 · 由GOLDENPHONENIXCONSULTINGCO.INC.營運',brand:'全球中醫檔案館',nav_home:'首頁',nav_hall:'中醫名人堂',nav_intl:'國際機構',nav_region:'區域機構',nav_sources:'中醫來源',nav_about:'關於我們',title:'全球中醫人才網榮譽證書',sub:'感謝您完成檔案填寫與問卷。這是您的待驗證榮譽證書，可下載保存，也可轉發到社交媒體。',download:'下載證書圖片',share:'轉發分享',back:'回到首頁',note:'證書狀態為待驗證。審核通過後，信任標識將按灰、藍、金三級規則更新。本證書為文化紀念，不構成執業資格證明。',footer_copy:'© 2026 全球中醫人才網 · 金鳳凰諮詢有限公司營運',disclaimer:'免責聲明',terms:'服務條款',privacy_link:'隱私政策',cert:{org:'全球中醫人才網',en:'GLOBAL TCM TALENT NETWORK',title:'榮譽證書',honor:'茲授予',body1:'感謝您加入全球中醫人才檔案，',body2:'為中醫文化傳承與記錄貢獻力量。',status:'待驗證',no:'證書編號',date:'頒發日期',issuer:'全球中醫檔案館',share_text:'我已加入全球中醫人才檔案，這是我的待驗證榮譽證書。讓世界看見中醫，讓傳承永遠延續。'}},
-en:{top:'TCM talent archive and heritage platform · Operated by GOLDENPHONENIXCONSULTINGCO.INC.',brand:'Global TCM Archive',nav_home:'Home',nav_hall:'TCM Hall of Fame',nav_intl:'International Organizations',nav_region:'Regional Organizations',nav_sources:'Origins of TCM',nav_about:'About Us',title:'Global TCM Talent Network Certificate of Honor',sub:'Thank you for completing your profile and survey. Here is your pending-verification certificate. Download it or share it on social media.',download:'Download certificate image',share:'Share',back:'Back to home',note:'Status: pending verification. After review, your trust mark follows the grey, blue and gold rules. This is a cultural keepsake, not a practice license.',footer_copy:'© 2026 Global TCM Talent Network · Operated by Golden Phoenix Consulting Co.',disclaimer:'Disclaimer',terms:'Terms of Service',privacy_link:'Privacy Policy',cert:{org:'Global TCM Talent Network',en:'GLOBAL TCM TALENT NETWORK',title:'Certificate of Honor',honor:'Presented to',body1:'Thank you for joining the Global TCM Talent Archive',body2:'and contributing to the heritage and record of TCM culture.',status:'Pending Verification',no:'Certificate No.',date:'Date',issuer:'Global TCM Archive',share_text:'I have joined the Global TCM Talent Archive. This is my pending-verification certificate of honor.'}},
-ja:{top:'中医学人材アーカイブ・継承プラットフォーム · 運営：GOLDENPHONENIXCONSULTINGCO.INC.',brand:'世界中医学アーカイブ',nav_home:'ホーム',nav_hall:'中医名人堂',nav_intl:'国際機関',nav_region:'地域機関',nav_sources:'中医の源流',nav_about:'私たちについて',title:'世界中医学人材ネットワーク栄誉証書',sub:'アーカイブとアンケートのご記入ありがとうございます。確認待ちの栄誉証書です。ダウンロードやSNSへの共有ができます。',download:'証書画像をダウンロード',share:'共有する',back:'ホームへ戻る',note:'状態は確認待ちです。審査後、信頼表示は灰・青・金の規則で更新されます。本証書は文化記念であり、施術資格証明ではありません。',footer_copy:'© 2026 世界中医学人材ネットワーク · 金鳳凰コンサルティング運営',disclaimer:'免責事項',terms:'利用規約',privacy_link:'プライバシーポリシー',cert:{org:'世界中医学人材ネットワーク',en:'GLOBAL TCM TALENT NETWORK',title:'栄誉証書',honor:'授与対象',body1:'世界中医学人材アーカイブへのご参加と、',body2:'中医文化の継承と記録へのご貢献に感謝します。',status:'確認待ち',no:'証書番号',date:'発行日',issuer:'世界中医学アーカイブ',share_text:'世界中医学人材アーカイブに参加しました。確認待ちの栄誉証書です。'}},
-ko:{top:'중의학 인재 기록 및 전승 플랫폼 · 운영: GOLDENPHONENIXCONSULTINGCO.INC.',brand:'글로벌 중의학 기록관',nav_home:'홈',nav_hall:'중의학 명예의 전당',nav_intl:'국제 기관',nav_region:'지역 기관',nav_sources:'중의학의 원류',nav_about:'소개',title:'글로벌 중의학 인재 네트워크 명예 증서',sub:'기록과 설문을 완료해 주셔서 감사합니다. 검증 대기 명예 증서입니다. 다운로드하거나 소셜 미디어에 공유할 수 있습니다.',download:'증서 이미지 다운로드',share:'공유하기',back:'홈으로 돌아가기',note:'상태는 검증 대기입니다. 심사 후 신뢰 표시는 회색·파랑·금색 규칙으로 업데이트됩니다. 본 증서는 문화 기념이며 업무 자격 증명이 아닙니다.',footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · 금봉황 컨설팅 운영',disclaimer:'면책 조항',terms:'서비스 약관',privacy_link:'개인정보 정책',cert:{org:'글로벌 중의학 인재 네트워크',en:'GLOBAL TCM TALENT NETWORK',title:'명예 증서',honor:'수여 대상',body1:'글로벌 중의학 인재 기록에 참여해 주시고',body2:'중의학 문화 전승과 기록에 기여해 주셔서 감사합니다.',status:'검증 대기',no:'증서 번호',date:'발급일',issuer:'글로벌 중의학 기록관',share_text:'글로벌 중의학 인재 기록에 참여했습니다. 검증 대기 명예 증서입니다.'}}
-};
-let lang='zh-CN';const $=s=>document.querySelector(s);
+var canvas=document.getElementById('cert'),ctx=canvas.getContext('2d');
+var photo=new Image(),photoReady=false;
+var PHOTO={x:1312,y:268,w:196,h:272};
+var SERIF='"STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif';
 function getName(){
- try{
-  const all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');
-  const last=all[all.length-1]||{};
-  for(const k in last){if(/name|姓名|名字|氏名|이름/i.test(k)&&last[k])return last[k]}
-  for(const k in last){if(last[k]&&k!=='time'&&k!=='cert')return last[k]}
- }catch(e){}
- return lang==='en'?'TCM Practitioner':lang==='ja'?'中医学の担い手':lang==='ko'?'중의학 의료인':'中医师';
-}
-function certNo(){
- let no='';try{no=localStorage.getItem('tcm-cert-no')||''}catch(e){}
- if(!no){no='GTCM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();try{localStorage.setItem('tcm-cert-no',no)}catch(e){}}
- return no;
-}
-function draw(){
- const c=I[lang].cert,ctx=$('#cert').getContext('2d'),W=1640,H=1160;
- ctx.fillStyle='#fffaf0';ctx.fillRect(0,0,W,H);
- ctx.strokeStyle='#c9a227';ctx.lineWidth=6;ctx.strokeRect(48,48,W-96,H-96);
- ctx.lineWidth=2;ctx.strokeRect(76,76,W-152,H-152);
- ctx.fillStyle='#1a3a2a';ctx.textAlign='center';
- ctx.font='700 44px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(c.org,W/2,190);
- ctx.fillStyle='#b8860b';ctx.font='400 28px sans-serif';
- ctx.fillText(c.en,W/2,238);
- ctx.fillStyle='#1a3a2a';ctx.font='900 96px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(c.title,W/2,390);
- ctx.strokeStyle='#c9a227';ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(W/2-260,440);ctx.lineTo(W/2+260,440);ctx.stroke();
- ctx.fillStyle='#666';ctx.font='400 36px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(c.honor,W/2,530);
- ctx.fillStyle='#1a3a2a';ctx.font='900 88px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(getName(),W/2,650);
- ctx.fillStyle='#444';ctx.font='400 38px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(c.body1,W/2,750);
- ctx.fillText(c.body2,W/2,810);
- const d=new Date(),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- ctx.textAlign='left';ctx.fillStyle='#666';ctx.font='400 30px sans-serif';
- ctx.fillText(c.no+'：'+certNo(),150,1010);
- ctx.fillText(c.date+'：'+date,150,1065);
- ctx.textAlign='right';ctx.fillStyle='#1a3a2a';ctx.font='700 36px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(c.issuer,W-150,1010);
- ctx.save();ctx.translate(W-300,880);ctx.rotate(-0.18);
- ctx.strokeStyle='#c0392b';ctx.lineWidth=5;ctx.strokeRect(-150,-52,300,104);
- ctx.fillStyle='#c0392b';ctx.textAlign='center';ctx.font='900 52px "PingFang SC","Microsoft YaHei",sans-serif';
- ctx.fillText(c.status,0,20);ctx.restore();
-}
-function setLang(next){lang=I[next]?next:'zh-CN';const t=I[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n]});$('#language').value=lang;try{localStorage.setItem('tcm-lang',lang)}catch(e){}draw()}
-$('#language').addEventListener('change',e=>setLang(e.target.value));
-$('#download').addEventListener('click',()=>{
- const a=document.createElement('a');
- a.download='global-tcm-certificate-'+certNo()+'.png';
- a.href=$('#cert').toDataURL('image/png');a.click();
-});
-$('#share').addEventListener('click',async()=>{
- const text=I[lang].cert.share_text;
- try{
-  const blob=await new Promise(r=>$('#cert').toBlob(r,'image/png'));
-  const file=new File([blob],'global-tcm-certificate.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:I[lang].title,text,files:[file]});return}
-  if(navigator.share){await navigator.share({title:I[lang].title,text,url:location.href});return}
-  throw new Error('no share');
- }catch(e){
-  try{await navigator.clipboard.writeText(text+' '+location.href);alert('分享文字已复制，可粘贴到微信、朋友圈等社交媒体。图片请先点下载证书图片。')}
-  catch(err){alert(text)}
- }
-});
-let init='zh-CN';try{init=localStorage.getItem('tcm-lang')||'zh-CN'}catch(e){}setLang(init);
-</script>
-<script>
-// 页脚修正：五种语言统一
-(function(){
-  var F={
-    'zh-CN':{footer_copy:'© 2026 全球中医人才网 · Global TCM Talent Network',footer_operator:'全球运营：GOLDENPHONENIXCONSULTINGCO. INC.（美国）· 中国大陆地区独家代理：深圳市金凤凰财务管理咨询有限公司'},
-    'zh-TW':{footer_copy:'© 2026 全球中醫人才網 · Global TCM Talent Network',footer_operator:'全球營運：GOLDENPHONENIXCONSULTINGCO. INC.（美國）· 中國大陸地區獨家代理：深圳市金鳳凰財務管理諮詢有限公司'},
-    en:{footer_copy:'© 2026 Global TCM Talent Network',footer_operator:'Operated globally by GOLDENPHONENIXCONSULTINGCO. INC. (USA) · Exclusive agent in mainland China: Shenzhen Golden Phoenix Financial Management Consulting Co., Ltd.'},
-    ja:{footer_copy:'© 2026 世界中医学人材ネットワーク · Global TCM Talent Network',footer_operator:'世界運営：GOLDENPHONENIXCONSULTINGCO. INC.（米国）· 中国本土の独占代理店：深圳市金鳳凰財務管理コンサルティング有限公司'},
-    ko:{footer_copy:'© 2026 글로벌 중의학 인재 네트워크 · Global TCM Talent Network',footer_operator:'글로벌 운영: GOLDENPHONENIXCONSULTINGCO. INC.(미국) · 중국 본토 독점 대리: 선전시 금봉황 재무관리 컨설팅 유한공사'}
-  };
-  for(var k in F){if(I[k]){I[k].footer_copy=F[k].footer_copy;I[k].footer_operator=F[k].footer_operator}}
-  var footer=document.querySelector('.site-footer');
-  if(footer&&!footer.querySelector('[data-i18n="footer_operator"]')){
-    var p=document.createElement('p');
-    p.setAttribute('data-i18n','footer_operator');
-    p.style.cssText='font-size:12px;opacity:.75;line-height:1.6';
-    footer.insertBefore(p,footer.children[1]||null);
-  }
-  setLang(lang);
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-<script>
-// 新增：分享引流按钮文字 + 证书域名二维码
-(function(){
-  var siteUrl='https://guojizhongyi.cc.cd/';
-  var T={
-    'zh-CN':{enter_site:'进入全球中医人才网',view_talents:'查看人才库',site_intro:'全球中医人才网是中医人才档案与传承平台，汇集全球中医师、传承人与机构，让世界看见中医，让传承永远延续。'},
-    'zh-TW':{enter_site:'進入全球中醫人才網',view_talents:'查看人才庫',site_intro:'全球中醫人才網是中醫人才檔案與傳承平台，匯集全球中醫師、傳承人與機構，讓世界看見中醫，讓傳承永遠延續。'},
-    en:{enter_site:'Enter Global TCM Talent Network',view_talents:'View Talent Hall',site_intro:'Global TCM Talent Network is an archive and heritage platform connecting TCM practitioners, inheritors and institutions worldwide.'},
-    ja:{enter_site:'世界中医学人材ネットワークへ',view_talents:'人材ホールを見る',site_intro:'世界中医学人材ネットワークは、世界の中医学者・継承者・機関をつなぐアーカイブ・継承プラットフォームです。'},
-    ko:{enter_site:'글로벌 중의학 인재 네트워크 입장',view_talents:'인재 명예의 전당 보기',site_intro:'글로벌 중의학 인재 네트워크는 전 세계 중의학 의료인, 전승자, 기관을 연결하는 기록 및 전승 플랫폼입니다.'}
-  };
-  for(var k in T){if(I[k]){for(var j in T[k])I[k][j]=T[k][j]}}
-  var qrImg=new Image();
-  function stamp(){
-    var ctx=document.querySelector('#cert').getContext('2d');
-    if(qrImg.complete&&qrImg.naturalWidth)ctx.drawImage(qrImg,1640/2-70,865,140,140);
-    ctx.fillStyle='#1a3a2a';ctx.textAlign='center';
-    ctx.font='400 26px sans-serif';
-    ctx.fillText(siteUrl.replace(/^https?:\/\//,''),1640/2,1055);
-  }
-  var origDraw=draw;
-draw=function(){origDraw();stamp()};
- qrImg.crossOrigin='anonymous';qrImg.onload=function(){draw()};qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&data='+encodeURIComponent(siteUrl);
-setLang(lang);})();
-</script>
-  <script>
-(function(){
-  var FILES={'zh-CN':'cert-template.jpg','zh-TW':'cert-template-tw.jpg','en':'cert-template-en.jpg','ja':'cert-template-ja.jpg','ko':'cert-template-ko.jpg'};
-  var cache={};
-  function tpl(){
-    var f=FILES[lang]||FILES['zh-CN'];
-    if(!cache[f]){var im=new Image();im.onload=function(){draw()};im.src=f;cache[f]=im}
-    return cache[f];
-  }
-  draw=function(){
-    var im=tpl(),cv=document.querySelector('#cert'),ctx=cv.getContext('2d');
-    if(!im.complete||!im.naturalWidth)return;
-    cv.width=im.naturalWidth;cv.height=im.naturalHeight;
-    var W=cv.width,H=cv.height;
-    ctx.drawImage(im,0,0,W,H);
-    ctx.fillStyle='#1a1a1a';ctx.textAlign='center';
-    ctx.font='900 '+(W*0.062)+'px "STKaiti","KaiTi","PingFang SC",serif';
-    ctx.fillText(getName(),W*0.5,H*0.465);
-    ctx.textAlign='left';ctx.fillStyle='#333';
-    ctx.font='400 '+(W*0.016)+'px sans-serif';
-    ctx.fillText(certNo(),W*0.438,H*0.872);
-    ctx.fillText(new Date().toLocaleDateString(lang),W*0.438,H*0.932);
-    var photo=localStorage.getItem('tcm-photo');
-    if(photo){
-      var p=new Image();
-      p.onload=function(){ctx.drawImage(p,W*0.812,H*0.225,W*0.12,H*0.22)};
-      p.src=photo;
-    }
-  };
-  setLang(lang);
-})();
-</script>
-<script>
-(function(){
-  var URL='https://script.google.com/macros/s/AKfycbwMSIXlwYXYikEuJGKX4_SGr28pdo2I1A6RT9NREXUfdTSW1UFU3wiieItTZYRW_3h1Og/exec';
-  var no=certNo();
-  var flag='tcm-cert-sent-'+no;
-  if(localStorage.getItem(flag))return;
-  var last={};
   try{
     var all=JSON.parse(localStorage.getItem('tcm-applications')||'[]');
-    last=all[all.length-1]||{};
+    var last=all[all.length-1]||{};
+    for(var k in last){if(/name|姓名|名字/i.test(k)&&last[k])return last[k]}
   }catch(e){}
-  function pick(re){
-    for(var k in last){if(re.test(k)&&last[k])return last[k]}
-    return '';
-  }
-  var app=Object.assign({},last,{
-    name:getName(),
-    phone:last.phone||pick(/phone|手机|电话|電話|携帯|휴대/i),
-    certNo:no
+  return '';
+}
+function certNo(){
+  var no='';try{no=localStorage.getItem('tcm-cert-no')||''}catch(e){}
+  if(!no){no='GTCM-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    try{localStorage.setItem('tcm-cert-no',no)}catch(e){}}
+  return no;
+}
+function plum(x,y,r,a){
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#b98a7a';
+  for(var i=0;i<5;i++){var t=i/5*Math.PI*2;
+    ctx.beginPath();ctx.ellipse(x+Math.cos(t)*r*.62,y+Math.sin(t)*r*.62,r*.55,r*.4,t,0,7);ctx.fill();}
+  ctx.fillStyle='#cbb26a';ctx.beginPath();ctx.arc(x,y,r*.26,0,7);ctx.fill();ctx.restore();
+}
+function paper(){
+  var W=1640,H=1160,seed=42;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  // 水墨晕染
+  [[300,300,420],[1380,240,380],[820,980,520],[180,900,360]].forEach(function(b){
+    var g=ctx.createRadialGradient(b[0],b[1],0,b[0],b[1],b[2]);
+    g.addColorStop(0,'rgba(96,110,92,.10)');g.addColorStop(1,'rgba(96,110,92,0)');
+    ctx.fillStyle=g;ctx.fillRect(b[0]-b[2],b[1]-b[2],b[2]*2,b[2]*2);
   });
-  fetch(URL,{
-    method:'POST',mode:'no-cors',
-    headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify({type:'certificate',application:app})
-  }).then(function(){localStorage.setItem(flag,'1')}).catch(function(){});
-})();
+  // 宣纸纤维
+  ctx.lineWidth=1;
+  for(var i=0;i<900;i++){
+    var x=rnd()*W,y=rnd()*H,l=6+rnd()*22,t=rnd()*Math.PI;
+    ctx.strokeStyle=rnd()>.5?'rgba(150,125,85,.07)':'rgba(255,255,250,.16)';
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(t)*l,y+Math.sin(t)*l);ctx.stroke();
+  }
+  for(var j=0;j<500;j++){
+    ctx.fillStyle='rgba(140,115,75,.06)';
+    ctx.fillRect(rnd()*W,rnd()*H,2,2);
+  }
+}
+function qr(x,y,s){
+  ctx.fillStyle='#fff';ctx.fillRect(x-8,y-8,s+16,s+16);
+  ctx.strokeStyle='#a67c2e';ctx.lineWidth=2;ctx.strokeRect(x-8,y-8,s+16,s+16);
+  try{
+    var q=qrcode(0,'M');
+    q.addData('https://guojizhongyi.cc.cd');
+    q.make();
+    var n=q.getModuleCount(),c=s/n;
+    ctx.fillStyle='#222';
+    for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+      if(q.isDark(j,i))ctx.fillRect(x+i*c,y+j*c,c+0.5,c+0.5);
+    }
+  }catch(e){
+    ctx.fillStyle='#9c2b1b';ctx.font='700 20px sans-serif';ctx.textAlign='center';
+    ctx.fillText('二维码加载中',x+s/2,y+s/2);
+  }
+}
+function drawTemplate(){
+  var W=1640,H=1160;
+  ctx.fillStyle='#f6ecd4';ctx.fillRect(0,0,W,H);
+  var g=ctx.createRadialGradient(W/2,H/2,180,W/2,H/2,1050);
+  g.addColorStop(0,'rgba(255,253,245,.9)');g.addColorStop(1,'rgba(210,182,138,.45)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  paper();
+  // 淡山水，降饱和
+  ctx.save();ctx.globalAlpha=.08;ctx.fillStyle='#6f7f66';
+  ctx.beginPath();ctx.moveTo(0,780);
+  ctx.quadraticCurveTo(260,580,520,730);ctx.quadraticCurveTo(800,880,1080,710);
+  ctx.quadraticCurveTo(1360,560,1640,730);ctx.lineTo(1640,1160);ctx.lineTo(0,1160);ctx.fill();
+  ctx.restore();
+  plum(150,240,32,.32);plum(212,300,22,.28);plum(1496,700,28,.28);plum(1438,762,20,.25);
+  // 边框
+  ctx.strokeStyle='#a8843c';ctx.lineWidth=5;ctx.strokeRect(38,38,W-76,H-76);
+  ctx.lineWidth=1.5;ctx.strokeRect(58,58,W-116,H-116);
+  // 牌匾式品牌区
+  ctx.fillStyle='rgba(255,250,235,.55)';ctx.fillRect(W/2-360,92,720,122);
+  ctx.strokeStyle='#a8843c';ctx.lineWidth=3;ctx.strokeRect(W/2-360,92,720,122);
+  ctx.lineWidth=1;ctx.strokeRect(W/2-346,104,692,98);
+  ctx.fillStyle='#9c2b1b';ctx.beginPath();ctx.arc(W/2-282,153,31,0,7);ctx.fill();
+  ctx.fillStyle='#f6ecd4';ctx.font='700 34px '+SERIF;ctx.textAlign='center';
+  ctx.fillText('医',W/2-282,166);
+  ctx.fillStyle='#43301a';ctx.font='900 60px '+SERIF;
+  ctx.fillText('全球中医人才网',W/2+40,158);
+  ctx.fillStyle='#8a6d3b';ctx.font='400 21px sans-serif';
+  ctx.fillText('G L O B A L   T C M   T A L E N T   N E T W O R K',W/2+40,192);
+  // 大标题
+  ctx.fillStyle='#a52a1a';ctx.font='900 148px '+SERIF;
+  ctx.fillText('荣誉证书',W/2-110,408);
+  ctx.strokeStyle='#a8843c';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(W/2-540,378);ctx.lineTo(W/2-420,378);
+  ctx.moveTo(W/2+200,378);ctx.lineTo(W/2+320,378);ctx.stroke();
+  ctx.fillStyle='#8a6d3b';ctx.font='400 26px '+SERIF;
+  ctx.fillText('兹 授 予',W/2-110,480);
+    // 姓名牌匾，圆角花边
+  var bx=W/2-470,by=498,bw=720,bh=140;
+  ctx.fillStyle='rgba(255,251,238,.72)';
+  ctx.strokeStyle='#a8843c';ctx.lineWidth=3;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,46);else ctx.rect(bx,by,bw,bh);
+  ctx.fill();ctx.stroke();
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(bx+13,by+13,bw-26,bh-26,36);else ctx.rect(bx+13,by+13,bw-26,bh-26);
+  ctx.stroke();
+  [bx+bw/2-60,bx+bw/2,bx+bw/2+60].forEach(function(cx){
+    ctx.save();ctx.translate(cx,by);ctx.rotate(Math.PI/4);
+    ctx.fillStyle='#f6ecd4';ctx.fillRect(-9,-9,18,18);
+    ctx.strokeStyle='#a8843c';ctx.lineWidth=2;ctx.strokeRect(-9,-9,18,18);ctx.restore();
+    ctx.save();ctx.translate(cx,by+bh);ctx.rotate(Math.PI/4);
+    ctx.fillStyle='#f6ecd4';ctx.fillRect(-9,-9,18,18);
+    ctx.strokeRect(-9,-9,18,18);ctx.restore();
+  });
+  ctx.save();ctx.translate(bx+72,by+bh/2);ctx.rotate(-0.06);
+  ctx.fillStyle='rgba(165,42,26,.9)';ctx.fillRect(-34,-34,68,68);
+  ctx.fillStyle='#f6ecd4';ctx.font='700 27px '+SERIF;
+  ctx.fillText('授予',0,-2);ctx.fillText('荣誉',0,30);ctx.restore();
+  // 照片框，与姓名徽章同款双线
+  ctx.fillStyle='rgba(255,251,238,.6)';
+  ctx.fillRect(PHOTO.x-16,PHOTO.y-16,PHOTO.w+32,PHOTO.h+32);
+  ctx.strokeStyle='#a8843c';ctx.lineWidth=3.5;
+  ctx.strokeRect(PHOTO.x-16,PHOTO.y-16,PHOTO.w+32,PHOTO.h+32);
+  ctx.lineWidth=1;ctx.strokeRect(PHOTO.x-6,PHOTO.y-6,PHOTO.w+12,PHOTO.h+12);
+  ctx.fillStyle='#e9dec4';ctx.fillRect(PHOTO.x,PHOTO.y,PHOTO.w,PHOTO.h);
+  ctx.fillStyle='#b3a284';
+  ctx.beginPath();ctx.arc(PHOTO.x+PHOTO.w/2,PHOTO.y+100,48,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(PHOTO.x+PHOTO.w/2,PHOTO.y+PHOTO.h+4,80,68,0,Math.PI,0);ctx.fill();
+  ctx.fillStyle='#8a6d3b';ctx.font='400 23px '+SERIF;
+  ctx.fillText('照片 PHOTO',PHOTO.x+PHOTO.w/2,PHOTO.y+PHOTO.h+50);
+  // 正文三层
+  // 正文三层，与新版一致
+  ctx.fillStyle='#43301a';ctx.font='700 42px '+SERIF;
+  ctx.fillText('特此证书，以表彰您为中医文化传承所作的贡献',W/2-60,714);
+  ctx.font='400 30px '+SERIF;ctx.fillStyle='#6b543a';
+  ctx.fillText('您以深厚的中医造诣与仁心仁术，长期致力于中医药传承、',W/2-60,768);
+  ctx.fillText('学术交流与人才培养，为推动全球中医药事业发展作出了积极贡献。',W/2-60,812);
+  ctx.font='italic 29px '+SERIF;ctx.fillStyle='#7a5c38';
+  ctx.fillText('愿中医之光，惠及天下；仁心仁术，泽被后人。',W/2-60,874);
+  // 待验证章
+  ctx.save();ctx.translate(1352,812);ctx.rotate(-0.15);
+  ctx.strokeStyle='rgba(192,57,43,.88)';ctx.lineWidth=6;ctx.strokeRect(-160,-60,320,120);
+  ctx.lineWidth=2;ctx.strokeRect(-146,-46,292,92);
+  ctx.fillStyle='rgba(192,57,43,.92)';ctx.font='900 68px '+SERIF;
+  ctx.fillText('待验证',0,24);ctx.restore();
+  // 底部三栏凭证栏
+  var fy=928;
+  ctx.fillStyle='rgba(255,250,235,.6)';ctx.fillRect(104,fy,W-208,164);
+  ctx.strokeStyle='#a8843c';ctx.lineWidth=2.5;ctx.strokeRect(104,fy,W-208,164);
+  ctx.lineWidth=1;ctx.strokeRect(116,fy+12,W-232,140);
+  ctx.strokeStyle='rgba(168,132,60,.55)';
+  ctx.beginPath();
+  ctx.moveTo(560,fy+18);ctx.lineTo(560,fy+146);
+  ctx.moveTo(1030,fy+18);ctx.lineTo(1030,fy+146);ctx.stroke();
+  // 左栏：二维码
+  ctx.textAlign='left';ctx.fillStyle='#9c2b1b';ctx.font='700 27px '+SERIF;
+  ctx.fillText('扫码关注',140,fy+48);
+  qr(140,fy+62,84);
+  ctx.fillStyle='#43301a';ctx.font='700 25px '+SERIF;
+  ctx.fillText('全球中医人才网官方平台',252,fy+96);
+  ctx.fillStyle='#8a6d3b';ctx.font='400 19px sans-serif';
+  ctx.fillText('GLOBAL TCM TALENT NETWORK',252,fy+126);
+  ctx.fillStyle='#9c2b1b';ctx.font='700 21px sans-serif';
+  ctx.fillText('guojizhongyi.cc.cd',252,fy+152);
+  // 中栏：编号日期
+  var d=new Date(),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  ctx.fillStyle='#6b543a';ctx.font='400 27px sans-serif';
+  ctx.fillText('证书编号：'+certNo(),596,fy+70);
+  ctx.fillText('颁发日期：'+date,596,fy+122);
+  // 右栏：签发
+  ctx.fillStyle='#43301a';ctx.font='400 27px '+SERIF;
+  ctx.fillText('签发单位：全球中医人才网',1066,fy+70);
+  ctx.fillText('颁发人（签名）：',1066,fy+122);
+  ctx.strokeStyle='rgba(107,84,58,.7)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(1296,fy+128);ctx.lineTo(1410,fy+128);ctx.stroke();
+  ctx.strokeStyle='rgba(192,57,43,.75)';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(1478,fy+82,52,0,7);ctx.stroke();
+  ctx.fillStyle='rgba(192,57,43,.85)';ctx.font='700 21px '+SERIF;ctx.textAlign='center';
+  ctx.fillText('全球中医',1478,fy+74);ctx.fillText('人才网',1478,fy+100);
+}
+function draw(){
+  drawTemplate();
+  if(photoReady){
+    var s=Math.max(PHOTO.w/photo.naturalWidth,PHOTO.h/photo.naturalHeight);
+    var w=photo.naturalWidth*s,h=photo.naturalHeight*s;
+    ctx.save();ctx.beginPath();ctx.rect(PHOTO.x,PHOTO.y,PHOTO.w,PHOTO.h);ctx.clip();
+    ctx.drawImage(photo,PHOTO.x+(PHOTO.w-w)/2,PHOTO.y+(PHOTO.h-h)/2,w,h);
+    ctx.restore();
+  }
+  ctx.fillStyle='#1a3a2a';ctx.textAlign='center';
+  ctx.font='900 78px '+SERIF;
+  ctx.fillText(getName(),760,596);
+}
+try{
+  var saved=localStorage.getItem('tcm-photo');
+  if(saved){photo.onload=function(){photoReady=true;draw()};photo.src=saved}
+}catch(e){}
+document.getElementById('uploadBtn').onclick=function(){document.getElementById('photoInput').click()};
+document.getElementById('photoInput').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{localStorage.setItem('tcm-photo',r.result)}catch(err){}
+    photo.onload=function(){photoReady=true;draw()};
+    photo.src=r.result;
+  };
+  r.readAsDataURL(f);
+};
+document.getElementById('download').onclick=function(){
+  var a=document.createElement('a');
+  a.download='global-tcm-certificate.png';
+  a.href=canvas.toDataURL('image/png');a.click();
+};
+document.getElementById('share').onclick=async function(){
+  var text='我已加入全球中医人才档案，这是我的待验证荣誉证书。让世界看见中医，让传承永远延续。';
+  try{
+    var blob=await new Promise(function(r){canvas.toBlob(r,'image/png')});
+    var file=new File([blob],'global-tcm-certificate.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'荣誉证书',text:text,files:[file]});return}
+    if(navigator.share){await navigator.share({title:'荣誉证书',text:text,url:location.href});return}
+    throw new Error('no share');
+  }catch(e){
+    try{await navigator.clipboard.writeText(text+' '+location.href);alert('分享文字已复制。图片请先点下载证书图片。')}
+    catch(err){alert(text)}
+  }
+};
+draw();
 </script>
 </body>
 </html>
