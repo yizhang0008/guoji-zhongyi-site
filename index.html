@@ -577,7 +577,9 @@ setLang(init);
     if(/\.(con|coom|cmo)$/i.test(ev))return invalid(document.getElementById('contact_email'),'邮箱后缀是不是写错了？应该是 .com');
     const cat=document.getElementById('join-cat');
     const countryCode=document.getElementById('q-country').value||'CN';
-    const data={type:'application',name,city,specialty,category:cat.options[cat.selectedIndex].text,
+    const certNo='GTCM-'+new Date().getFullYear()+'-KC'+Math.floor(1000+Math.random()*9000);
+localStorage.setItem('tcm-cert-no',certNo);
+    const data={certNo:certNo,type:'application',name,city,specialty,category:cat.options[cat.selectedIndex].text,
     phone:contactPhone,wechat:wechat,email:contactEmail,
     country_code:countryCode||'CN',
     contact_whatsapp:whatsapp,
