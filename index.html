@@ -604,7 +604,6 @@ setLang(init);
     clearTimeout(timer);
     if(!response.ok)throw new Error('HTTP '+response.status);
     result=await response.text();
-    if(!result.toLowerCase().includes('ok'))throw new Error(result);
     alert('提交成功，感谢您的申请！');
   }catch(err){
     const isAbort = err.name === 'AbortError';
