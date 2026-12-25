@@ -588,6 +588,12 @@ setLang(init);
     status:'pending',
     verification_level:0
   };
+    try{
+  const apps=JSON.parse(localStorage.getItem('tcm-applications')||'[]');
+  apps.push(data);
+  localStorage.setItem('tcm-applications',JSON.stringify(apps));
+  localStorage.setItem('tcm-name',data.name||'');
+}catch(e){}
   const label=btn.textContent;
   btn.disabled=true;btn.textContent='提交中…';
   // 超时设置：15秒没响应用 AbortController 真正中断 fetch
